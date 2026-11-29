@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("support@lumeapp.in");
+    navigator.clipboard.writeText("support@lume.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
@@ -467,8 +467,8 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <p>
                   If you become aware that a child under 13 has provided personal information to us, please notify us immediately at{" "}
-                  <a href="mailto:support@lumeapp.in" className="text-[#b9a6ff] underline hover:text-white">
-                    support@lumeapp.in
+                  <a href="mailto:support@lume.com" className="text-[#b9a6ff] underline hover:text-white">
+                    support@lume.com
                   </a>
                   , and we will take immediate measures to delete any such data.
                 </p>
@@ -524,16 +524,16 @@ export default function PrivacyPolicyPage() {
                       </span>
                     </div>
                     <a
-                      href="mailto:support@lumeapp.in"
+                      href="mailto:support@lume.com"
                       className="mt-2 block text-[17px] font-semibold text-white hover:text-[#b9a6ff]"
                     >
-                      support@lumeapp.in
+                      support@lume.com
                     </a>
                   </div>
 
                   <div className="mt-4 flex items-center gap-2">
                     <a
-                      href="mailto:support@lumeapp.in"
+                      href="mailto:support@lume.com"
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[#7c5cff] px-3.5 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#6c48ff]"
                     >
                       <span>Send email</span>

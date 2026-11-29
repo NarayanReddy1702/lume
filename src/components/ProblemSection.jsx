@@ -520,14 +520,14 @@ export default function LumeChoiceSection() {
               leading-[0.98]
               tracking-[-0.035em]
 
-              max-lg:text-[clamp(34px,6vw,48px)]
-              max-lg:leading-[1.03]
+              max-lg:text-[clamp(32px,5vw,44px)]
+              max-lg:leading-[1.04]
 
-              max-sm:text-[clamp(28px,9vw,36px)]
-              max-sm:leading-[1.05]
+              max-sm:text-[clamp(24px,6.8vw,30px)]
+              max-sm:leading-[1.06]
 
-              max-[390px]:text-[33px]
-              max-[350px]:text-[30px]
+              max-[390px]:text-[26px]
+              max-[350px]:text-[23px]
             "
           >
             {/* DESKTOP */}
@@ -571,52 +571,59 @@ export default function LumeChoiceSection() {
             {/* MOBILE */}
 
             <span className="hidden max-lg:block">
-              <SplitText
-                text="Your phone isn't"
-                charClassName="text-white"
-              />
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="Your phone isn't"
+                  charClassName="text-white"
+                />
+              </span>
 
-              <br />
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="the problem."
+                  charClassName="text-white"
+                />
+              </span>
 
-              <SplitText
-                text="the problem."
-                charClassName="text-white"
-              />
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="The next tap is."
+                  charClassName="text-white"
+                />
+                {" "}
+                <SplitText
+                  text="Lume"
+                  charClassName="text-[#555555]"
+                />
+              </span>
 
-              <br />
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="turns every unlock"
+                  charClassName="text-[#555555]"
+                />
+              </span>
 
-              <SplitText
-                text="The next tap is."
-                charClassName="text-white"
-              />
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="into a deliberate"
+                  charClassName="text-[#555555]"
+                />
+              </span>
 
-              {" "}
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="choice with a simple"
+                  charClassName="text-[#555555]"
+                />
+              </span>
 
-              <SplitText
-                text="Lume turns"
-                charClassName="text-[#555555]"
-              />
-
-              <br />
-
-              <SplitText
-                text="every unlock into a deliberate"
-                charClassName="text-[#555555]"
-              />
-
-              <br />
-
-              <SplitText
-                text="choice with a simple NFC"
-                charClassName="text-[#555555]"
-              />
-
-              <br />
-
-              <SplitText
-                text="card."
-                charClassName="text-[#555555]"
-              />
+              <span className="block whitespace-nowrap">
+                <SplitText
+                  text="NFC card."
+                  charClassName="text-[#555555]"
+                />
+              </span>
             </span>
           </h2>
         </div>

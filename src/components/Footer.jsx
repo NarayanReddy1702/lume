@@ -150,10 +150,10 @@ export default function Footer() {
                 icon={<Mail size={12} />}
                 text={
                   <a
-                    href="mailto:support@lumeapp.in"
+                    href="mailto:support@lume.com"
                     className="hover:text-[#7137ff] transition-colors"
                   >
-                    support@lumeapp.in
+                    support@lume.com
                   </a>
                 }
               />
@@ -164,7 +164,7 @@ export default function Footer() {
                 icon={<Phone size={12} />}
                 text={
                   <>
-                    (414) 687 - 5892
+                    (917) 339-6416
                   </>
                 }
               />
@@ -175,9 +175,8 @@ export default function Footer() {
                 icon={<MapPin size={12} />}
                 text={
                   <>
-                    794 Mcallister St
-                    <br />
-                    San Francisco, 94102
+                    Office Kochi, India                    <br />
+
                   </>
                 }
               />
