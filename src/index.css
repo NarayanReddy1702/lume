@@ -416,19 +416,19 @@ input[type="range"].lume-slider::-moz-range-thumb:hover {
 }
 
 .faq-exact-help-copy {
-  max-width: 230px;
+  max-width: 240px;
   margin-top: 18px;
+  margin-bottom: 28px;
   color: rgba(255, 255, 255, 0.65);
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .faq-exact-help-actions {
   display: flex;
   width: 230px;
   flex-direction: column;
-  gap: 16px;
-  margin-top: auto;
+  gap: 14px;
 }
 
 .faq-exact-help-button {
@@ -475,12 +475,22 @@ input[type="range"].lume-slider::-moz-range-thumb:hover {
   }
 
   .faq-exact-help {
-    min-height: 320px;
-    padding: 36px 24px 30px;
+    min-height: auto;
+    padding: 42px 24px 38px;
   }
 }
 
 @media (max-width: 680px) {
+  .faq-exact-help-title {
+    margin-top: 24px;
+    font-size: 28px;
+  }
+
+  .faq-exact-help-copy {
+    margin-top: 14px;
+    margin-bottom: 28px;
+  }
+
   .faq-exact-shell {
     width: 100%;
   }

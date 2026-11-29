@@ -142,7 +142,7 @@ function CalculatorRoute() {
   }, []);
 
   return (
-    <div className="relative h-[100svh] w-full bg-[#07070a] overflow-hidden">
+    <div className="relative min-h-[100svh] w-full bg-[#07070a] overflow-x-hidden">
       <Navbar animateOnMount={false} />
 
       <CalculatorPage />

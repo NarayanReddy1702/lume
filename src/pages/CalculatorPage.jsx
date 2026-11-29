@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Plus, Minus, Clock, User, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { Plus, Minus, Clock, User, ArrowRight, ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
 
 const LIFE_EXPECTANCY = 80;
 const STEP_ORDER = ["intro", "calculating", "result", "reclaim"];
@@ -85,6 +85,22 @@ export default function CalculatorPage() {
     setStep(nextStep);
   }
 
+  function handleBack() {
+    if (step === "reclaim") {
+      goToStep("result");
+    } else if (step === "result") {
+      goToStep("intro");
+    } else if (step === "calculating") {
+      goToStep("intro");
+    } else {
+      if (window.history.state && window.history.state.idx > 0) {
+        navigate(-1);
+      } else {
+        navigate("/");
+      }
+    }
+  }
+
   function setQuickSave(value) {
     setSaveHours(clamp(value, 0, result.safeHours));
   }
@@ -131,12 +147,35 @@ export default function CalculatorPage() {
   }, [result.yearsLost, step]);
 
   return (
-    <main className="relative flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[#07070a] px-4 pt-14 pb-2 sm:px-6 sm:pt-16 sm:pb-3 text-[#f4f1eb]">
+    <main className="relative flex min-h-[100svh] w-full items-center justify-center overflow-x-hidden bg-[#07070a] px-4 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-10 text-[#f4f1eb]">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute top-1/4 h-[min(70vw,550px)] w-[min(70vw,550px)] rounded-full bg-[#a875ff]/12 blur-[110px]" />
       <div className="pointer-events-none absolute bottom-1/4 h-[min(50vw,420px)] w-[min(50vw,420px)] rounded-full bg-[#7c5cff]/8 blur-[90px]" />
 
-      <div className="relative z-10 w-full max-w-[480px] my-auto">
+      <div className="relative z-10 w-full max-w-[480px] my-auto flex flex-col">
+        {/* Back navigation button */}
+        {step !== "calculating" ? (
+          <div className="mb-3.5 flex items-center justify-start">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] sm:text-[12px] font-medium text-white/60 backdrop-blur-md transition-all hover:border-white/20 hover:bg-white/[0.08] hover:text-white active:scale-95"
+            >
+              <ArrowLeft
+                size={14}
+                className="transition-transform duration-200 group-hover:-translate-x-0.5 text-white/60 group-hover:text-white"
+              />
+              <span>
+                {step === "intro"
+                  ? "Back to Home"
+                  : step === "result"
+                  ? "Back to Calculator"
+                  : "Back to Results"}
+              </span>
+            </button>
+          </div>
+        ) : null}
+
         <AnimatePresence mode="wait" custom={direction}>
           {step === "intro" ? (
             <motion.div
@@ -557,14 +596,21 @@ export default function CalculatorPage() {
           ) : null}
         </AnimatePresence>
 
-        {step !== "intro" && step !== "calculating" ? (
+        {step !== "calculating" ? (
           <div className="mt-3 text-center">
             <button
               type="button"
-              onClick={() => goToStep(step === "reclaim" ? "result" : "intro")}
-              className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-white/45 transition hover:text-white"
+              onClick={handleBack}
+              className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-white/40 transition hover:text-white"
             >
-              ← Back
+              <ArrowLeft size={11} />
+              <span>
+                {step === "intro"
+                  ? "Back to Home"
+                  : step === "reclaim"
+                  ? "Back to Results"
+                  : "Back to Inputs"}
+              </span>
             </button>
           </div>
         ) : null}

@@ -6,8 +6,8 @@ import {
   Facebook,
   Instagram,
   Linkedin,
-  Youtube,
 } from "lucide-react";
+import { FaYoutube } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -80,10 +80,7 @@ export default function Footer() {
               </SocialIcon>
 
               <SocialIcon>
-                <Youtube
-                  size={20}
-                  fill="currentColor"
-                />
+                <FaYoutube size={19} />
               </SocialIcon>
             </div>
           </div>
@@ -356,8 +353,8 @@ function SocialIcon({ children }) {
       href="#"
       className="
         flex
-        h-4
-        w-4
+        h-5
+        w-5
         items-center
         justify-center
         text-[#7137ff]

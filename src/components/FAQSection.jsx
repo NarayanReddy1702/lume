@@ -409,7 +409,7 @@ function HelpCard() {
       <h3 className="faq-exact-help-title">
         Still need help?
       </h3>
-      <p className="faq-exact-help-copy">
+      <p className="faq-exact-help-copy mb-7">
         Can't find what you're looking for? Ask us directly and we'll get back
         to you within 24 hours.
       </p>
