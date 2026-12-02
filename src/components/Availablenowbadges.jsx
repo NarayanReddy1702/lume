@@ -66,65 +66,89 @@ const AvailableNowBadges = () => {
     <div
       className="
         relative
-        w-[300px]
-        rounded-[24px]
+        w-full
+        rounded-[20px]
         border
-        border-white/[0.10]
-        bg-[#111013]
-        px-[24px]
-        py-[22px]
-        shadow-[0_20px_60px_rgba(0,0,0,0.35)]
+        border-white/[0.12]
+        bg-[#111015]/90
+        backdrop-blur-xl
+        px-4
+        py-4
+        shadow-[0_20px_60px_rgba(0,0,0,0.45)]
+        sm:px-5
+        sm:py-5
+        lg:w-[300px]
+        lg:rounded-[24px]
+        lg:border-white/[0.10]
+        lg:bg-[#111013]
+        lg:backdrop-blur-none
+        lg:px-[24px]
+        lg:py-[22px]
+        lg:shadow-[0_20px_60px_rgba(0,0,0,0.35)]
       "
     >
       <p
         className="
-          text-[14px]
+          text-center
+          text-[12px]
           font-medium
-          text-white/50
+          text-white/75
+          lg:text-left
+          lg:text-[14px]
+          lg:text-white/50
         "
       >
         Available now
       </p>
 
       {/* STORE BUTTONS */}
-      <div className="mt-[17px] flex gap-[11px]">
+      <div className="mt-3.5 grid grid-cols-2 gap-2.5 lg:mt-[17px] lg:flex lg:gap-[11px]">
         {/* APP STORE */}
         <a
           href="#"
           className="
             flex
-            h-[53px]
+            h-[48px]
             min-w-0
-            flex-1
             items-center
+            justify-center
             rounded-[11px]
             border
-            border-white/[0.08]
-            bg-black
-            px-[10px]
+            border-white/[0.10]
+            bg-black/90
+            px-2.5
             transition
             duration-300
-            hover:border-white/20
+            hover:border-white/25
+            lg:h-[53px]
+            lg:flex-1
+            lg:justify-start
+            lg:border-white/[0.08]
+            lg:bg-black
+            lg:px-[10px]
           "
         >
           {/* REAL APPLE ICON */}
           <FaApple
             className="
-              mr-[8px]
+              mr-2
               shrink-0
-              text-[25px]
+              text-[22px]
               text-white
+              lg:mr-[8px]
+              lg:text-[25px]
             "
           />
 
-          <span className="flex min-w-0 flex-col">
+          <span className="flex min-w-0 flex-col text-left">
             <span
               className="
                 whitespace-nowrap
-                text-[8px]
+                text-[7.5px]
                 font-normal
                 leading-none
                 text-white/70
+                lg:text-[8px]
               "
             >
               Download on the
@@ -134,11 +158,12 @@ const AvailableNowBadges = () => {
               className="
                 mt-[3px]
                 whitespace-nowrap
-                text-[13px]
+                text-[12px]
                 font-semibold
                 leading-none
                 tracking-[-0.3px]
                 text-white
+                sm:text-[13px]
               "
             >
               App Store
@@ -151,32 +176,39 @@ const AvailableNowBadges = () => {
           href="#"
           className="
             flex
-            h-[53px]
+            h-[48px]
             min-w-0
-            flex-1
             items-center
+            justify-center
             rounded-[11px]
             border
-            border-white/[0.08]
-            bg-black
-            px-[10px]
+            border-white/[0.10]
+            bg-black/90
+            px-2.5
             transition
             duration-300
-            hover:border-white/20
+            hover:border-white/25
+            lg:h-[53px]
+            lg:flex-1
+            lg:justify-start
+            lg:border-white/[0.08]
+            lg:bg-black
+            lg:px-[10px]
           "
         >
           <PlayIcon />
 
-          <span className="ml-[8px] flex min-w-0 flex-col">
+          <span className="ml-2 flex min-w-0 flex-col text-left lg:ml-[8px]">
             <span
               className="
                 whitespace-nowrap
-                text-[8px]
+                text-[7.5px]
                 font-normal
                 uppercase
                 leading-none
                 tracking-[0.3px]
                 text-white/70
+                lg:text-[8px]
               "
             >
               GET IT ON
@@ -186,11 +218,12 @@ const AvailableNowBadges = () => {
               className="
                 mt-[3px]
                 whitespace-nowrap
-                text-[13px]
+                text-[12px]
                 font-semibold
                 leading-none
                 tracking-[-0.3px]
                 text-white
+                sm:text-[13px]
               "
             >
               Google Play
@@ -200,16 +233,18 @@ const AvailableNowBadges = () => {
       </div>
 
       {/* RATING */}
-      <div className="mt-[17px] flex items-center">
-        <div className="flex items-center gap-[1px]">
+      <div className="mt-3.5 flex items-center justify-center lg:mt-[17px] lg:justify-start">
+        <div className="flex items-center gap-[1.5px]">
           {[...Array(5)].map((_, i) => (
             <Star
               key={i}
               className="
-                h-[17px]
-                w-[17px]
+                h-[15px]
+                w-[15px]
                 fill-amber-400
                 text-amber-400
+                lg:h-[17px]
+                lg:w-[17px]
               "
             />
           ))}
@@ -217,10 +252,12 @@ const AvailableNowBadges = () => {
 
         <span
           className="
-            ml-[8px]
-            text-[13px]
+            ml-2
+            text-[12px]
             font-semibold
             text-white
+            lg:ml-[8px]
+            lg:text-[13px]
           "
         >
           4.8
@@ -228,13 +265,16 @@ const AvailableNowBadges = () => {
 
         <span
           className="
-            ml-[7px]
+            ml-1.5
             whitespace-nowrap
-            text-[13px]
-            text-white/30
+            text-[12px]
+            text-white/50
+            lg:ml-[7px]
+            lg:text-[13px]
+            lg:text-white/30
           "
         >
-          150K+ ratings
+          (150K+ ratings)
         </span>
       </div>
     </div>

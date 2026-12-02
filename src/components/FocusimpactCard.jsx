@@ -90,16 +90,21 @@ const FocusImpactCard = () => {
     <div
       className="
         relative
-        h-[190px]
-        w-[340px]
+        h-[180px]
+        w-full
         overflow-hidden
-        rounded-[14px]
+        rounded-[20px]
         border
-        border-white/[0.08]
+        border-white/[0.12]
 
-        bg-[radial-gradient(ellipse_at_45%_-10%,#28163d_0%,#191121_35%,#0f0d14_65%,#0b0b0f_100%)]
+        bg-[radial-gradient(ellipse_at_45%_-10%,#2e1848_0%,#191124_38%,#0f0d16_68%,#0b0b10_100%)]
 
         shadow-[0_20px_50px_rgba(0,0,0,0.5)]
+        sm:h-[190px]
+        lg:w-[340px]
+        lg:rounded-[14px]
+        lg:border-white/[0.08]
+        lg:bg-[radial-gradient(ellipse_at_45%_-10%,#28163d_0%,#191121_35%,#0f0d14_65%,#0b0b0f_100%)]
       "
     >
       {/* PURPLE BACKGROUND GLOW */}
@@ -280,18 +285,22 @@ const FocusImpactCard = () => {
           pointer-events-none
           relative
           z-10
-          px-[17px]
-          pt-[16px]
+          px-5
+          pt-4
+          lg:px-[17px]
+          lg:pt-[16px]
         "
       >
         {/* TITLE */}
         <p
           className="
-            text-[11px]
+            text-[12px]
             font-medium
             leading-none
             tracking-[-0.1px]
-            text-white/40
+            text-white/65
+            lg:text-[11px]
+            lg:text-white/40
           "
         >
           Focus Impact
@@ -300,12 +309,15 @@ const FocusImpactCard = () => {
         {/* 2.4M ANIMATION */}
         <h2
           className="
-            mt-[18px]
-            text-[34px]
-            font-normal
+            mt-3.5
+            text-[32px]
+            font-medium
             leading-none
             tracking-[-1.4px]
             text-white
+            lg:mt-[18px]
+            lg:text-[34px]
+            lg:font-normal
           "
         >
           {stats.impact.toFixed(1)}M
@@ -318,12 +330,15 @@ const FocusImpactCard = () => {
         {/* 150K ANIMATION */}
         <p
           className="
-            mt-[7px]
-            text-[9.5px]
+            mt-2
+            text-[11px]
             font-normal
             leading-none
             tracking-[-0.1px]
-            text-white/35
+            text-white/55
+            lg:mt-[7px]
+            lg:text-[9.5px]
+            lg:text-white/35
           "
         >
           hours reclaimed by{" "}
@@ -338,27 +353,33 @@ const FocusImpactCard = () => {
         {/* 18% ANIMATION */}
         <div
           className="
-            mt-[8px]
+            mt-2.5
             flex
             items-center
             gap-[6px]
+            lg:mt-[8px]
           "
         >
           <span
             className="
               min-w-[28px]
-              rounded-[3px]
+              rounded-full
               bg-[#06361e]
 
-              px-[4px]
-              py-[2px]
+              px-2
+              py-[3px]
 
               text-center
-              text-[8px]
-              font-medium
+              text-[9.5px]
+              font-semibold
               leading-none
 
               text-[#17c96b]
+              lg:rounded-[3px]
+              lg:px-[4px]
+              lg:py-[2px]
+              lg:text-[8px]
+              lg:font-medium
             "
           >
             +{stats.percentage}%
@@ -366,9 +387,11 @@ const FocusImpactCard = () => {
 
           <span
             className="
-              text-[9.5px]
+              text-[11px]
               leading-none
-              text-white/30
+              text-white/55
+              lg:text-[9.5px]
+              lg:text-white/30
             "
           >
             vs. last month

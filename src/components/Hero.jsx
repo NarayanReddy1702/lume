@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Zap } from "lucide-react";
 import FocusImpactCard from "./FocusimpactCard.jsx";
 import AvailableNowBadges from "./Availablenowbadges.jsx";
 
@@ -15,21 +16,69 @@ export default function Hero() {
           min-h-[100svh]
           overflow-x-hidden
           overflow-y-visible
-          bg-cover
-          bg-center
-          bg-no-repeat
+          bg-[#040208]
           px-5
           pt-20
-          pb-8
+          pb-10
+          sm:px-8
           sm:pt-24
+          sm:pb-12
 
           lg:hidden
         "
-        style={{
-          backgroundImage: "url('/bg.png')",
-        }}
       >
-        <div className="relative z-10 mx-auto w-full max-w-[430px]">
+        {/* CURVED HORIZON BACKDROP BEHIND PHONE */}
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-x-0
+            top-[140px]
+            h-[580px]
+            bg-cover
+            bg-bottom
+            bg-no-repeat
+            sm:top-[160px]
+            sm:h-[680px]
+          "
+          style={{
+            backgroundImage: "url('/bg.png')",
+          }}
+        >
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#040208] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040208] via-[#040208]/75 to-transparent" />
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[430px] sm:max-w-[560px]">
+          {/* FOCUS MODE PILL */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-3.5"
+          >
+            <span
+              className="
+                inline-flex
+                items-center
+                gap-1.5
+                rounded-full
+                border
+                border-[#8b5cf6]/50
+                bg-[#170c30]/75
+                px-3.5
+                py-1
+                text-[11px]
+                font-medium
+                text-white/90
+                shadow-[0_0_20px_rgba(139,92,246,0.28)]
+              "
+            >
+              <Zap size={12} className="fill-[#a875ff] text-[#a875ff]" />
+              <span>Focus Mode</span>
+            </span>
+          </motion.div>
+
           {/* TITLE */}
           <motion.div
             initial={{
@@ -48,14 +97,15 @@ export default function Hero() {
             <h1
               className="
                 font-display
-                text-[48px]
+                text-[46px]
                 font-semibold
-                leading-[0.97]
-                tracking-[-1px]
+                leading-[0.98]
+                tracking-[-0.03em]
                 text-white
 
-                max-[390px]:text-[42px]
-                max-[350px]:text-[38px]
+                sm:text-[54px]
+                max-[390px]:text-[41px]
+                max-[350px]:text-[36px]
               "
             >
               Block
@@ -65,15 +115,16 @@ export default function Hero() {
 
             <p
               className="
-                mt-4
+                mt-2.5
                 font-display
-                text-[30px]
+                text-[28px]
                 italic
                 leading-none
-                text-lume-lilac/90
+                text-[#a875ff]
 
-                max-[390px]:text-[27px]
-                max-[350px]:text-[24px]
+                sm:text-[34px]
+                max-[390px]:text-[25px]
+                max-[350px]:text-[22px]
               "
             >
               Build focus
@@ -97,19 +148,20 @@ export default function Hero() {
             className="
               relative
               z-30
-              mt-4
-              sm:mt-6
-              max-w-[370px]
+              mt-3.5
+              sm:mt-4
+              max-w-[360px]
+              sm:max-w-[440px]
               text-left
-              text-[14px]
+              text-[13.5px]
               sm:text-[15px]
               leading-[1.5]
-              text-white/55
+              text-white/70
 
-              max-[390px]:text-[13px]
+              max-[380px]:text-[13px]
             "
           >
-            Outlast the noise of your feed. Deck lume gives your apps somewhere
+            Outlast the noise of your feed. Deck Lume gives your apps somewhere
             better to be.
           </motion.p>
 
@@ -120,8 +172,8 @@ export default function Hero() {
             className="
               relative
               z-10
-              -mt-14
-              sm:-mt-10
+              mt-2
+              sm:mt-3
               flex
               w-full
               justify-center
@@ -135,7 +187,7 @@ export default function Hero() {
               }}
               animate={{
                 opacity: 1,
-                y: -10,
+                y: 0,
                 scale: 1,
               }}
               transition={{
@@ -143,16 +195,16 @@ export default function Hero() {
                 delay: 0.15,
                 ease: "easeOut",
               }}
-              className="relative z-10 flex w-full justify-center"
+              className="relative z-10 flex w-full max-w-[360px] justify-center overflow-hidden sm:max-w-[420px]"
             >
               <img
                 src="/videos/video1.gif"
                 alt="Lume App Preview"
                 className="
+                  -mt-[36%]
+                  -mb-[26%]
                   h-auto
                   w-full
-                  max-w-[360px]
-                  sm:max-w-[400px]
                   object-contain
                 "
               />
@@ -177,24 +229,16 @@ export default function Hero() {
             className="
               relative
               z-30
-              -mt-6
-              sm:-mt-4
+              mx-auto
+              mt-2
+              sm:mt-3
               flex
               w-full
+              max-w-[400px]
               justify-center
             "
           >
-            <div
-              className="
-                origin-top
-                scale-[0.93]
-
-                max-[390px]:scale-[0.83]
-                max-[350px]:scale-[0.74]
-              "
-            >
-              <AvailableNowBadges />
-            </div>
+            <AvailableNowBadges />
           </motion.div>
 
           {/* FOCUS IMPACT */}
@@ -215,25 +259,16 @@ export default function Hero() {
             className="
               relative
               z-30
-              mt-3
+              mx-auto
+              mt-3.5
+              sm:mt-4
               flex
               w-full
+              max-w-[400px]
               justify-center
-              px-3
             "
           >
-            <div
-              className="
-                origin-top
-                w-fit
-                scale-[0.93]
-
-                max-[390px]:scale-[0.83]
-                max-[350px]:scale-[0.74]
-              "
-            >
-              <FocusImpactCard />
-            </div>
+            <FocusImpactCard />
           </motion.div>
         </div>
       </section>

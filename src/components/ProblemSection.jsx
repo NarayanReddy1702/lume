@@ -162,38 +162,65 @@ export default function LumeChoiceSection() {
         });
 
         /* =====================================================
-           PINNED TEXT REVEAL, THEN CARD FLIP
+           PINNED TEXT REVEAL, THEN CARD FLIP (DESKTOP ONLY PIN)
         ===================================================== */
 
-        const pinnedTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: isMobile ? "top 56px" : "top top",
-            end: pinDistance,
-            pin: contentRef.current,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        pinnedTimeline
-          .to(chars, {
-            color: "#ffffff",
-            stagger: 0.025,
-            duration: 1.4,
-            ease: "none",
-          }, "abc")
-          .to(nfcFlip, {
-            rotateY: 180,
-            duration: 1.8,
-            ease: "none",
-          }, "abc")
-          .to(nfcFlip, {
-            rotateY: 180,
-            duration: 0.4,
-            ease: "none",
+        if (isDesktop) {
+          const pinnedTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: pinDistance,
+              pin: contentRef.current,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
           });
+
+          pinnedTimeline
+            .to(chars, {
+              color: "#ffffff",
+              stagger: 0.025,
+              duration: 1.4,
+              ease: "none",
+            }, "abc")
+            .to(nfcFlip, {
+              rotateY: 180,
+              duration: 1.8,
+              ease: "none",
+            }, "abc")
+            .to(nfcFlip, {
+              rotateY: 180,
+              duration: 0.4,
+              ease: "none",
+            });
+        } else {
+          gsap.to(chars, {
+            color: "#ffffff",
+            stagger: 0.018,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 82%",
+              end: "top 30%",
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          gsap.to(nfcFlip, {
+            rotateY: 180,
+            ease: "none",
+            scrollTrigger: {
+              trigger: nfcCard,
+              start: "top 75%",
+              end: "bottom 25%",
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
 
         /* =====================================================
            NFC ENTRANCE
@@ -464,9 +491,9 @@ export default function LumeChoiceSection() {
         bg-black
 
         max-lg:min-h-0
-        max-lg:py-8
+        max-lg:py-4
 
-        max-sm:py-5
+        max-sm:py-3
       "
     >
       <div
@@ -485,10 +512,10 @@ export default function LumeChoiceSection() {
           max-lg:items-stretch
           max-lg:justify-center
           max-lg:px-6
-          max-lg:pt-16
+          max-lg:py-4
 
           max-sm:px-5
-          max-sm:pt-14
+          max-sm:py-2
         "
       >
         {/* =====================================================
@@ -644,11 +671,11 @@ export default function LumeChoiceSection() {
             items-center
             justify-center
 
-            max-lg:h-[360px]
+            max-lg:h-[310px]
             max-lg:min-h-0
             max-lg:w-full
 
-            max-sm:h-[330px]
+            max-sm:h-[285px]
             max-sm:min-h-0
           "
         >

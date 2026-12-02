@@ -77,18 +77,16 @@ export default function FeaturesSection() {
     mm.add(
       {
         isDesktop: "(min-width: 768px)",
-        isMobile: "(max-width: 767px)",
       },
-      (context) => {
-        const { isDesktop } = context.conditions;
+      () => {
         const total = FEATURES.length;
 
         ScrollTrigger.create({
           trigger: sectionRef.current,
-          start: isDesktop ? "top 72px" : "top top",
-          end: isDesktop ? `+=${total * 850}` : `+=${total * 440}`,
+          start: "top 72px",
+          end: `+=${total * 850}`,
           pin: true,
-          scrub: isDesktop ? 1 : 0.65,
+          scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -305,15 +303,16 @@ export default function FeaturesSection() {
           className="
             relative
             flex
-            h-[100svh]
-            min-h-[600px]
+            h-auto
             w-full
             items-center
             justify-center
             overflow-hidden
             bg-white
-            py-6
-            sm:py-8
+            pt-20
+            pb-12
+            sm:pt-24
+            sm:pb-14
             md:h-[100svh]
             md:min-h-[560px]
             md:pb-3
@@ -332,9 +331,8 @@ export default function FeaturesSection() {
               h-full
               w-full
               max-w-[1400px]
-              gap-3
-              sm:gap-4
-              px-4
+              gap-0
+              px-5
               sm:px-8
               md:grid
               md:h-full
@@ -423,7 +421,7 @@ export default function FeaturesSection() {
             {/* ==================================================
                 MOBILE PINNED INTRO (<md)
             ================================================== */}
-            <div className="order-1 flex w-full flex-col items-start md:hidden">
+            <div className="order-1 flex w-full max-w-[440px] flex-col items-start md:hidden">
               <span
                 className="
                   inline-flex
@@ -432,11 +430,12 @@ export default function FeaturesSection() {
                   justify-center
                   rounded-full
                   border
-                  border-black/50
-                  px-8
-                  py-2
-                  text-[9px]
+                  border-black/45
+                  px-5
+                  py-1.5
+                  text-[11px]
                   font-medium
+                  text-black
                 "
               >
                 Features
@@ -444,14 +443,14 @@ export default function FeaturesSection() {
 
               <h2
                 className="
-                  mt-3
-                  max-w-[340px]
+                  mt-4
                   text-[34px]
-                  font-medium
-                  leading-[0.96]
-                  tracking-[-0.045em]
+                  font-semibold
+                  leading-[1.06]
+                  tracking-[-0.035em]
                   text-black
-                  max-[380px]:text-[31px]
+                  max-[380px]:text-[30px]
+                  max-[340px]:text-[27px]
                 "
               >
                 A smarter toolkit for
@@ -467,11 +466,10 @@ export default function FeaturesSection() {
               <p
                 className="
                   mt-3
-                  max-w-[330px]
-                  text-[14px]
-                  leading-[1.55]
-                  text-black/50
-                  max-[380px]:text-[13px]
+                  text-[13.5px]
+                  leading-[1.45]
+                  text-[#6b6b78]
+                  max-[380px]:text-[12.5px]
                 "
               >
                 Lume combines smart software with a physical NFC card to make
@@ -483,9 +481,9 @@ export default function FeaturesSection() {
             {/* ==================================================
                 MOBILE ACTIVE FEATURE CONTROLLER (<md)
             ================================================== */}
-            <div className="order-2 flex w-full flex-col items-center text-center md:hidden">
+            <div className="order-2 mt-6 flex w-full max-w-[440px] flex-col items-center text-center md:hidden">
               {/* STEP PILLS */}
-              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-4 mb-3">
+              <div className="flex w-full items-center justify-center gap-1.5 sm:gap-2.5 mb-5">
                 {FEATURES.map((feat, idx) => {
                   const isCur = activeIndex === idx;
                   return (
@@ -494,17 +492,18 @@ export default function FeaturesSection() {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       className={`
-                        min-h-8 px-3 rounded-full text-[12px] font-semibold transition-all duration-300 flex items-center gap-1.5
+                        flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold whitespace-nowrap shrink-0 transition-all duration-300
+                        max-[360px]:py-1 max-[360px]:text-[10.5px]
                         ${
                           isCur
-                            ? "bg-gradient-to-r from-[#9747ff] to-[#7437ff] text-white shadow-md shadow-purple-500/30 scale-105"
-                            : "bg-black/5 text-[#85859a] hover:bg-black/10"
+                            ? "bg-gradient-to-r from-[#8b3dff] to-[#6b2cf5] px-3.5 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
+                            : "bg-[#f3f3f6] px-2.5 max-[360px]:px-2 text-[#6d6d7c] hover:bg-[#e8e8ee]"
                         }
                       `}
                     >
                       <span>{feat.number}</span>
                       {isCur && (
-                        <span className="max-[360px]:hidden text-[11px]">
+                        <span className="text-[11.5px] max-[360px]:text-[10.5px]">
                           {feat.title}
                         </span>
                       )}
@@ -514,11 +513,11 @@ export default function FeaturesSection() {
               </div>
 
               {/* ACTIVE TITLE & DESCRIPTION */}
-              <div className="max-w-md px-4">
-                <h3 className="text-xl sm:text-2xl font-bold text-black tracking-tight">
+              <div className="max-w-[340px] sm:max-w-md px-2">
+                <h3 className="text-[21px] sm:text-2xl font-semibold text-[#111118] tracking-[-0.025em]">
                   {FEATURES[activeIndex].title}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#85859a] leading-relaxed line-clamp-3">
+                <p className="mt-2 text-[12.5px] sm:text-sm text-[#6d6d7c] leading-[1.5]">
                   {FEATURES[activeIndex].description}
                 </p>
               </div>
@@ -673,25 +672,24 @@ export default function FeaturesSection() {
 
                 relative
 
+                mt-6
                 flex
-                flex-1
+                w-full
+                max-w-[400px]
+                h-[250px]
 
                 items-center
                 justify-center
 
                 [perspective:1200px]
 
-                  h-auto
-                  min-h-[300px]
-                  sm:min-h-[360px]
-                  md:h-[min(60vh,520px)]
-                  lg:h-[min(60vh,540px)]
-                max-h-full
-
-                w-full
-
-                max-w-[330px]
-                sm:max-w-[390px]
+                sm:max-w-[440px]
+                sm:h-[295px]
+                md:mt-0
+                md:flex-1
+                md:h-[min(60vh,520px)]
+                lg:h-[min(60vh,540px)]
+                md:max-h-full
                 md:max-w-none
               "
             >
@@ -706,13 +704,15 @@ export default function FeaturesSection() {
                   h-full
                   w-full
                   overflow-hidden
-                  rounded-[28px]
+                  rounded-[24px]
+                  md:rounded-[28px]
                   bg-gradient-to-br
-                  from-[#e0d8ff]
-                  via-[#d7cbff]
-                  to-[#cbbbff]
-                  shadow-lg
-                  shadow-purple-500/10
+                  from-[#e2d7ff]
+                  via-[#d5c5ff]
+                  to-[#c5b2ff]
+                  shadow-[0_24px_48px_-8px_rgba(139,92,246,0.28)]
+                  md:shadow-lg
+                  md:shadow-purple-500/10
                   will-change-transform
                 "
               />
@@ -727,12 +727,17 @@ export default function FeaturesSection() {
                   flex
                   h-full
                   w-full
-                  items-center
+                  items-start
                   justify-center
-                  p-4
-                  sm:p-6
+                  overflow-hidden
+                  px-5
+                  pt-3
+                  pb-0
+                  rounded-[24px]
+                  md:items-center
+                  md:overflow-visible
                   md:p-8
-                  rounded-[28px]
+                  md:rounded-[28px]
                   [transform-style:preserve-3d]
                   will-change-transform
                 "
@@ -748,15 +753,17 @@ export default function FeaturesSection() {
                   }
                   className="
                     h-auto
-                    max-h-[98%]
-                    w-auto
-                    max-w-[96%]
-                    sm:max-w-[92%]
-                    md:max-w-[86%]
-                    origin-bottom
+                    w-[78%]
+                    max-w-[275px]
+                    origin-top
                     object-contain
                     will-change-[transform,opacity]
                     select-none
+                    md:h-auto
+                    md:max-h-[98%]
+                    md:w-auto
+                    md:max-w-[86%]
+                    md:origin-bottom
                   "
                   draggable="false"
                 />

@@ -83,11 +83,11 @@ export default function BenefitsSection() {
       id="benefits"
       className="
         relative
-        min-h-screen
         w-full
         overflow-hidden
         bg-black
         text-white
+        lg:min-h-screen
       "
     >
       <div
@@ -95,8 +95,10 @@ export default function BenefitsSection() {
           mx-auto
           w-full
           max-w-[1200px]
-          px-6
-          py-16
+          px-5
+          py-12
+          sm:px-8
+          sm:py-14
           md:px-10
           md:py-20
         "
@@ -112,12 +114,15 @@ export default function BenefitsSection() {
             className="
               rounded-full
               border
-              border-white/50
+              border-white/45
               px-5
               py-1.5
-              text-[9px]
+              text-[11px]
+              font-medium
               tracking-wide
               text-white
+              md:border-white/50
+              md:text-[9px]
             "
           >
             Benefits
@@ -128,16 +133,24 @@ export default function BenefitsSection() {
           <h2
             className="
               mt-5
-              max-w-[650px]
-              text-[clamp(36px,4vw,40px)]
-              font-medium
-              leading-[0.95]
-              tracking-[-0.04em]
+              max-w-[330px]
+              text-[34px]
+              font-semibold
+              leading-[1.06]
+              tracking-[-0.035em]
+              text-white
+              sm:max-w-[540px]
+              sm:text-[38px]
+              md:max-w-[650px]
+              md:text-[clamp(36px,4vw,40px)]
+              md:font-medium
+              md:leading-[0.95]
+              md:tracking-[-0.04em]
             "
           >
             One card. More time for
-            <br />
-            what matters.
+            <br className="hidden sm:inline" />
+            {" "}what matters.
           </h2>
 
           {/* DESCRIPTION */}
@@ -145,10 +158,16 @@ export default function BenefitsSection() {
           <p
             className="
               mt-4
-              max-w-[570px]
-              text-[11px]
-              leading-[1.6]
-              text-white/45
+              max-w-[340px]
+              text-[13.5px]
+              leading-[1.55]
+              text-white/60
+              sm:max-w-[520px]
+              sm:text-[14px]
+              md:max-w-[570px]
+              md:text-[11px]
+              md:leading-[1.6]
+              md:text-white/45
             "
           >
             Lume helps you spend less time fighting
@@ -163,12 +182,17 @@ export default function BenefitsSection() {
 
         <div
           className="
-            mt-12
+            mx-auto
+            mt-8
             flex
+            max-w-[330px]
             flex-wrap
             items-center
             justify-center
-            gap-3
+            gap-x-5
+            gap-y-2.5
+            sm:max-w-none
+            md:mt-12
             md:gap-7
           "
         >
@@ -186,17 +210,23 @@ export default function BenefitsSection() {
                   group
                   flex
                   items-center
-                  gap-2
-                  rounded-[11px]
+                  gap-2.5
+                  rounded-[12px]
                   px-4
-                  py-3
-                  text-[13px]
+                  py-2.5
+                  text-[14px]
+                  font-medium
                   transition-all
                   duration-300
+                  md:gap-2
+                  md:rounded-[11px]
+                  md:py-3
+                  md:text-[13px]
+                  md:font-normal
                   ${
                     isActive
-                      ? "bg-white text-black shadow-[0_10px_30px_rgba(255,255,255,0.08)]"
-                      : "bg-transparent text-white hover:bg-white/5"
+                      ? "bg-white px-5 py-3 text-black shadow-[0_10px_30px_rgba(255,255,255,0.12)] md:px-4 md:shadow-[0_10px_30px_rgba(255,255,255,0.08)]"
+                      : "bg-transparent text-white/90 hover:bg-white/5 md:text-white"
                   }
                 `}
               >
@@ -227,10 +257,12 @@ export default function BenefitsSection() {
 
         <div
           className="
-            mt-8
+            mt-7
             grid
             items-center
-            gap-12
+            gap-6
+            sm:mt-8
+            sm:gap-8
             md:grid-cols-[1fr_0.9fr]
             md:gap-14
           "
@@ -242,11 +274,13 @@ export default function BenefitsSection() {
           <div
             className="
               relative
-              h-[300px]
+              h-[235px]
               overflow-hidden
-              rounded-[12px]
+              rounded-[14px]
               bg-[#171717]
+              sm:h-[290px]
               md:h-[350px]
+              md:rounded-[12px]
             "
           >
             {/* STACKED PRELOADED IMAGES WITH SMOOTH CROSS-FADE */}
@@ -311,7 +345,7 @@ export default function BenefitsSection() {
               TEXT CONTENT
           ================================================= */}
 
-          <div className="min-h-[260px] max-w-[430px]">
+          <div className="min-h-0 max-w-[430px] md:min-h-[260px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeBenefit.id}
@@ -323,10 +357,12 @@ export default function BenefitsSection() {
                 {/* TITLE */}
                 <h3
                   className="
-                    text-[26px]
-                    font-medium
+                    text-[24px]
+                    font-semibold
                     tracking-[-0.025em]
+                    sm:text-[26px]
                     md:text-[30px]
+                    md:font-medium
                   "
                 >
                   {activeBenefit.title}
@@ -337,8 +373,9 @@ export default function BenefitsSection() {
                   <p
                     className="
                       mt-1
-                      text-[12px]
+                      text-[13px]
                       text-white/75
+                      md:text-[12px]
                     "
                   >
                     {activeBenefit.subtitle}
@@ -348,39 +385,47 @@ export default function BenefitsSection() {
                 {/* DESCRIPTION */}
                 <p
                   className="
-                    mt-5
-                    text-[12px]
-                    leading-[1.6]
-                    text-white/40
+                    mt-3
+                    text-[13.5px]
+                    leading-[1.55]
+                    text-white/60
+                    md:mt-5
+                    md:text-[12px]
+                    md:leading-[1.6]
+                    md:text-white/40
                   "
                 >
                   {activeBenefit.description}
                 </p>
 
                 {/* POINTS */}
-                <div className="mt-6 flex flex-col gap-2.5">
+                <div className="mt-4 flex flex-col gap-2.5 md:mt-6">
                   {activeBenefit.points.map((point) => (
                     <div
                       key={point}
                       className="
                         flex
                         items-center
-                        gap-2
+                        gap-2.5
+                        md:gap-2
                       "
                     >
                       {/* PURPLE CHECK */}
                       <span
                         className="
                           flex
-                          h-[13px]
-                          w-[13px]
+                          h-4
+                          w-4
                           shrink-0
                           items-center
                           justify-center
                           rounded-full
                           bg-[#7137ff]
-                          text-[8px]
+                          text-[9px]
                           text-white
+                          md:h-[13px]
+                          md:w-[13px]
+                          md:text-[8px]
                         "
                       >
                         ✓
@@ -388,8 +433,9 @@ export default function BenefitsSection() {
 
                       <span
                         className="
-                          text-[10px]
+                          text-[13px]
                           text-white/85
+                          md:text-[10px]
                         "
                       >
                         {point}
