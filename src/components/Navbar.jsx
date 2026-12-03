@@ -216,6 +216,35 @@ useEffect(() => {
      NAVIGATION CLICK
   ============================================================ */
 
+  const scrollToTarget = (target) => {
+    const lenis = window.__lumeLenis;
+
+    if (target === "home") {
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 0.9 });
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+      return;
+    }
+
+    const section = document.getElementById(target);
+    if (!section) return;
+
+    if (lenis) {
+      lenis.scrollTo(section, { offset: 0, duration: 1 });
+    } else {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top,
+        behavior: "smooth",
+      });
+    }
+  };
+
   const handleNavigation = (link) => {
     setMobileMenuOpen(false);
 
@@ -233,39 +262,22 @@ useEffect(() => {
 
     if (target === "home") {
       setActiveSection("home");
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
       window.history.replaceState(null, "", window.location.pathname);
-      return;
+    } else {
+      const section = document.getElementById(target);
+      if (!section) return;
+      setActiveSection(target);
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}#${target}`
+      );
     }
 
-    const section = document.getElementById(target);
-
-    if (!section) return;
-
-    /*
-      Update URL immediately
-    */
-
-    const newUrl = `${window.location.pathname}#${target}`;
-
-    setActiveSection(target);
-
-    window.history.replaceState(
-      null,
-      "",
-      newUrl
-    );
-
-    /*
-      Scroll to section
-    */
-
-    section.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToTarget(target);
+      });
     });
   };
 
@@ -308,6 +320,7 @@ useEffect(() => {
         {/* LOGO */}
 
         <button
+          type="button"
           onClick={() => handleNavigation({ target: "home" })}
           className="flex items-center"
         >
@@ -421,6 +434,7 @@ useEffect(() => {
                 return (
                   <li key={link.name}>
                     <button
+                      type="button"
                       onClick={() => handleNavigation(link)}
                       className={`flex w-full items-center justify-between py-2 transition-colors ${
                         active

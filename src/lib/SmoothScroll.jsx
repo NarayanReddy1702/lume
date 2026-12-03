@@ -23,6 +23,8 @@ export default function SmoothScroll({ children }) {
       touchMultiplier: 1.2,
     })
 
+    window.__lumeLenis = lenis
+
     // Tell ScrollTrigger to re-measure whenever Lenis moves the page
     lenis.on('scroll', ScrollTrigger.update)
 
@@ -48,6 +50,9 @@ export default function SmoothScroll({ children }) {
 
     return () => {
       isActive = false
+      if (window.__lumeLenis === lenis) {
+        delete window.__lumeLenis
+      }
       window.removeEventListener('load', refresh)
       window.removeEventListener('resize', refresh)
       lenis.off?.('scroll', ScrollTrigger.update)

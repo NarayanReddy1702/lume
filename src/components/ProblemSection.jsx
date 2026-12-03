@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -29,19 +30,221 @@ export default function LumeChoiceSection() {
   const bottomFloatRef = useRef(null);
   const bottomNumberRef = useRef(null);
 
+  const mobileNfcCardRef = useRef(null);
+  const mobileNfcFlipRef = useRef(null);
+  const mobileNfcFloatRef = useRef(null);
+  const mobileTopCardRef = useRef(null);
+  const mobileTopFloatRef = useRef(null);
+  const mobileTopNumberRef = useRef(null);
+  const mobileBottomCardRef = useRef(null);
+  const mobileBottomFloatRef = useRef(null);
+  const mobileBottomNumberRef = useRef(null);
+
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(sectionRef);
 
     mm.add(
       {
         isDesktop: "(min-width: 1024px)",
-        isTablet: "(min-width: 768px) and (max-width: 1023px)",
-        isMobile: "(max-width: 767px)",
+        isMobileOrTablet: "(max-width: 1023px)",
       },
       (context) => {
-        const { isDesktop, isTablet, isMobile } = context.conditions;
-        const chars = gsap.utils.toArray(".choice-text .char");
-        const pinDistance = isDesktop ? "+=280%" : isTablet ? "+=240%" : "+=190%";
+        const { isDesktop } = context.conditions;
+        if (!isDesktop) {
+          const mobileWhiteChars = gsap.utils.toArray(".mobile-choice-white .char");
+          const mobilePurpleChars = gsap.utils.toArray(".mobile-choice-purple .char");
+
+          const mNfcCard = mobileNfcCardRef.current;
+          const mNfcFlip = mobileNfcFlipRef.current;
+          const mNfcFloat = mobileNfcFloatRef.current;
+          const mTopCard = mobileTopCardRef.current;
+          const mTopFloat = mobileTopFloatRef.current;
+          const mTopNumber = mobileTopNumberRef.current;
+          const mBottomCard = mobileBottomCardRef.current;
+          const mBottomFloat = mobileBottomFloatRef.current;
+          const mBottomNumber = mobileBottomNumberRef.current;
+
+          gsap.set(mobileWhiteChars, { color: "#686876" });
+          gsap.set(mobilePurpleChars, { color: "#686876" });
+
+          gsap.set(mNfcCard, {
+            opacity: 0,
+            scale: 0.92,
+            rotate: -12,
+            transformOrigin: "center center",
+          });
+
+          gsap.set(mNfcFlip, {
+            rotateY: 0,
+            transformPerspective: 1200,
+            transformStyle: "preserve-3d",
+            transformOrigin: "center center",
+          });
+
+          gsap.set(mTopCard, { opacity: 0, x: -16, y: -8, scale: 0.96 });
+          gsap.set(mBottomCard, { opacity: 0, x: 16, y: 8, scale: 0.96 });
+          if (mTopNumber) mTopNumber.textContent = "0%";
+          if (mBottomNumber) mBottomNumber.textContent = "0%";
+
+          // Scroll-triggered text illumination (no pinning)
+          const textTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 85%",
+              end: "top 35%",
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          textTl
+            .to(
+              mobileWhiteChars,
+              {
+                color: "#ffffff",
+                stagger: 0.02,
+                ease: "none",
+              },
+              0
+            )
+            .to(
+              mobilePurpleChars,
+              {
+                color: "#a875ff",
+                stagger: 0.02,
+                ease: "none",
+              },
+              0.25
+            );
+
+          // Card entrances
+          gsap.to(mNfcCard, {
+            opacity: 1,
+            scale: 1,
+            rotate: -8,
+            duration: 0.95,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: mNfcCard,
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          // 3D Card Flip on scroll
+          gsap.to(mNfcFlip, {
+            rotateY: 180,
+            ease: "none",
+            scrollTrigger: {
+              trigger: mNfcCard,
+              start: "top 75%",
+              end: "bottom 22%",
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          gsap.to(mTopCard, {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            delay: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: mTopCard,
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          gsap.to(
+            { value: 0 },
+            {
+              value: 87,
+              duration: 1.1,
+              delay: 0.15,
+              ease: "power2.out",
+              snap: { value: 1 },
+              onUpdate() {
+                if (mTopNumber) {
+                  mTopNumber.textContent = `${this.targets()[0].value}%`;
+                }
+              },
+              scrollTrigger: {
+                trigger: mTopCard,
+                start: "top 86%",
+                once: true,
+              },
+            }
+          );
+
+          gsap.to(mBottomCard, {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            delay: 0.2,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: mBottomCard,
+              start: "top 88%",
+              once: true,
+            },
+          });
+
+          gsap.to(
+            { value: 0 },
+            {
+              value: -47,
+              duration: 1.1,
+              delay: 0.25,
+              ease: "power2.out",
+              snap: { value: 1 },
+              onUpdate() {
+                if (mBottomNumber) {
+                  mBottomNumber.textContent = `${this.targets()[0].value}%`;
+                }
+              },
+              scrollTrigger: {
+                trigger: mBottomCard,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+
+          // Continuous floating motion
+          gsap.to(mNfcFloat, {
+            y: -6,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+          gsap.to(mTopFloat, {
+            y: -6,
+            duration: 2.7,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+          gsap.to(mBottomFloat, {
+            y: -5,
+            duration: 3.2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+
+          ScrollTrigger.refresh();
+          return;
+        }
+        const desktopWhiteChars = gsap.utils.toArray(".desktop-choice-white .char");
+        const desktopPurpleChars = gsap.utils.toArray(".desktop-choice-purple .char");
+        const pinDistance = "+=280%";
 
         const nfcCard = nfcCardRef.current;
         const nfcFlip = nfcFlipRef.current;
@@ -59,92 +262,36 @@ export default function LumeChoiceSection() {
            INITIAL STATES
         ===================================================== */
 
-        gsap.set(chars, {
-          color: "#555555",
+        gsap.set(desktopWhiteChars, { color: "#686876" });
+        gsap.set(desktopPurpleChars, { color: "#686876" });
+
+        gsap.set(nfcCard, {
+          opacity: 0,
+          x: 70,
+          y: 0,
+          rotate: -12,
+          scale: 0.92,
+          zIndex: 10,
+          transformOrigin: "center center",
         });
 
-        if (isDesktop) {
-          gsap.set(nfcCard, {
-            opacity: 0,
-            x: 70,
-            y: 0,
-            scale: 0.92,
-            zIndex: 10,
-            transformOrigin: "center center",
-          });
+        gsap.set(topCard, {
+          opacity: 0,
+          x: -40,
+          y: -30,
+          scale: 0.92,
+          rotate: -4,
+          zIndex: 40,
+        });
 
-          gsap.set(topCard, {
-            opacity: 0,
-            x: -40,
-            y: -30,
-            scale: 0.92,
-            rotate: -4,
-            zIndex: 40,
-          });
-
-          gsap.set(bottomCard, {
-            opacity: 0,
-            x: 40,
-            y: 30,
-            scale: 0.92,
-            rotate: 4,
-            zIndex: 40,
-          });
-        } else if (isTablet) {
-          gsap.set(nfcCard, {
-            opacity: 0,
-            x: 48,
-            y: 0,
-            scale: 0.92,
-            zIndex: 10,
-            transformOrigin: "center center",
-          });
-
-          gsap.set(topCard, {
-            opacity: 0,
-            x: -28,
-            y: -24,
-            scale: 0.92,
-            rotate: -4,
-            zIndex: 40,
-          });
-
-          gsap.set(bottomCard, {
-            opacity: 0,
-            x: 28,
-            y: 24,
-            scale: 0.92,
-            rotate: 4,
-            zIndex: 40,
-          });
-        } else {
-          gsap.set(nfcCard, {
-            opacity: 0,
-            x: 0,
-            y: 20,
-            scale: 0.96,
-            zIndex: 10,
-            transformOrigin: "center center",
-          });
-
-          gsap.set(topCard, {
-            opacity: 0,
-            x: 0,
-            y: 20,
-            scale: 0.96,
-            rotate: -2,
-            zIndex: 40,
-          });
-
-          gsap.set(bottomCard, {
-            opacity: 0,
-            x: 0,
-            y: 20,
-            scale: 0.96,
-            rotate: 2,
-            zIndex: 40,
-          });
-        }
+        gsap.set(bottomCard, {
+          opacity: 0,
+          x: 40,
+          y: 30,
+          scale: 0.92,
+          rotate: 4,
+          zIndex: 40,
+        });
 
         gsap.set(nfcFlip, {
           rotateY: 0,
@@ -165,62 +312,53 @@ export default function LumeChoiceSection() {
            PINNED TEXT REVEAL, THEN CARD FLIP (DESKTOP ONLY PIN)
         ===================================================== */
 
-        if (isDesktop) {
-          const pinnedTimeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: pinDistance,
-              pin: contentRef.current,
-              scrub: 1,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
+        const pinnedTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: pinDistance,
+            pin: contentRef.current,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
 
-          pinnedTimeline
-            .to(chars, {
+        pinnedTimeline
+          .to(
+            desktopWhiteChars,
+            {
               color: "#ffffff",
               stagger: 0.025,
               duration: 1.4,
               ease: "none",
-            }, "abc")
-            .to(nfcFlip, {
+            },
+            "abc"
+          )
+          .to(
+            desktopPurpleChars,
+            {
+              color: "#a875ff",
+              stagger: 0.025,
+              duration: 0.7,
+              ease: "none",
+            },
+            "abc+=0.45"
+          )
+          .to(
+            nfcFlip,
+            {
               rotateY: 180,
               duration: 1.8,
               ease: "none",
-            }, "abc")
-            .to(nfcFlip, {
-              rotateY: 180,
-              duration: 0.4,
-              ease: "none",
-            });
-        } else {
-          gsap.to(chars, {
-            color: "#ffffff",
-            stagger: 0.018,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 82%",
-              end: "top 30%",
-              scrub: 0.6,
-              invalidateOnRefresh: true,
             },
-          });
-
-          gsap.to(nfcFlip, {
+            "abc"
+          )
+          .to(nfcFlip, {
             rotateY: 180,
+            duration: 0.4,
             ease: "none",
-            scrollTrigger: {
-              trigger: nfcCard,
-              start: "top 75%",
-              end: "bottom 25%",
-              scrub: 0.8,
-              invalidateOnRefresh: true,
-            },
           });
-        }
 
         /* =====================================================
            NFC ENTRANCE
@@ -230,12 +368,13 @@ export default function LumeChoiceSection() {
           opacity: 1,
           x: 0,
           y: 0,
+          rotate: -8,
           scale: 1,
           duration: 1.2,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: isDesktop || isTablet ? "top 75%" : "top 70%",
+            start: "top 75%",
             once: true,
           },
         });
@@ -249,13 +388,13 @@ export default function LumeChoiceSection() {
           x: 0,
           y: 0,
           scale: 1,
-          rotate: isDesktop ? 0 : -2,
+          rotate: 0,
           duration: 1,
           delay: 0.15,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: isDesktop || isTablet ? "top 72%" : "top 70%",
+            start: "top 72%",
             once: true,
           },
         });
@@ -271,11 +410,13 @@ export default function LumeChoiceSection() {
               value: 1,
             },
             onUpdate() {
-              topNumber.textContent = `${this.targets()[0].value}%`;
+              if (topNumber) {
+                topNumber.textContent = `${this.targets()[0].value}%`;
+              }
             },
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: isDesktop || isTablet ? "top 72%" : "top 70%",
+              start: "top 72%",
               once: true,
             },
           }
@@ -290,13 +431,13 @@ export default function LumeChoiceSection() {
           x: 0,
           y: 0,
           scale: 1,
-          rotate: isDesktop ? 0 : 2,
+          rotate: 0,
           duration: 1,
           delay: 0.3,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: isDesktop || isTablet ? "top 70%" : "top 68%",
+            start: "top 70%",
             once: true,
           },
         });
@@ -312,11 +453,13 @@ export default function LumeChoiceSection() {
               value: 1,
             },
             onUpdate() {
-              bottomNumber.textContent = `${this.targets()[0].value}%`;
+              if (bottomNumber) {
+                bottomNumber.textContent = `${this.targets()[0].value}%`;
+              }
             },
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: isDesktop || isTablet ? "top 70%" : "top 68%",
+              start: "top 70%",
               once: true,
             },
           }
@@ -329,119 +472,47 @@ export default function LumeChoiceSection() {
         const upliftTimeline = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: isDesktop || isTablet ? "top 58%" : "top 45%",
-            end: isDesktop || isTablet ? "bottom 20%" : "bottom bottom",
+            start: "top 58%",
+            end: "bottom 20%",
             scrub: 1.2,
             invalidateOnRefresh: true,
           },
         });
 
-        if (isDesktop) {
-          upliftTimeline.to(
-            nfcCard,
-            {
-              y: -85,
-              x: -8,
-              scale: 1.03,
-              ease: "none",
-            },
-            0
-          );
+        upliftTimeline.to(
+          nfcCard,
+          {
+            y: -85,
+            x: -8,
+            scale: 1.03,
+            ease: "none",
+          },
+          0
+        );
 
-          upliftTimeline.to(
-            topCard,
-            {
-              y: -90,
-              x: -15,
-              scale: 1.02,
-              rotate: -3,
-              ease: "none",
-            },
-            0
-          );
+        upliftTimeline.to(
+          topCard,
+          {
+            y: -90,
+            x: -15,
+            scale: 1.02,
+            rotate: -3,
+            ease: "none",
+          },
+          0
+        );
 
-          upliftTimeline.to(
-            bottomCard,
-            {
-              y: -85,
-              x: 8,
-              scale: 1.02,
-              rotate: 2,
-              ease: "none",
-            },
-            0
-          );
-        } else if (isTablet) {
-          upliftTimeline.to(
-            nfcCard,
-            {
-              y: -78,
-              x: -6,
-              scale: 1.02,
-              ease: "none",
-            },
-            0
-          );
-
-          upliftTimeline.to(
-            topCard,
-            {
-              y: -82,
-              x: -10,
-              scale: 1.01,
-              rotate: -3,
-              ease: "none",
-            },
-            0
-          );
-
-          upliftTimeline.to(
-            bottomCard,
-            {
-              y: -78,
-              x: 6,
-              scale: 1.01,
-              rotate: 2,
-              ease: "none",
-            },
-            0
-          );
-        } else {
-          upliftTimeline.to(
-            nfcCard,
-            {
-              y: -20,
-              x: 0,
-              scale: 1.01,
-              ease: "none",
-            },
-            0
-          );
-
-          upliftTimeline.to(
-            topCard,
-            {
-              y: -15,
-              x: 0,
-              scale: 1.01,
-              rotate: -2,
-              ease: "none",
-            },
-            0
-          );
-
-          upliftTimeline.to(
-            bottomCard,
-            {
-              y: -15,
-              x: 0,
-              scale: 1.01,
-              rotate: 2,
-              ease: "none",
-            },
-            0
-          );
-        }
+        upliftTimeline.to(
+          bottomCard,
+          {
+            y: -85,
+            x: 8,
+            scale: 1.02,
+            rotate: 2,
+            ease: "none",
+          },
+          0
+        );
 
         /* =====================================================
            FLOATING
@@ -485,216 +556,294 @@ export default function LumeChoiceSection() {
       ref={sectionRef}
       className="
         relative
-        min-h-screen
         w-full
         overflow-hidden
-        bg-black
-
-        max-lg:min-h-0
-        max-lg:py-4
-
-        max-sm:py-3
+        bg-[#040208]
+        lg:min-h-screen
+        lg:bg-black
       "
     >
+      {/* =====================================================
+          MOBILE & TABLET VERSION (<lg)
+      ====================================================== */}
+      <div className="relative lg:hidden">
+        {/* Ambient Purple & Horizon Glows */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_45%,rgba(124,58,237,0.22),transparent_72%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(ellipse_85%_50%_at_50%_75%,rgba(147,83,255,0.42),rgba(104,44,214,0.16)_50%,transparent_75%)]" />
+
+        <div className="relative z-10 mx-auto w-full max-w-[540px] px-5 py-8 sm:px-8 sm:py-10">
+          {/* HEADING & SUBTITLE */}
+          <div>
+            <h2 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[34px] max-[365px]:text-[25px]">
+              <span className="mobile-choice-white block">
+                <SplitText text="Your phone isn't" charClassName="text-[#686876]" />
+              </span>
+              <span className="mobile-choice-white block">
+                <SplitText text="the problem." charClassName="text-[#686876]" />
+              </span>
+              <span className="block">
+                <span className="mobile-choice-white">
+                  <SplitText text="The" charClassName="text-[#686876]" />
+                </span>{" "}
+                <span className="mobile-choice-purple">
+                  <SplitText text="next tap" charClassName="text-[#686876]" />
+                </span>{" "}
+                <span className="mobile-choice-white">
+                  <SplitText text="is." charClassName="text-[#686876]" />
+                </span>
+              </span>
+            </h2>
+
+            <p className="mt-2.5 max-w-[345px] text-[13.5px] leading-[1.48] text-white/75 sm:max-w-[440px] sm:text-[15px]">
+              Lume turns every unlock into a deliberate choice with a simple NFC card.
+            </p>
+          </div>
+
+          {/* CARD STACK */}
+          <div className="relative mx-auto mt-6 h-[285px] w-full max-w-[380px] sm:mt-8 sm:h-[320px] sm:max-w-[440px]">
+            {/* CENTER ANGLED & 3D FLIPPING NFC CARD (static centering wrapper) */}
+            <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+              <div
+                ref={mobileNfcCardRef}
+                className="
+                  h-[150px]
+                  w-[242px]
+                  max-[365px]:h-[132px]
+                  max-[365px]:w-[214px]
+                  sm:h-[172px]
+                  sm:w-[276px]
+                "
+              >
+                <div ref={mobileNfcFloatRef} className="h-full w-full [perspective:1200px]">
+                  <div
+                    ref={mobileNfcFlipRef}
+                    className="relative h-full w-full [transform-style:preserve-3d]"
+                  >
+                    {/* FRONT FACE */}
+                    <div
+                      className="
+                        absolute
+                        inset-0
+                        h-full
+                        w-full
+                        overflow-hidden
+                        rounded-[16px]
+                        border
+                        border-[#a875ff]/45
+                        shadow-[0_0_40px_rgba(139,92,246,0.38)]
+                        [backface-visibility:hidden]
+                        [-webkit-backface-visibility:hidden]
+                      "
+                    >
+                      <img
+                        src="/CardFront.png"
+                        alt="Lume NFC Card Front"
+                        className="h-full w-full object-cover"
+                        draggable="false"
+                      />
+                    </div>
+
+                    {/* BACK FACE */}
+                    <div
+                      className="
+                        absolute
+                        inset-0
+                        h-full
+                        w-full
+                        overflow-hidden
+                        rounded-[16px]
+                        border
+                        border-[#a875ff]/45
+                        shadow-[0_0_40px_rgba(139,92,246,0.38)]
+                        [transform:rotateY(180deg)]
+                        [backface-visibility:hidden]
+                        [-webkit-backface-visibility:hidden]
+                      "
+                    >
+                      <img
+                        src="/CardBack.png"
+                        alt="Lume NFC Card Back"
+                        className="h-full w-full object-cover"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* TOP-LEFT CARD: 87% */}
+            <div
+              ref={mobileTopCardRef}
+              className="
+                absolute
+                left-0
+                top-1
+                z-20
+                w-[188px]
+                max-[365px]:w-[164px]
+                sm:w-[218px]
+              "
+            >
+              <div
+                ref={mobileTopFloatRef}
+                className="
+                  rounded-[16px]
+                  border
+                  border-[#a875ff]/45
+                  bg-gradient-to-br
+                  from-[#2c1554]/95
+                  via-[#19112b]/95
+                  to-[#120e1d]/95
+                  p-3.5
+                  shadow-[0_0_26px_rgba(139,92,246,0.25)]
+                  backdrop-blur-md
+                  max-[365px]:p-3
+                  sm:p-4
+                "
+              >
+                <p className="text-[10.5px] font-medium text-white/65">Focus Impact</p>
+
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <span
+                    ref={mobileTopNumberRef}
+                    className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white sm:text-[28px]"
+                  >
+                    0%
+                  </span>
+                  <ArrowUpRight size={19} strokeWidth={2.5} className="text-[#22c55e]" />
+                </div>
+
+                <p className="mt-1.5 text-[11.5px] font-semibold leading-snug text-white sm:text-[12.5px]">
+                  Users stay focused longer
+                </p>
+                <p className="mt-1 text-[9.5px] leading-[1.35] text-white/60 sm:text-[10px]">
+                  Small moments of friction lead to better attention.
+                </p>
+              </div>
+            </div>
+
+            {/* BOTTOM-RIGHT CARD: -47% */}
+            <div
+              ref={mobileBottomCardRef}
+              className="
+                absolute
+                bottom-1
+                right-0
+                z-20
+                w-[188px]
+                max-[365px]:w-[164px]
+                sm:w-[218px]
+              "
+            >
+              <div
+                ref={mobileBottomFloatRef}
+                className="
+                  rounded-[16px]
+                  border
+                  border-[#a875ff]/45
+                  bg-gradient-to-br
+                  from-[#2c1554]/95
+                  via-[#19112b]/95
+                  to-[#120e1d]/95
+                  p-3.5
+                  shadow-[0_0_26px_rgba(139,92,246,0.25)]
+                  backdrop-blur-md
+                  max-[365px]:p-3
+                  sm:p-4
+                "
+              >
+                <p className="text-[10.5px] font-medium text-white/65">Focus Impact</p>
+
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <span
+                    ref={mobileBottomNumberRef}
+                    className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white sm:text-[28px]"
+                  >
+                    0%
+                  </span>
+                  <ArrowDownRight size={19} strokeWidth={2.5} className="text-[#22c55e]" />
+                </div>
+
+                <p className="mt-1.5 text-[11.5px] font-semibold leading-snug text-white sm:text-[12.5px]">
+                  Avg. screen time
+                </p>
+                <p className="mt-1 text-[9.5px] leading-[1.35] text-white/60 sm:text-[10px]">
+                  Break the scroll before it becomes a habit.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* =====================================================
+          DESKTOP VERSION (>=lg)
+      ====================================================== */}
       <div
         ref={contentRef}
         className="
+          relative
+          hidden
+          lg:flex
           mx-auto
-          flex
           min-h-screen
           w-full
           max-w-[1920px]
           items-center
           px-[5vw]
-
-          max-lg:min-h-0
-          max-lg:flex-col
-          max-lg:items-stretch
-          max-lg:justify-center
-          max-lg:px-6
-          max-lg:py-4
-
-          max-sm:px-5
-          max-sm:py-2
         "
       >
+        {/* Desktop Ambient Purple & Horizon Glows */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_72%_52%,rgba(124,58,237,0.22),transparent_72%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_60%_55%_at_70%_95%,rgba(147,83,255,0.40),rgba(104,44,214,0.14)_50%,transparent_75%)]" />
+
         {/* =====================================================
             LEFT SIDE
         ===================================================== */}
 
-        <div
-          className="
-            relative
-            z-20
-            w-1/2
-            pr-[4vw]
-
-            max-lg:mb-5
-            max-lg:w-full
-            max-lg:pr-0
-
-            max-sm:mb-3
-          "
-        >
+        <div className="relative z-20 w-1/2 pr-[4vw]">
           <h2
             ref={textRef}
             className="
               choice-text
-              max-w-[900px]
-
-              text-[clamp(42px,3vw,72px)]
-              font-medium
-              leading-[0.98]
-              tracking-[-0.035em]
-
-              max-lg:text-[clamp(32px,5vw,44px)]
-              max-lg:leading-[1.04]
-
-              max-sm:text-[clamp(24px,6.8vw,30px)]
-              max-sm:leading-[1.06]
-
-              max-[390px]:text-[26px]
-              max-[350px]:text-[23px]
+              max-w-[580px]
+              text-[clamp(34px,3.1vw,48px)]
+              font-semibold
+              leading-[1.06]
+              tracking-[-0.03em]
             "
           >
-            {/* DESKTOP */}
-
-            <span className="max-lg:hidden">
-              <SplitText
-                text="Your phone isn't the problem."
-                charClassName="text-white"
-              />
-
-              <br />
-
-              <SplitText
-                text="The next tap is."
-                charClassName="text-white"
-              />
-
-              <span>
-                {" "}
-                <SplitText
-                  text="Lume turns"
-                  charClassName="text-[#555555]"
-                />
-              </span>
-
-              <br />
-
-              <SplitText
-                text="every unlock into a deliberate"
-                charClassName="text-[#555555]"
-              />
-
-              <br />
-
-              <SplitText
-                text="choice with a simple NFC card."
-                charClassName="text-[#555555]"
-              />
+            <span className="desktop-choice-white block">
+              <SplitText text="Your phone isn't" charClassName="text-[#686876]" />
             </span>
-
-            {/* MOBILE */}
-
-            <span className="hidden max-lg:block">
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="Your phone isn't"
-                  charClassName="text-white"
-                />
-              </span>
-
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="the problem."
-                  charClassName="text-white"
-                />
-              </span>
-
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="The next tap is."
-                  charClassName="text-white"
-                />
-                {" "}
-                <SplitText
-                  text="Lume"
-                  charClassName="text-[#555555]"
-                />
-              </span>
-
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="turns every unlock"
-                  charClassName="text-[#555555]"
-                />
-              </span>
-
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="into a deliberate"
-                  charClassName="text-[#555555]"
-                />
-              </span>
-
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="choice with a simple"
-                  charClassName="text-[#555555]"
-                />
-              </span>
-
-              <span className="block whitespace-nowrap">
-                <SplitText
-                  text="NFC card."
-                  charClassName="text-[#555555]"
-                />
+            <span className="desktop-choice-white block">
+              <SplitText text="the problem." charClassName="text-[#686876]" />
+            </span>
+            <span className="block">
+              <span className="desktop-choice-white">
+                <SplitText text="The" charClassName="text-[#686876]" />
+              </span>{" "}
+              <span className="desktop-choice-purple">
+                <SplitText text="next tap" charClassName="text-[#686876]" />
+              </span>{" "}
+              <span className="desktop-choice-white">
+                <SplitText text="is." charClassName="text-[#686876]" />
               </span>
             </span>
           </h2>
+
+          <p className="mt-4 max-w-[420px] text-[clamp(14px,1.05vw,17px)] leading-[1.5] text-white/75">
+            Lume turns every unlock into a deliberate choice with a simple NFC card.
+          </p>
         </div>
 
         {/* =====================================================
             RIGHT VISUAL
         ===================================================== */}
 
-        <div
-          className="
-            relative
-            z-10
-
-            flex
-            h-[520px]
-            w-1/2
-
-            items-center
-            justify-center
-
-            max-lg:h-[310px]
-            max-lg:min-h-0
-            max-lg:w-full
-
-            max-sm:h-[285px]
-            max-sm:min-h-0
-          "
-        >
-          <div
-            className="
-              relative
-
-              h-[450px]
-              w-full
-              max-w-[560px]
-
-              max-lg:h-full
-              max-lg:max-w-[440px]
-
-              max-sm:max-w-[340px]
-
-              max-[380px]:max-w-[300px]
-            "
-          >
+        <div className="relative z-10 flex h-[540px] w-1/2 items-center justify-center">
+          <div className="relative h-[470px] w-full max-w-[560px]">
             {/* =================================================
                 FLIPPING NFC CARD
             ================================================= */}
@@ -703,72 +852,35 @@ export default function LumeChoiceSection() {
               ref={nfcCardRef}
               className="
                 absolute
-
                 left-[24%]
                 top-[31%]
-
                 z-10
-
-                h-[175px]
-                w-[295px]
-
-                max-md:left-1/2
-                max-md:top-[33%]
-
-                max-md:ml-[-150px]
-
-                max-md:h-[156px]
-                max-md:w-[260px]
-
-                max-sm:top-[28%]
-
-                max-sm:ml-[-118px]
-
-                max-sm:h-[142px]
-                max-sm:w-[236px]
-
-                max-[380px]:ml-[-105px]
-                max-[380px]:h-[126px]
-                max-[380px]:w-[210px]
+                h-[185px]
+                w-[305px]
               "
             >
               <div
                 ref={nfcFloatRef}
-                className="
-                  h-full
-                  w-full
-                  [perspective:1200px]
-                "
+                className="h-full w-full [perspective:1200px]"
               >
                 {/* ACTUAL FLIPPER */}
 
                 <div
                   ref={nfcFlipRef}
-                  className="
-                    relative
-
-                    h-full
-                    w-full
-
-                    [transform-style:preserve-3d]
-                  "
+                  className="relative h-full w-full [transform-style:preserve-3d]"
                 >
-                  {/* =============================
-                      FRONT SIDE
-                  ============================== */}
-
+                  {/* FRONT SIDE */}
                   <div
                     className="
                       absolute
                       inset-0
-
                       h-full
                       w-full
-
                       overflow-hidden
-
                       rounded-[18px]
-
+                      border
+                      border-[#a875ff]/45
+                      shadow-[0_0_50px_rgba(139,92,246,0.38)]
                       [backface-visibility:hidden]
                       [-webkit-backface-visibility:hidden]
                     "
@@ -776,32 +888,24 @@ export default function LumeChoiceSection() {
                     <img
                       src="/CardFront.png"
                       alt="Lume NFC Card Front"
-                      className="
-                        h-full
-                        w-full
-                        object-cover
-                      "
+                      className="h-full w-full object-cover"
+                      draggable="false"
                     />
                   </div>
 
-                  {/* =============================
-                      BACK SIDE
-                  ============================== */}
-
+                  {/* BACK SIDE */}
                   <div
                     className="
                       absolute
                       inset-0
-
                       h-full
                       w-full
-
                       overflow-hidden
-
                       rounded-[18px]
-
+                      border
+                      border-[#a875ff]/45
+                      shadow-[0_0_50px_rgba(139,92,246,0.38)]
                       [transform:rotateY(180deg)]
-
                       [backface-visibility:hidden]
                       [-webkit-backface-visibility:hidden]
                     "
@@ -809,11 +913,8 @@ export default function LumeChoiceSection() {
                     <img
                       src="/CardBack.png"
                       alt="Lume NFC Card Back"
-                      className="
-                        h-full
-                        w-full
-                        object-cover
-                      "
+                      className="h-full w-full object-cover"
+                      draggable="false"
                     />
                   </div>
                 </div>
@@ -828,79 +929,50 @@ export default function LumeChoiceSection() {
               ref={topCardRef}
               className="
                 absolute
-
                 left-[4%]
                 top-[6%]
-
                 z-40
                 isolate
                 pointer-events-none
-
-                h-[155px]
-                w-[200px]
-
-                max-md:left-4
-                max-md:top-[4%]
-
-                max-md:h-[150px]
-                max-md:w-[220px]
-
-                max-sm:left-2
-                max-sm:top-[2%]
-
-                max-sm:h-[116px]
-                max-sm:w-[172px]
-
-                max-[380px]:h-[104px]
-                max-[380px]:w-[156px]
+                w-[235px]
               "
             >
-              <div
-                ref={topFloatRef}
-                className="h-full w-full"
-              >
+              <div ref={topFloatRef} className="h-full w-full">
                 <div
                   className="
                     h-full
                     w-full
-
-                    rounded-[11px]
-
+                    rounded-[16px]
                     border
-                    border-purple-400/10
-
+                    border-[#a875ff]/45
                     bg-gradient-to-br
-                    from-[#1b0c30]
-                    via-[#181322]
-                    to-[#292929]
-
-                    p-3
-
-                    shadow-[0_20px_50px_rgba(0,0,0,0.45)]
-
-                    max-md:rounded-[16px]
-                    max-md:p-4
-
-                    max-sm:rounded-[14px]
-                    max-sm:p-3
+                    from-[#2c1554]/95
+                    via-[#19112b]/95
+                    to-[#120e1d]/95
+                    p-4
+                    shadow-[0_0_30px_rgba(139,92,246,0.25)]
+                    backdrop-blur-md
                   "
                 >
-                  <p className="text-[8px] text-white/40">
+                  <p className="text-[11px] font-medium text-white/65">
                     Focus Impact
                   </p>
 
-                  <p
-                    ref={topNumberRef}
-                    className="mt-4 text-[25px] font-light text-white max-sm:mt-1.5 max-sm:text-[19px]"
-                  >
-                    0%
-                  </p>
+                  <div className="mt-2 flex items-center gap-1.5">
+                    <span
+                      ref={topNumberRef}
+                      className="text-[30px] font-semibold leading-none tracking-[-0.02em] text-white"
+                    >
+                      0%
+                    </span>
+                    <ArrowUpRight size={22} strokeWidth={2.5} className="text-[#22c55e]" />
+                  </div>
 
-                  <p className="mt-1 text-[12px] text-white/90 max-sm:text-[9px]">
+                  <p className="mt-2 text-[13px] font-semibold leading-snug text-white">
                     Users stay focused longer
                   </p>
 
-                  <p className="mt-1.5 text-[8px] leading-[1.4] text-white/35 max-sm:text-[6.5px]">
+                  <p className="mt-1 text-[10.5px] leading-[1.35] text-white/60">
                     Small moments of friction lead to better attention.
                   </p>
                 </div>
@@ -915,79 +987,50 @@ export default function LumeChoiceSection() {
               ref={bottomCardRef}
               className="
                 absolute
-
                 bottom-[6%]
-                right-[8%]
-
+                right-[6%]
                 z-40
                 isolate
                 pointer-events-none
-
-                h-[152px]
-                w-[217px]
-
-                max-md:right-4
-                max-md:bottom-[4%]
-
-                max-md:h-[150px]
-                max-md:w-[220px]
-
-                max-sm:right-2
-                max-sm:bottom-[5%]
-
-                max-sm:h-[116px]
-                max-sm:w-[172px]
-
-                max-[380px]:h-[104px]
-                max-[380px]:w-[156px]
+                w-[235px]
               "
             >
-              <div
-                ref={bottomFloatRef}
-                className="h-full w-full"
-              >
+              <div ref={bottomFloatRef} className="h-full w-full">
                 <div
                   className="
                     h-full
                     w-full
-
-                    rounded-[11px]
-
+                    rounded-[16px]
                     border
-                    border-purple-400/10
-
+                    border-[#a875ff]/45
                     bg-gradient-to-br
-                    from-[#1b0c30]
-                    via-[#181322]
-                    to-[#292929]
-
-                    p-3
-
-                    shadow-[0_20px_50px_rgba(0,0,0,0.45)]
-
-                    max-md:rounded-[16px]
-                    max-md:p-4
-
-                    max-sm:rounded-[14px]
-                    max-sm:p-3
+                    from-[#2c1554]/95
+                    via-[#19112b]/95
+                    to-[#120e1d]/95
+                    p-4
+                    shadow-[0_0_30px_rgba(139,92,246,0.25)]
+                    backdrop-blur-md
                   "
                 >
-                  <p className="text-[7px] text-white/40">
+                  <p className="text-[11px] font-medium text-white/65">
                     Focus Impact
                   </p>
 
-                  <p
-                    ref={bottomNumberRef}
-                    className="mt-4 text-[23px] font-light text-white max-sm:mt-1.5 max-sm:text-[19px]"
-                  >
-                    0%
-                  </p>
+                  <div className="mt-2 flex items-center gap-1.5">
+                    <span
+                      ref={bottomNumberRef}
+                      className="text-[30px] font-semibold leading-none tracking-[-0.02em] text-white"
+                    >
+                      0%
+                    </span>
+                    <ArrowDownRight size={22} strokeWidth={2.5} className="text-[#22c55e]" />
+                  </div>
 
-                  <p className="mt-1 text-[11px] text-white/90 max-sm:text-[9px]">
+                  <p className="mt-2 text-[13px] font-semibold leading-snug text-white">
                     Avg. screen time
                   </p>
 
-                  <p className="mt-1.5 text-[7px] leading-[1.4] text-white/35 max-sm:text-[6.5px]">
+                  <p className="mt-1 text-[10.5px] leading-[1.35] text-white/60">
                     Break the scroll before it becomes a habit.
                   </p>
                 </div>

@@ -263,13 +263,16 @@ export default function ProcessSection() {
                   inline-flex
                   rounded-full
                   border
-                  border-white/20
-                  px-3
+                  border-[#8b5cf6]/70
+                  bg-[#170b2e]/75
+                  px-4
                   py-1.5
-                  text-[10px]
+                  text-[11px]
+                  font-medium
                   tracking-wide
-                  text-white/70
-                  sm:px-4
+                  text-white/95
+                  shadow-[0_0_20px_rgba(139,92,246,0.35)]
+                  sm:px-5
                   sm:py-2
                 "
               >

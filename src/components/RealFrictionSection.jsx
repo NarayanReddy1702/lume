@@ -149,47 +149,114 @@ export default function RealFrictionSection() {
           );
         } else {
           /* =====================================================
-             MOBILE & TABLET: CRISP VISIBLE TEXT + SMOOTH ENTRANCE
+             MOBILE & TABLET: SCROLL-LINKED ANIMATIONS (NO PIN)
           ===================================================== */
-          gsap.set(titleChars, { color: "#ffffff" });
-          gsap.set(secondLineChars, { color: "#ffffff" });
-          gsap.set(highlightChars, { color: "#a875ff" });
-          gsap.set(descriptionChars, { color: "rgba(255, 255, 255, 0.72)" });
+          gsap.set(titleChars, { color: "#686876" });
+          gsap.set(secondLineChars, { color: "#686876" });
+          gsap.set(highlightChars, { color: "#686876" });
+          gsap.set(descriptionChars, { color: "rgba(255, 255, 255, 0.35)" });
 
-          gsap.fromTo(
-            leftPhoneRef.current,
-            { opacity: 0, y: 28, scale: 0.96 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.75,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: leftPhoneRef.current,
-                start: "top 88%",
-                once: true,
-              },
-            }
-          );
+          gsap.set(leftPhoneRef.current, {
+            opacity: 0,
+            x: -36,
+            y: 42,
+            rotate: -5,
+            scale: 0.94,
+            transformOrigin: "center bottom",
+          });
 
-          gsap.fromTo(
-            rightPhoneRef.current,
-            { opacity: 0, y: 28, scale: 0.96 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.75,
-              delay: 0.1,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: rightPhoneRef.current,
-                start: "top 88%",
-                once: true,
+          gsap.set(rightPhoneRef.current, {
+            opacity: 0,
+            x: 36,
+            y: 42,
+            rotate: 5,
+            scale: 0.94,
+            transformOrigin: "center bottom",
+          });
+
+          const mobileTextTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 85%",
+              end: "top 28%",
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          mobileTextTl
+            .to(
+              titleChars,
+              {
+                color: "#ffffff",
+                stagger: { each: 0.02, from: "start" },
+                ease: "none",
               },
-            }
-          );
+              0
+            )
+            .to(
+              secondLineChars,
+              {
+                color: "#ffffff",
+                stagger: { each: 0.02, from: "start" },
+                ease: "none",
+              },
+              0.25
+            )
+            .to(
+              highlightChars,
+              {
+                color: "#a875ff",
+                stagger: { each: 0.02, from: "start" },
+                ease: "none",
+              },
+              0.38
+            )
+            .to(
+              descriptionChars,
+              {
+                color: "rgba(255, 255, 255, 0.78)",
+                stagger: { each: 0.008, from: "start" },
+                ease: "none",
+              },
+              0.5
+            );
+
+          const mobilePhonesTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: leftPhoneRef.current,
+              start: "top 88%",
+              end: "top 42%",
+              scrub: 0.7,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          mobilePhonesTl
+            .to(
+              leftPhoneRef.current,
+              {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                rotate: 0,
+                scale: 1,
+                ease: "power2.out",
+              },
+              0
+            )
+            .to(
+              rightPhoneRef.current,
+              {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                rotate: 0,
+                scale: 1,
+                ease: "power2.out",
+              },
+              0.08
+            );
         }
 
         ScrollTrigger.refresh();
@@ -256,7 +323,7 @@ export default function RealFrictionSection() {
           flex-col
           items-center
           justify-center
-          px-4
+          px-5
           pt-20
           pb-12
 
@@ -456,20 +523,20 @@ export default function RealFrictionSection() {
 
                 flex
 
-                h-[275px]
-                w-[148px]
+                h-[235px]
+                w-[124px]
 
                 items-center
                 justify-center
 
-                max-[380px]:h-[245px]
-                max-[380px]:w-[132px]
+                max-[380px]:h-[210px]
+                max-[380px]:w-[112px]
 
-                max-[340px]:h-[215px]
-                max-[340px]:w-[116px]
+                max-[340px]:h-[190px]
+                max-[340px]:w-[100px]
 
-                sm:h-[330px]
-                sm:w-[190px]
+                sm:h-[285px]
+                sm:w-[155px]
 
                 lg:h-[390px]
                 lg:w-[260px]

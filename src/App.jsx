@@ -38,17 +38,31 @@ function Home() {
     if (location.hash) {
       const id = location.hash.substring(1);
 
-      // Wait until the home sections are rendered
-      requestAnimationFrame(() => {
+      const scrollToHash = () => {
         const element = document.getElementById(id);
+        if (!element) return;
 
-        if (element) {
-          element.scrollIntoView({
-            behavior: "instant",
-            block: "start",
-          });
+        if (window.__lumeLenis) {
+          window.__lumeLenis.scrollTo(element, { immediate: true });
+        } else {
+          const top = element.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top, behavior: "instant" });
         }
+      };
+
+      const rafId = requestAnimationFrame(() => {
+        scrollToHash();
       });
+      const timerId = window.setTimeout(scrollToHash, 120);
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        window.clearTimeout(timerId);
+      };
+    }
+
+    if (window.__lumeLenis) {
+      window.__lumeLenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({
         top: 0,
@@ -60,7 +74,7 @@ function Home() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-void overflow-hidden">
+      <div className="relative min-h-screen bg-void overflow-x-clip">
 
         <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(124,92,255,0.15),_transparent_60%)]" />
 
@@ -97,7 +111,7 @@ function BusinessPage() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-void overflow-hidden">
+      <div className="relative min-h-screen bg-void overflow-x-clip">
         <Navbar animateOnMount={false} />
 
         <main className="relative">
@@ -120,7 +134,7 @@ function ContactRoute() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-white overflow-hidden">
+      <div className="relative min-h-screen bg-white overflow-x-clip">
         <Navbar animateOnMount={false} theme="light" />
 
         <main className="relative">
@@ -160,7 +174,7 @@ function PurchaseRoute({ audience }) {
 
   return (
     <SmoothScroll>
-      <div id="top" className="relative min-h-screen bg-white overflow-hidden">
+      <div id="top" className="relative min-h-screen bg-white overflow-x-clip">
         <Navbar animateOnMount={false} theme="light" />
 
         <main className="relative">
@@ -183,7 +197,7 @@ function CheckoutRoute() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-white overflow-hidden">
+      <div className="relative min-h-screen bg-white overflow-x-clip">
         <Navbar animateOnMount={false} theme="light" />
 
         <main className="relative">
@@ -206,7 +220,7 @@ function OrderSuccessRoute() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-white overflow-hidden">
+      <div className="relative min-h-screen bg-white overflow-x-clip">
         <Navbar animateOnMount={false} theme="light" />
 
         <main className="relative">
@@ -230,7 +244,7 @@ function BlogRoute() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-[#07070a] overflow-hidden">
+      <div className="relative min-h-screen bg-[#07070a] overflow-x-clip">
         <Navbar animateOnMount={false} />
 
         <main className="relative">
@@ -254,7 +268,7 @@ function PrivacyPolicyRoute() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-void overflow-hidden">
+      <div className="relative min-h-screen bg-void overflow-x-clip">
         <Navbar animateOnMount={false} />
 
         <main className="relative">

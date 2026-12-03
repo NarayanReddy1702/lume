@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Calendar, Clock, TrendingUp, Trophy, Zap } from "lucide-react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,6 +16,7 @@ const FEATURES = [
   {
     number: "01",
     title: "Daily Time Limit",
+    icon: Clock,
     description:
       'Set a hard cap on the apps that eat your day. Once you hit your limit, Lume steps in — no more "just five more minutes".',
     image: "./images/feature/first.png",
@@ -23,6 +25,7 @@ const FEATURES = [
   {
     number: "02",
     title: "Scheduling",
+    icon: Calendar,
     description:
       "Plan your focus windows in advance. Lume automatically locks distractions during the hours you tell it matter most.",
     image: "./images/feature/second.png",
@@ -31,6 +34,7 @@ const FEATURES = [
   {
     number: "03",
     title: "Quick Session",
+    icon: Zap,
     description:
       "Need to lock in right now? Start a focus session in one tap — no setup, no scrolling through settings, just instant quiet.",
     image: "./images/feature/third.png",
@@ -39,6 +43,7 @@ const FEATURES = [
   {
     number: "04",
     title: "Habit Tracker",
+    icon: TrendingUp,
     description:
       'Set a hard cap on the apps that eat your day. Once you hit your limit, Lume steps in — no more "just five more minutes".',
     image: "./images/feature/4th.png",
@@ -47,6 +52,7 @@ const FEATURES = [
   {
     number: "05",
     title: "Challenges",
+    icon: Trophy,
     description:
       "Build consistency with daily and weekly focus challenges that turn staying off your phone into something you actually want to do.",
     image: "./images/feature/five.png",
@@ -371,11 +377,12 @@ export default function FeaturesSection() {
                     justify-center
                     rounded-full
                     border
-                    border-black/50
-                    px-9
-                    py-2
-                    text-[9px]
+                    border-[#7c3aed]
+                    px-5
+                    py-1.5
+                    text-[11.5px]
                     font-medium
+                    text-[#111118]
                   "
                 >
                   Features
@@ -386,19 +393,20 @@ export default function FeaturesSection() {
                 className="
                   max-w-[560px]
                   text-[clamp(28px,2.7vw,42px)]
-                  font-medium
-                  leading-[1.02]
-                  tracking-[-0.035em]
-                  text-black
+                  font-semibold
+                  leading-[1.06]
+                  tracking-[-0.03em]
+                  text-[#111118]
                   lg:max-w-[600px]
                 "
               >
                 A smarter toolkit for
                 <br />
-                <span className="features-focus-text block">
+                staying{" "}
+                <span className="features-focus-text">
                   <SplitText
-                    text="staying focused."
-                    charClassName="text-black"
+                    text="focused."
+                    charClassName="text-[#7c3aed]"
                   />
                 </span>
               </h2>
@@ -421,7 +429,7 @@ export default function FeaturesSection() {
             {/* ==================================================
                 MOBILE PINNED INTRO (<md)
             ================================================== */}
-            <div className="order-1 flex w-full max-w-[440px] flex-col items-start md:hidden">
+            <div className="order-1 flex w-full max-w-[540px] flex-col items-start md:hidden">
               <span
                 className="
                   inline-flex
@@ -430,12 +438,12 @@ export default function FeaturesSection() {
                   justify-center
                   rounded-full
                   border
-                  border-black/45
-                  px-5
-                  py-1.5
-                  text-[11px]
+                  border-[#7c3aed]
+                  px-4
+                  py-1
+                  text-[11.5px]
                   font-medium
-                  text-black
+                  text-[#111118]
                 "
               >
                 Features
@@ -443,22 +451,24 @@ export default function FeaturesSection() {
 
               <h2
                 className="
-                  mt-4
-                  text-[34px]
+                  mt-3.5
+                  text-[33px]
                   font-semibold
-                  leading-[1.06]
-                  tracking-[-0.035em]
-                  text-black
-                  max-[380px]:text-[30px]
-                  max-[340px]:text-[27px]
+                  leading-[1.08]
+                  tracking-[-0.03em]
+                  text-[#111118]
+                  sm:text-[38px]
+                  max-[380px]:text-[29px]
+                  max-[340px]:text-[26px]
                 "
               >
                 A smarter toolkit for
                 <br />
+                staying{" "}
                 <span className="features-focus-text">
                   <SplitText
-                    text="staying focused."
-                    charClassName="text-black"
+                    text="focused."
+                    charClassName="text-[#7c3aed]"
                   />
                 </span>
               </h2>
@@ -467,9 +477,10 @@ export default function FeaturesSection() {
                 className="
                   mt-3
                   text-[13.5px]
-                  leading-[1.45]
-                  text-[#6b6b78]
-                  max-[380px]:text-[12.5px]
+                  leading-[1.48]
+                  text-[#5c5c6b]
+                  sm:text-[14.5px]
+                  max-[380px]:text-[13px]
                 "
               >
                 Lume combines smart software with a physical NFC card to make
@@ -481,9 +492,9 @@ export default function FeaturesSection() {
             {/* ==================================================
                 MOBILE ACTIVE FEATURE CONTROLLER (<md)
             ================================================== */}
-            <div className="order-2 mt-6 flex w-full max-w-[440px] flex-col items-center text-center md:hidden">
+            <div className="order-2 mt-6 flex w-full max-w-[540px] flex-col items-center text-center md:hidden">
               {/* STEP PILLS */}
-              <div className="flex w-full items-center justify-center gap-1.5 sm:gap-2.5 mb-5">
+              <div className="mb-5 flex w-full items-center justify-center gap-1.5 sm:gap-2.5">
                 {FEATURES.map((feat, idx) => {
                   const isCur = activeIndex === idx;
                   return (
@@ -492,18 +503,18 @@ export default function FeaturesSection() {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       className={`
-                        flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-semibold whitespace-nowrap shrink-0 transition-all duration-300
+                        flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[12px] font-semibold whitespace-nowrap shrink-0 transition-all duration-300
                         max-[360px]:py-1 max-[360px]:text-[10.5px]
                         ${
                           isCur
-                            ? "bg-gradient-to-r from-[#8b3dff] to-[#6b2cf5] px-3.5 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
-                            : "bg-[#f3f3f6] px-2.5 max-[360px]:px-2 text-[#6d6d7c] hover:bg-[#e8e8ee]"
+                            ? "bg-gradient-to-r from-[#7e2ef7] to-[#6823e8] px-4 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
+                            : "bg-[#f1f1f5] px-3 max-[360px]:px-2 text-[#3f3f4a] hover:bg-[#e5e5ec]"
                         }
                       `}
                     >
                       <span>{feat.number}</span>
                       {isCur && (
-                        <span className="text-[11.5px] max-[360px]:text-[10.5px]">
+                        <span className="text-[12px] max-[360px]:text-[10.5px]">
                           {feat.title}
                         </span>
                       )}
@@ -513,11 +524,21 @@ export default function FeaturesSection() {
               </div>
 
               {/* ACTIVE TITLE & DESCRIPTION */}
-              <div className="max-w-[340px] sm:max-w-md px-2">
-                <h3 className="text-[21px] sm:text-2xl font-semibold text-[#111118] tracking-[-0.025em]">
-                  {FEATURES[activeIndex].title}
-                </h3>
-                <p className="mt-2 text-[12.5px] sm:text-sm text-[#6d6d7c] leading-[1.5]">
+              <div className="w-full max-w-[380px] sm:max-w-md px-1">
+                <div className="flex items-center justify-center gap-2.5">
+                  {(() => {
+                    const ActiveIcon = FEATURES[activeIndex].icon;
+                    return (
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#efe6ff] text-[#7c3aed]">
+                        <ActiveIcon size={17} strokeWidth={2} />
+                      </span>
+                    );
+                  })()}
+                  <h3 className="text-[22px] sm:text-2xl font-bold text-[#111118] tracking-[-0.025em]">
+                    {FEATURES[activeIndex].title}
+                  </h3>
+                </div>
+                <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] text-[#5c5c6b] leading-[1.48]">
                   {FEATURES[activeIndex].description}
                 </p>
               </div>
@@ -675,16 +696,15 @@ export default function FeaturesSection() {
                 mt-6
                 flex
                 w-full
-                max-w-[400px]
-                h-[250px]
+                max-w-[540px]
+                h-[260px]
 
                 items-center
                 justify-center
 
                 [perspective:1200px]
 
-                sm:max-w-[440px]
-                sm:h-[295px]
+                sm:h-[310px]
                 md:mt-0
                 md:flex-1
                 md:h-[min(60vh,520px)]

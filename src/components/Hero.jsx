@@ -49,7 +49,7 @@ export default function Hero() {
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040208] via-[#040208]/75 to-transparent" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[430px] sm:max-w-[560px]">
+        <div className="relative z-10 mx-auto w-full max-w-[540px]">
           {/* FOCUS MODE PILL */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -234,7 +234,7 @@ export default function Hero() {
               sm:mt-3
               flex
               w-full
-              max-w-[400px]
+              max-w-[540px]
               justify-center
             "
           >
@@ -264,7 +264,7 @@ export default function Hero() {
               sm:mt-4
               flex
               w-full
-              max-w-[400px]
+              max-w-[540px]
               justify-center
             "
           >

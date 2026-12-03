@@ -3,16 +3,15 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   @apply bg-void text-white font-body antialiased;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 *,
@@ -24,7 +23,7 @@ body {
 #root {
   min-height: 100vh;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -114,7 +113,7 @@ input[type="range"].lume-slider::-moz-range-thumb:hover {
 }
 
 .features-focus-text .char {
-  color: #000;
+  color: #7c3aed;
 }
 
 /* respect reduced motion */

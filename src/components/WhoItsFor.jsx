@@ -105,41 +105,41 @@ export default function WhoItsFor() {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const chars = gsap.utils.toArray(
-        ".who-focus-text .char"
-      );
+      const whiteChars = gsap.utils.toArray(".who-white-text .char");
+      const purpleChars = gsap.utils.toArray(".who-purple-text .char");
 
       /* Initial gray color */
-      gsap.set(chars, {
-        color: "#737373",
-      });
+      gsap.set(whiteChars, { color: "#737373" });
+      gsap.set(purpleChars, { color: "#737373" });
 
-      /* Gray -> white letter by letter */
-      gsap.to(chars, {
-        color: "#ffffff",
-
-        stagger: 0.05,
-
-        ease: "none",
-
+      /* Gray -> white & purple letter by letter */
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-
-          /*
-           * Start when section enters screen.
-           */
-          start: "top 70%",
-
-          /*
-           * Finish while section moves upward.
-           */
-          end: "top 20%",
-
+          start: "top 75%",
+          end: "top 25%",
           scrub: 1,
-
           invalidateOnRefresh: true,
         },
       });
+
+      tl.to(
+        whiteChars,
+        {
+          color: "#ffffff",
+          stagger: 0.05,
+          ease: "none",
+        },
+        0
+      ).to(
+        purpleChars,
+        {
+          color: "#a875ff",
+          stagger: 0.05,
+          ease: "none",
+        },
+        0.35
+      );
 
       ScrollTrigger.refresh();
     }, sectionRef);
@@ -203,13 +203,15 @@ export default function WhoItsFor() {
                 rounded-full
 
                 border
-                border-white/50
+                border-[#8b5cf6]/70
+                bg-[#170b2e]/75
+                shadow-[0_0_20px_rgba(139,92,246,0.35)]
 
-                px-6
-                py-2.5
+                px-5
+                py-2
 
-                text-[13px]
-                sm:text-[14px]
+                text-[12px]
+                sm:text-[13px]
                 font-medium
                 tracking-wide
 
@@ -230,13 +232,13 @@ export default function WhoItsFor() {
               className="
                 max-w-[750px]
 
-                text-[clamp(40px,4vw,68px)]
+                text-[clamp(36px,4vw,64px)]
 
                 font-medium
 
-                leading-[0.92]
+                leading-[0.98]
 
-                tracking-[-0.045em]
+                tracking-[-0.04em]
               "
             >
               {/* STATIC WHITE PART */}
@@ -246,19 +248,22 @@ export default function WhoItsFor() {
               </span>
 
               {/* ==============================================
-                  ANIMATED GRAY -> WHITE PART
+                  ANIMATED GRAY -> WHITE & PURPLE PART
               ============================================== */}
 
-              <span
-                className="
-                  who-focus-text
-                  block
-                "
-              >
-                <SplitText
-                  text="wants to focus deeper"
-                  charClassName="text-[#737373]"
-                />
+              <span className="block">
+                <span className="who-white-text">
+                  <SplitText
+                    text="wants to"
+                    charClassName="text-[#737373]"
+                  />
+                </span>{" "}
+                <span className="who-purple-text">
+                  <SplitText
+                    text="focus deeper"
+                    charClassName="text-[#a875ff]"
+                  />
+                </span>
               </span>
             </h2>
           </div>

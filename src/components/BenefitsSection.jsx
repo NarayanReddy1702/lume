@@ -114,15 +114,17 @@ export default function BenefitsSection() {
             className="
               rounded-full
               border
-              border-white/45
+              border-[#8b5cf6]/70
+              bg-[#170b2e]/75
               px-5
               py-1.5
               text-[11px]
               font-medium
               tracking-wide
               text-white
-              md:border-white/50
-              md:text-[9px]
+              shadow-[0_0_20px_rgba(139,92,246,0.35)]
+              md:border-[#8b5cf6]/70
+              md:text-[10px]
             "
           >
             Benefits
@@ -150,7 +152,8 @@ export default function BenefitsSection() {
           >
             One card. More time for
             <br className="hidden sm:inline" />
-            {" "}what matters.
+            {" "}
+            <span className="text-[#9D5CFF]">what matters.</span>
           </h2>
 
           {/* DESCRIPTION */}
