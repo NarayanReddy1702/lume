@@ -682,7 +682,7 @@ export default function RealFrictionSection() {
               "
             >
               <img
-                src="/videos/video1.gif"
+                src="/videos/1000325641.gif"
                 alt="Lume App"
                 className="
                   h-full

@@ -19,7 +19,7 @@ const FEATURES = [
     icon: Clock,
     description:
       'Set a hard cap on the apps that eat your day. Once you hit your limit, Lume steps in — no more "just five more minutes".',
-    image: "./images/feature/first.png",
+    image: "https://res.cloudinary.com/ddd5on1pw/image/upload/v1796311435/first.png",
   },
 
   {
@@ -28,7 +28,7 @@ const FEATURES = [
     icon: Calendar,
     description:
       "Plan your focus windows in advance. Lume automatically locks distractions during the hours you tell it matter most.",
-    image: "./images/feature/second.png",
+    image: "https://res.cloudinary.com/ddd5on1pw/image/upload/v1796311436/second.png",
   },
 
   {
@@ -37,7 +37,7 @@ const FEATURES = [
     icon: Zap,
     description:
       "Need to lock in right now? Start a focus session in one tap — no setup, no scrolling through settings, just instant quiet.",
-    image: "./images/feature/third.png",
+    image: "https://res.cloudinary.com/ddd5on1pw/image/upload/v1796311436/third.png",
   },
 
   {
@@ -46,7 +46,7 @@ const FEATURES = [
     icon: TrendingUp,
     description:
       'Set a hard cap on the apps that eat your day. Once you hit your limit, Lume steps in — no more "just five more minutes".',
-    image: "./images/feature/4th.png",
+    image: "https://res.cloudinary.com/ddd5on1pw/image/upload/v1796311433/4th.png",
   },
 
   {
@@ -55,7 +55,7 @@ const FEATURES = [
     icon: Trophy,
     description:
       "Build consistency with daily and weekly focus challenges that turn staying off your phone into something you actually want to do.",
-    image: "./images/feature/five.png",
+    image: "https://res.cloudinary.com/ddd5on1pw/image/upload/v1796311433/five.png",
   },
 ];
 
@@ -305,8 +305,8 @@ export default function FeaturesSection() {
         text-black
       "
     >
-        <div
-          className="
+      <div
+        className="
             relative
             flex
             h-auto
@@ -326,9 +326,9 @@ export default function FeaturesSection() {
             lg:pb-4
             lg:pt-12
           "
-        >
-          <div
-            className="
+      >
+        <div
+          className="
               mx-auto
               flex
               flex-col
@@ -353,12 +353,12 @@ export default function FeaturesSection() {
               lg:gap-y-5
               lg:px-16
             "
-          >
-            {/* ==================================================
+        >
+          {/* ==================================================
                 DESKTOP PINNED INTRO (>=md)
             ================================================== */}
-            <div
-              className="
+          <div
+            className="
                 hidden
                 md:grid
                 md:col-span-2
@@ -367,10 +367,10 @@ export default function FeaturesSection() {
                 md:gap-8
                 lg:gap-12
               "
-            >
-              <div className="shrink-0">
-                <span
-                  className="
+          >
+            <div className="shrink-0">
+              <span
+                className="
                     inline-flex
                     w-fit
                     items-center
@@ -384,13 +384,13 @@ export default function FeaturesSection() {
                     font-medium
                     text-[#111118]
                   "
-                >
-                  Features
-                </span>
-              </div>
+              >
+                Features
+              </span>
+            </div>
 
-              <h2
-                className="
+            <h2
+              className="
                   max-w-[560px]
                   text-[clamp(28px,2.7vw,42px)]
                   font-semibold
@@ -399,39 +399,39 @@ export default function FeaturesSection() {
                   text-[#111118]
                   lg:max-w-[600px]
                 "
-              >
-                A smarter toolkit for
-                <br />
-                staying{" "}
-                <span className="features-focus-text">
-                  <SplitText
-                    text="focused."
-                    charClassName="text-[#7c3aed]"
-                  />
-                </span>
-              </h2>
+            >
+              A smarter toolkit for
+              <br />
+              staying{" "}
+              <span className="features-focus-text">
+                <SplitText
+                  text="focused."
+                  charClassName="text-[#7c3aed]"
+                />
+              </span>
+            </h2>
 
-              <p
-                className="
+            <p
+              className="
                   max-w-[390px]
                   text-[14px]
                   leading-[1.4]
                   text-black/50
                   lg:text-[15px]
                 "
-              >
-                Lume combines smart software with a physical NFC card to make
-                distraction harder, focus easier, and better habits more
-                intentional.
-              </p>
-            </div>
+            >
+              Lume combines smart software with a physical NFC card to make
+              distraction harder, focus easier, and better habits more
+              intentional.
+            </p>
+          </div>
 
-            {/* ==================================================
+          {/* ==================================================
                 MOBILE PINNED INTRO (<md)
             ================================================== */}
-            <div className="order-1 flex w-full max-w-[540px] flex-col items-start md:hidden">
-              <span
-                className="
+          <div className="order-1 flex w-full max-w-[540px] flex-col items-start md:hidden">
+            <span
+              className="
                   inline-flex
                   w-fit
                   items-center
@@ -445,12 +445,12 @@ export default function FeaturesSection() {
                   font-medium
                   text-[#111118]
                 "
-              >
-                Features
-              </span>
+            >
+              Features
+            </span>
 
-              <h2
-                className="
+            <h2
+              className="
                   mt-3.5
                   text-[33px]
                   font-semibold
@@ -461,20 +461,20 @@ export default function FeaturesSection() {
                   max-[380px]:text-[29px]
                   max-[340px]:text-[26px]
                 "
-              >
-                A smarter toolkit for
-                <br />
-                staying{" "}
-                <span className="features-focus-text">
-                  <SplitText
-                    text="focused."
-                    charClassName="text-[#7c3aed]"
-                  />
-                </span>
-              </h2>
+            >
+              A smarter toolkit for
+              <br />
+              staying{" "}
+              <span className="features-focus-text">
+                <SplitText
+                  text="focused."
+                  charClassName="text-[#7c3aed]"
+                />
+              </span>
+            </h2>
 
-              <p
-                className="
+            <p
+              className="
                   mt-3
                   text-[13.5px]
                   leading-[1.48]
@@ -482,74 +482,73 @@ export default function FeaturesSection() {
                   sm:text-[14.5px]
                   max-[380px]:text-[13px]
                 "
-              >
-                Lume combines smart software with a physical NFC card to make
-                distraction harder, focus easier, and better habits more
-                intentional.
-              </p>
-            </div>
+            >
+              Lume combines smart software with a physical NFC card to make
+              distraction harder, focus easier, and better habits more
+              intentional.
+            </p>
+          </div>
 
-            {/* ==================================================
+          {/* ==================================================
                 MOBILE ACTIVE FEATURE CONTROLLER (<md)
             ================================================== */}
-            <div className="order-2 mt-6 flex w-full max-w-[540px] flex-col items-center text-center md:hidden">
-              {/* STEP PILLS */}
-              <div className="mb-5 flex w-full items-center justify-center gap-1.5 sm:gap-2.5">
-                {FEATURES.map((feat, idx) => {
-                  const isCur = activeIndex === idx;
-                  return (
-                    <button
-                      key={feat.number}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      className={`
+          <div className="order-2 mt-6 flex w-full max-w-[540px] flex-col items-center text-center md:hidden">
+            {/* STEP PILLS */}
+            <div className="mb-5 flex w-full items-center justify-center gap-1.5 sm:gap-2.5">
+              {FEATURES.map((feat, idx) => {
+                const isCur = activeIndex === idx;
+                return (
+                  <button
+                    key={feat.number}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`
                         flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[12px] font-semibold whitespace-nowrap shrink-0 transition-all duration-300
                         max-[360px]:py-1 max-[360px]:text-[10.5px]
-                        ${
-                          isCur
-                            ? "bg-gradient-to-r from-[#7e2ef7] to-[#6823e8] px-4 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
-                            : "bg-[#f1f1f5] px-3 max-[360px]:px-2 text-[#3f3f4a] hover:bg-[#e5e5ec]"
-                        }
+                        ${isCur
+                        ? "bg-gradient-to-r from-[#7e2ef7] to-[#6823e8] px-4 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
+                        : "bg-[#f1f1f5] px-3 max-[360px]:px-2 text-[#3f3f4a] hover:bg-[#e5e5ec]"
+                      }
                       `}
-                    >
-                      <span>{feat.number}</span>
-                      {isCur && (
-                        <span className="text-[12px] max-[360px]:text-[10.5px]">
-                          {feat.title}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* ACTIVE TITLE & DESCRIPTION */}
-              <div className="w-full max-w-[380px] sm:max-w-md px-1">
-                <div className="flex items-center justify-center gap-2.5">
-                  {(() => {
-                    const ActiveIcon = FEATURES[activeIndex].icon;
-                    return (
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#efe6ff] text-[#7c3aed]">
-                        <ActiveIcon size={17} strokeWidth={2} />
+                  >
+                    <span>{feat.number}</span>
+                    {isCur && (
+                      <span className="text-[12px] max-[360px]:text-[10.5px]">
+                        {feat.title}
                       </span>
-                    );
-                  })()}
-                  <h3 className="text-[22px] sm:text-2xl font-bold text-[#111118] tracking-[-0.025em]">
-                    {FEATURES[activeIndex].title}
-                  </h3>
-                </div>
-                <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] text-[#5c5c6b] leading-[1.48]">
-                  {FEATURES[activeIndex].description}
-                </p>
-              </div>
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* ==================================================
+            {/* ACTIVE TITLE & DESCRIPTION */}
+            <div className="w-full max-w-[380px] sm:max-w-md px-1">
+              <div className="flex items-center justify-center gap-2.5">
+                {(() => {
+                  const ActiveIcon = FEATURES[activeIndex].icon;
+                  return (
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#efe6ff] text-[#7c3aed]">
+                      <ActiveIcon size={17} strokeWidth={2} />
+                    </span>
+                  );
+                })()}
+                <h3 className="text-[22px] sm:text-2xl font-bold text-[#111118] tracking-[-0.025em]">
+                  {FEATURES[activeIndex].title}
+                </h3>
+              </div>
+              <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] text-[#5c5c6b] leading-[1.48]">
+                {FEATURES[activeIndex].description}
+              </p>
+            </div>
+          </div>
+
+          {/* ==================================================
                 DESKTOP FEATURE LIST (>=md)
             ================================================== */}
 
-            <div
-              className="
+          <div
+            className="
                 hidden
                 md:flex
                 order-1
@@ -561,17 +560,17 @@ export default function FeaturesSection() {
                 md:pl-4
                 lg:pl-6
               "
-            >
-              <div className="flex flex-col gap-y-3 lg:gap-y-3.5 xl:gap-y-6">
-                {FEATURES.map(
-                  (feature, index) => {
-                    const isActive =
-                      activeIndex === index;
+          >
+            <div className="flex flex-col gap-y-3 lg:gap-y-3.5 xl:gap-y-6">
+              {FEATURES.map(
+                (feature, index) => {
+                  const isActive =
+                    activeIndex === index;
 
-                    return (
-                      <div
-                        key={feature.number}
-                        className="
+                  return (
+                    <div
+                      key={feature.number}
+                      className="
                           relative
                           flex
                           min-h-[38px]
@@ -581,11 +580,11 @@ export default function FeaturesSection() {
                           gap-8
                           lg:gap-9
                         "
-                      >
-                        {/* ACTIVE BAR */}
+                    >
+                      {/* ACTIVE BAR */}
 
-                        <div
-                          className="
+                      <div
+                        className="
                             relative
                             flex
                             h-[38px]
@@ -595,24 +594,24 @@ export default function FeaturesSection() {
                             lg:w-[5px]
                             shrink-0
                           "
-                        >
-                          {isActive && (
-                            <div
-                              className="
+                      >
+                        {isActive && (
+                          <div
+                            className="
                                 absolute
                                 inset-0
                                 bg-gradient-to-b
                                 from-[#9747ff]
                                 to-[#7437ff]
                               "
-                            />
-                          )}
-                        </div>
+                          />
+                        )}
+                      </div>
 
-                        {/* NUMBER */}
+                      {/* NUMBER */}
 
-                        <span
-                          className={`
+                      <span
+                        className={`
                             mt-0.5
                             w-5
                             lg:w-6
@@ -621,21 +620,20 @@ export default function FeaturesSection() {
                             lg:text-[12px]
                             transition-colors
                             duration-300
-                            ${
-                              isActive
-                                ? "text-[#7c3aed]"
-                                : "text-[#b9b9c4]"
-                            }
+                            ${isActive
+                            ? "text-[#7c3aed]"
+                            : "text-[#b9b9c4]"
+                          }
                           `}
-                        >
-                          {feature.number}
-                        </span>
+                      >
+                        {feature.number}
+                      </span>
 
-                        {/* TEXT */}
+                      {/* TEXT */}
 
-                        <div>
-                          <h3
-                            className={`
+                      <div>
+                        <h3
+                          className={`
                               text-[15px]
                               lg:text-[17px]
                               xl:text-[18px]
@@ -643,18 +641,17 @@ export default function FeaturesSection() {
                               leading-tight
                               transition-colors
                               duration-300
-                              ${
-                                isActive
-                                  ? "text-black"
-                                  : "text-[#b8b8b8]"
-                              }
+                              ${isActive
+                              ? "text-black"
+                              : "text-[#b8b8b8]"
+                            }
                             `}
-                          >
-                            {feature.title}
-                          </h3>
+                        >
+                          {feature.title}
+                        </h3>
 
-                          <p
-                            className={`
+                        <p
+                          className={`
                               mt-0.5
                               lg:mt-1
                               max-w-[440px]
@@ -665,29 +662,28 @@ export default function FeaturesSection() {
                               lg:leading-[1.45]
                               transition-colors
                               duration-300
-                              ${
-                                isActive
-                                  ? "text-[#85859a]"
-                                  : "text-[#d0d0d8]"
-                              }
+                              ${isActive
+                              ? "text-[#85859a]"
+                              : "text-[#d0d0d8]"
+                            }
                             `}
-                          >
-                            {feature.description}
-                          </p>
-                        </div>
+                        >
+                          {feature.description}
+                        </p>
                       </div>
-                    );
-                  }
-                )}
-              </div>
+                    </div>
+                  );
+                }
+              )}
             </div>
+          </div>
 
-            {/* ==================================================
+          {/* ==================================================
                 PHONE IMAGE & PURPLE BACKGROUND
             ================================================== */}
 
-            <div
-              className="
+          <div
+            className="
                 order-3
                 md:order-2
 
@@ -695,16 +691,15 @@ export default function FeaturesSection() {
 
                 mt-6
                 flex
+                h-auto
                 w-full
                 max-w-[540px]
-                h-[260px]
 
                 items-center
                 justify-center
 
                 [perspective:1200px]
 
-                sm:h-[310px]
                 md:mt-0
                 md:flex-1
                 md:h-[min(60vh,520px)]
@@ -712,12 +707,12 @@ export default function FeaturesSection() {
                 md:max-h-full
                 md:max-w-none
               "
-            >
-              {/* PURPLE BACKGROUND */}
+          >
+            {/* PURPLE BACKGROUND */}
 
-              <div
-                ref={imageBgRef}
-                className="
+            <div
+              ref={imageBgRef}
+              className="
                   absolute
                   inset-0
                   m-auto
@@ -735,24 +730,24 @@ export default function FeaturesSection() {
                   md:shadow-purple-500/10
                   will-change-transform
                 "
-              />
+            />
 
-              {/* PHONE AREA */}
+            {/* PHONE AREA */}
 
-              <div
-                ref={imageWrapRef}
-                className="
+            <div
+              ref={imageWrapRef}
+              className="
                   relative
                   z-10
                   flex
                   h-full
                   w-full
-                  items-start
+                  items-center
                   justify-center
                   overflow-hidden
                   px-5
-                  pt-3
-                  pb-0
+                  py-6
+                  sm:py-7
                   rounded-[24px]
                   md:items-center
                   md:overflow-visible
@@ -761,21 +756,22 @@ export default function FeaturesSection() {
                   [transform-style:preserve-3d]
                   will-change-transform
                 "
-              >
-                <img
-                  key={`${activeIndex}-${FEATURES[activeIndex].image}`}
-                  ref={imageRef}
-                  src={
-                    FEATURES[activeIndex].image
-                  }
-                  alt={
-                    FEATURES[activeIndex].title
-                  }
-                  className="
+            >
+              <img
+                key={`${activeIndex}-${FEATURES[activeIndex].image}`}
+                ref={imageRef}
+                src={
+                  FEATURES[activeIndex].image
+                }
+                alt={
+                  FEATURES[activeIndex].title
+                }
+                className="
                     h-auto
-                    w-[78%]
-                    max-w-[275px]
-                    origin-top
+                    w-[70%]
+                    max-w-[240px]
+                    sm:max-w-[270px]
+                    origin-center
                     object-contain
                     will-change-[transform,opacity]
                     select-none
@@ -785,12 +781,12 @@ export default function FeaturesSection() {
                     md:max-w-[86%]
                     md:origin-bottom
                   "
-                  draggable="false"
-                />
-              </div>
+                draggable="false"
+              />
             </div>
           </div>
         </div>
+      </div>
     </section>
   );
 }

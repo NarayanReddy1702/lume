@@ -198,7 +198,7 @@ export default function Hero() {
               className="relative z-10 flex w-full max-w-[360px] justify-center overflow-hidden sm:max-w-[420px]"
             >
               <img
-                src="/videos/video1.gif"
+                src="/videos/1000325641.gif"
                 alt="Lume App Preview"
                 className="
                   -mt-[36%]
@@ -376,7 +376,7 @@ export default function Hero() {
               className="relative z-10"
             >
               <img
-                src="/videos/video1.gif"
+                src="/videos/1000325641.gif"
                 alt="Lume App Preview"
                 className="
                   h-auto
