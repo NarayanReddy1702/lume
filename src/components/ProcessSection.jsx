@@ -257,7 +257,7 @@ export default function ProcessSection() {
                 DOES NOT CHANGE
             ======================================== */}
 
-            <div className="relative z-10">
+            <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left">
               <span
                 className="
                   inline-flex
@@ -281,6 +281,7 @@ export default function ProcessSection() {
 
               <h2
                 className="
+                  mx-auto
                   mt-4
                   max-w-[520px]
                   text-2xl
@@ -291,6 +292,7 @@ export default function ProcessSection() {
                   sm:mt-6
                   sm:text-4xl
                   md:text-5xl
+                  lg:mx-0
                 "
               >
                 Designed to protect
@@ -303,6 +305,7 @@ export default function ProcessSection() {
 
               <p
                 className="
+                  mx-auto
                   mt-3
                   max-w-[430px]
                   text-xs
@@ -310,6 +313,7 @@ export default function ProcessSection() {
                   text-white/40
                   sm:mt-5
                   sm:text-sm
+                  lg:mx-0
                 "
               >
                 Lume combines smart software with a

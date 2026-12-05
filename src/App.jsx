@@ -335,14 +335,22 @@ export default function App() {
         element={<PurchaseRoute audience="me" />}
       />
 
-      {/* FAMILY PURCHASE */}
+      {/* PARENT PURCHASE */}
+      <Route
+        path="/for-parent"
+        element={<PurchaseRoute audience="parent" />}
+      />
+      <Route
+        path="/forparent"
+        element={<PurchaseRoute audience="parent" />}
+      />
       <Route
         path="/for-family"
-        element={<PurchaseRoute audience="family" />}
+        element={<PurchaseRoute audience="parent" />}
       />
       <Route
         path="/forfamily"
-        element={<PurchaseRoute audience="family" />}
+        element={<PurchaseRoute audience="parent" />}
       />
 
       {/* BLOG LISTING */}

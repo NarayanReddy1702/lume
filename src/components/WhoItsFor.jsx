@@ -184,11 +184,15 @@ export default function WhoItsFor() {
           className="
             grid
             grid-cols-1
+            justify-items-center
+            text-center
 
             gap-8
 
             lg:grid-cols-[auto_1.35fr_1fr]
             lg:items-start
+            lg:justify-items-stretch
+            lg:text-left
           "
         >
           {/* ==================================================
@@ -230,6 +234,7 @@ export default function WhoItsFor() {
             <h2
               ref={headingRef}
               className="
+                mx-auto
                 max-w-[750px]
 
                 text-[clamp(36px,4vw,64px)]
@@ -239,6 +244,8 @@ export default function WhoItsFor() {
                 leading-[0.98]
 
                 tracking-[-0.04em]
+
+                lg:mx-0
               "
             >
               {/* STATIC WHITE PART */}
@@ -275,6 +282,7 @@ export default function WhoItsFor() {
           <div>
             <p
               className="
+                mx-auto
                 max-w-[380px]
 
                 text-[15px]
@@ -283,6 +291,8 @@ export default function WhoItsFor() {
                 leading-[1.65]
 
                 text-white/65
+
+                lg:mx-0
               "
             >
               From students to creators and professionals,

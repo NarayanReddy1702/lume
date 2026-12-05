@@ -125,7 +125,7 @@ export default function CheckoutPage() {
   return (
     <section className="min-h-screen bg-white px-5 pb-20 pt-28 text-[#20202a] sm:px-8 lg:px-10">
       <div className="mx-auto max-w-[1120px]">
-        <Link to={selection.category === "For Family" ? "/for-family" : "/for-me"} className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#777784]">
+        <Link to={selection.category === "For Parent" || selection.category === "For Family" ? "/for-parent" : "/for-me"} className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#777784]">
           <ArrowLeft size={15} /> Back to plan
         </Link>
 

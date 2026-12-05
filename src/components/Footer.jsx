@@ -108,7 +108,7 @@ export default function Footer() {
             links={[
               "Business",
               "For me",
-              "For Family",
+              "For Parent",
               "Pricing",
             ]}
           />
@@ -265,7 +265,8 @@ function FooterColumn({ title, links }) {
     if (link === "Pricing") return "/forme";
     if (link === "Business") return "/business";
     if (link === "For me") return "/forme";
-    if (link === "For Family") return "/for-family";
+    if (link === "For Parent") return "/for-parent";
+    if (link === "For Family") return "/for-parent";
     if (link === "FAQ") return "/#faq";
     if (link === "Bulk orders") return "/#business";
     return null;

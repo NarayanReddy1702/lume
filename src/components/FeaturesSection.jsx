@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -61,6 +62,7 @@ const FEATURES = [
 
 export default function FeaturesSection() {
   const sectionRef = useRef(null);
+  const scrollTriggerRef = useRef(null);
 
   const imageRef = useRef(null);
   const imageWrapRef = useRef(null);
@@ -68,6 +70,13 @@ export default function FeaturesSection() {
 
   const [activeIndex, setActiveIndex] =
     useState(0);
+
+  useEffect(() => {
+    FEATURES.forEach((feat) => {
+      const img = new Image();
+      img.src = feat.image;
+    });
+  }, []);
 
 
 
@@ -83,14 +92,17 @@ export default function FeaturesSection() {
     mm.add(
       {
         isDesktop: "(min-width: 768px)",
+        isMobile: "(max-width: 767px)",
       },
-      () => {
+      (context) => {
+        const { isDesktop } = context.conditions;
         const total = FEATURES.length;
 
-        ScrollTrigger.create({
+        const st = ScrollTrigger.create({
           trigger: sectionRef.current,
-          start: "top 72px",
-          end: `+=${total * 850}`,
+          start: isDesktop ? "top 72px" : "top top",
+          end: () =>
+            isDesktop ? `+=${total * 850}` : `+=${total * 600}`,
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -113,11 +125,19 @@ export default function FeaturesSection() {
           },
         });
 
-        ScrollTrigger.refresh();
+        scrollTriggerRef.current = st;
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => {
+          if (scrollTriggerRef.current === st) {
+            scrollTriggerRef.current = null;
+          }
+        };
       }
     );
 
     return () => {
+      scrollTriggerRef.current = null;
       mm.revert();
     };
   }, []);
@@ -309,16 +329,17 @@ export default function FeaturesSection() {
         className="
             relative
             flex
-            h-auto
+            h-[100svh]
+            min-h-[560px]
             w-full
             items-center
             justify-center
             overflow-hidden
             bg-white
-            pt-20
-            pb-12
-            sm:pt-24
-            sm:pb-14
+            pt-[74px]
+            pb-5
+            sm:pt-20
+            sm:pb-6
             md:h-[100svh]
             md:min-h-[560px]
             md:pb-3
@@ -335,6 +356,7 @@ export default function FeaturesSection() {
               justify-start
               items-center
               h-full
+              min-h-0
               w-full
               max-w-[1400px]
               gap-0
@@ -429,7 +451,7 @@ export default function FeaturesSection() {
           {/* ==================================================
                 MOBILE PINNED INTRO (<md)
             ================================================== */}
-          <div className="order-1 flex w-full max-w-[540px] flex-col items-start md:hidden">
+          <div className="order-1 flex w-full max-w-[540px] shrink-0 flex-col items-center text-center md:hidden">
             <span
               className="
                   inline-flex
@@ -439,11 +461,13 @@ export default function FeaturesSection() {
                   rounded-full
                   border
                   border-[#7c3aed]
-                  px-4
-                  py-1
-                  text-[11.5px]
+                  px-3.5
+                  py-0.5
+                  text-[11px]
                   font-medium
                   text-[#111118]
+                  sm:px-4
+                  sm:py-1
                 "
             >
               Features
@@ -451,15 +475,16 @@ export default function FeaturesSection() {
 
             <h2
               className="
-                  mt-3.5
-                  text-[33px]
+                  mt-2
+                  text-[27px]
                   font-semibold
                   leading-[1.08]
                   tracking-[-0.03em]
                   text-[#111118]
-                  sm:text-[38px]
-                  max-[380px]:text-[29px]
-                  max-[340px]:text-[26px]
+                  sm:mt-2.5
+                  sm:text-[34px]
+                  max-[380px]:text-[24px]
+                  max-[340px]:text-[22px]
                 "
             >
               A smarter toolkit for
@@ -475,12 +500,15 @@ export default function FeaturesSection() {
 
             <p
               className="
-                  mt-3
-                  text-[13.5px]
-                  leading-[1.48]
+                  mx-auto
+                  mt-1.5
+                  max-w-[350px]
+                  text-[12px]
+                  leading-[1.38]
                   text-[#5c5c6b]
-                  sm:text-[14.5px]
-                  max-[380px]:text-[13px]
+                  sm:mt-2
+                  sm:max-w-[440px]
+                  sm:text-[13.5px]
                 "
             >
               Lume combines smart software with a physical NFC card to make
@@ -492,28 +520,42 @@ export default function FeaturesSection() {
           {/* ==================================================
                 MOBILE ACTIVE FEATURE CONTROLLER (<md)
             ================================================== */}
-          <div className="order-2 mt-6 flex w-full max-w-[540px] flex-col items-center text-center md:hidden">
+          <div className="order-2 mt-3 flex w-full max-w-[540px] shrink-0 flex-col items-center text-center md:hidden">
             {/* STEP PILLS */}
-            <div className="mb-5 flex w-full items-center justify-center gap-1.5 sm:gap-2.5">
+            <div className="mb-2.5 flex w-full items-center justify-center gap-1.5 sm:mb-3.5 sm:gap-2.5">
               {FEATURES.map((feat, idx) => {
                 const isCur = activeIndex === idx;
                 return (
                   <button
                     key={feat.number}
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => {
+                      const st = scrollTriggerRef.current;
+                      if (st) {
+                        const targetProgress = (idx + 0.5) / FEATURES.length;
+                        const targetY = st.start + targetProgress * (st.end - st.start);
+                        if (window.__lumeLenis) {
+                          window.__lumeLenis.scrollTo(targetY, { immediate: true });
+                        } else {
+                          window.scrollTo({ top: targetY, behavior: "instant" });
+                        }
+                        ScrollTrigger.update();
+                      }
+                      setActiveIndex(idx);
+                    }}
                     className={`
-                        flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[12px] font-semibold whitespace-nowrap shrink-0 transition-all duration-300
+                        flex items-center justify-center gap-1.5 rounded-full py-1 text-[11.5px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200
+                        sm:py-1.5 sm:text-[12px]
                         max-[360px]:py-1 max-[360px]:text-[10.5px]
                         ${isCur
-                        ? "bg-gradient-to-r from-[#7e2ef7] to-[#6823e8] px-4 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
-                        : "bg-[#f1f1f5] px-3 max-[360px]:px-2 text-[#3f3f4a] hover:bg-[#e5e5ec]"
+                        ? "bg-gradient-to-r from-[#7e2ef7] to-[#6823e8] px-3.5 sm:px-4 max-[360px]:px-2.5 text-white shadow-[0_6px_18px_rgba(124,58,237,0.34)]"
+                        : "bg-[#f1f1f5] px-2.5 sm:px-3 max-[360px]:px-2 text-[#3f3f4a] hover:bg-[#e5e5ec]"
                       }
                       `}
                   >
                     <span>{feat.number}</span>
                     {isCur && (
-                      <span className="text-[12px] max-[360px]:text-[10.5px]">
+                      <span className="text-[11.5px] sm:text-[12px] max-[360px]:text-[10.5px]">
                         {feat.title}
                       </span>
                     )}
@@ -523,21 +565,21 @@ export default function FeaturesSection() {
             </div>
 
             {/* ACTIVE TITLE & DESCRIPTION */}
-            <div className="w-full max-w-[380px] sm:max-w-md px-1">
-              <div className="flex items-center justify-center gap-2.5">
+            <div className="min-h-[74px] w-full max-w-[360px] px-1 sm:min-h-[84px] sm:max-w-md">
+              <div className="flex items-center justify-center gap-2">
                 {(() => {
                   const ActiveIcon = FEATURES[activeIndex].icon;
                   return (
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#efe6ff] text-[#7c3aed]">
-                      <ActiveIcon size={17} strokeWidth={2} />
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#efe6ff] text-[#7c3aed] sm:h-8 sm:w-8">
+                      <ActiveIcon size={15} strokeWidth={2} />
                     </span>
                   );
                 })()}
-                <h3 className="text-[22px] sm:text-2xl font-bold text-[#111118] tracking-[-0.025em]">
+                <h3 className="text-[18px] font-bold tracking-[-0.025em] text-[#111118] sm:text-[22px]">
                   {FEATURES[activeIndex].title}
                 </h3>
               </div>
-              <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] text-[#5c5c6b] leading-[1.48]">
+              <p className="mt-1 text-[12px] leading-[1.38] text-[#5c5c6b] sm:mt-1.5 sm:text-[13.5px]">
                 {FEATURES[activeIndex].description}
               </p>
             </div>
@@ -689,9 +731,10 @@ export default function FeaturesSection() {
 
                 relative
 
-                mt-6
+                mt-3
                 flex
-                h-auto
+                flex-1
+                min-h-0
                 w-full
                 max-w-[540px]
 
@@ -745,10 +788,10 @@ export default function FeaturesSection() {
                   items-center
                   justify-center
                   overflow-hidden
-                  px-5
-                  py-6
-                  sm:py-7
+                  p-4
+                  sm:p-5
                   rounded-[24px]
+                  md:h-full
                   md:items-center
                   md:overflow-visible
                   md:p-8
@@ -758,7 +801,6 @@ export default function FeaturesSection() {
                 "
             >
               <img
-                key={`${activeIndex}-${FEATURES[activeIndex].image}`}
                 ref={imageRef}
                 src={
                   FEATURES[activeIndex].image
@@ -767,10 +809,10 @@ export default function FeaturesSection() {
                   FEATURES[activeIndex].title
                 }
                 className="
-                    h-auto
-                    w-[70%]
-                    max-w-[240px]
-                    sm:max-w-[270px]
+                    h-full
+                    max-h-full
+                    w-auto
+                    max-w-full
                     origin-center
                     object-contain
                     will-change-[transform,opacity]

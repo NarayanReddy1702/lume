@@ -273,11 +273,12 @@ export default function RealFrictionSection() {
       ref={sectionRef}
       className="
         relative
-        min-h-screen
         w-full
         overflow-hidden
         bg-[#040208]
         text-white
+
+        lg:min-h-screen
       "
     >
       {/* Ambient top & bottom purple stage glows */}
@@ -317,20 +318,20 @@ export default function RealFrictionSection() {
           z-10
           mx-auto
           flex
-          min-h-screen
           w-full
           max-w-[1500px]
           flex-col
           items-center
           justify-center
           px-5
-          pt-20
+          pt-12
           pb-12
 
           sm:px-8
-          sm:pt-24
+          sm:pt-14
           sm:pb-14
 
+          lg:min-h-screen
           lg:px-16
           lg:py-16
         "
@@ -372,12 +373,12 @@ export default function RealFrictionSection() {
         <div className="mt-5 text-center sm:mt-6">
           <h2
             className="
-              text-[clamp(29px,8.3vw,38px)]
+              text-[clamp(23px,6.3vw,34px)]
               font-semibold
-              leading-[1.08]
+              leading-[1.1]
               tracking-[-0.035em]
 
-              sm:text-[clamp(36px,5.5vw,44px)]
+              sm:text-[clamp(32px,5vw,42px)]
 
               lg:text-[clamp(40px,4.8vw,46px)]
               lg:font-medium
@@ -387,12 +388,7 @@ export default function RealFrictionSection() {
           >
             <span className="friction-title block">
               <SplitText
-                text="Distraction never"
-                charClassName="text-white lg:text-[#555555]"
-              />{" "}
-              <br className="lg:hidden" />
-              <SplitText
-                text="quits."
+                text="Distraction never quits."
                 charClassName="text-white lg:text-[#555555]"
               />
             </span>
@@ -420,9 +416,9 @@ export default function RealFrictionSection() {
             className="
               friction-description
               mx-auto
-              mt-4
-              max-w-[335px]
-              text-[12.5px]
+              mt-3.5
+              max-w-[355px]
+              text-[12px]
               leading-[1.55]
 
               sm:mt-5
@@ -456,14 +452,15 @@ export default function RealFrictionSection() {
 
             grid-cols-[1fr_auto_1fr]
 
-            items-center
+            items-start
 
-            gap-2
+            gap-3
 
             sm:mt-10
             sm:gap-6
 
             lg:mt-12
+            lg:items-center
             lg:gap-12
           "
         >
@@ -523,20 +520,20 @@ export default function RealFrictionSection() {
 
                 flex
 
-                h-[235px]
-                w-[124px]
+                h-[245px]
+                w-[135px]
 
                 items-center
                 justify-center
 
-                max-[380px]:h-[210px]
-                max-[380px]:w-[112px]
+                max-[380px]:h-[215px]
+                max-[380px]:w-[118px]
 
-                max-[340px]:h-[190px]
-                max-[340px]:w-[100px]
+                max-[340px]:h-[195px]
+                max-[340px]:w-[106px]
 
-                sm:h-[285px]
-                sm:w-[155px]
+                sm:h-[295px]
+                sm:w-[165px]
 
                 lg:h-[390px]
                 lg:w-[260px]
@@ -579,14 +576,17 @@ export default function RealFrictionSection() {
 
           <div
             className="
+              relative
+              z-10
               flex
               h-full
-              min-w-[24px]
+              min-w-[28px]
               items-center
               justify-center
-              pt-10
+              pt-12
 
               sm:min-w-[44px]
+              sm:pt-14
               lg:min-w-[70px]
               lg:pt-0
             "
@@ -662,20 +662,20 @@ export default function RealFrictionSection() {
 
                 flex
 
-                h-[275px]
-                w-[148px]
+                h-[245px]
+                w-[135px]
 
                 items-center
                 justify-center
 
-                max-[380px]:h-[245px]
-                max-[380px]:w-[132px]
+                max-[380px]:h-[215px]
+                max-[380px]:w-[118px]
 
-                max-[340px]:h-[215px]
-                max-[340px]:w-[116px]
+                max-[340px]:h-[195px]
+                max-[340px]:w-[106px]
 
-                sm:h-[330px]
-                sm:w-[190px]
+                sm:h-[295px]
+                sm:w-[165px]
 
                 lg:h-[390px]
                 lg:w-[260px]
@@ -692,10 +692,9 @@ export default function RealFrictionSection() {
 
                   select-none
 
-                  scale-[1.46]
-                  max-sm:-translate-x-1
-                  sm:scale-[1.52]
-                  lg:scale-[1.58]
+                  scale-[1.58]
+                  -translate-y-[2.5%]
+                  lg:translate-y-0
                   drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)]
                 "
                 draggable="false"

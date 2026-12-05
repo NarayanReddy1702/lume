@@ -6,7 +6,8 @@ import { useNavigate } from "react-router-dom";
 const API_URL = import.meta.env.VITE_API_URL || "https://lume-backend-sy6r.onrender.com/api";
 const CATEGORY_BY_AUDIENCE = {
   me: "For me",
-  family: "For Family",
+  parent: "For Parent",
+  family: "For Parent",
 };
 const CHECKOUT_STORAGE_KEY = "lume-checkout-selection";
 
@@ -191,7 +192,23 @@ export default function PurchasePage({ audience = "me" }) {
         });
         const response = await fetch(`${API_URL}/products?${params}`);
         if (!response.ok) throw new Error("Plans unavailable");
-        const data = await response.json();
+        let data = await response.json();
+        if (
+          category === "For Parent" &&
+          (!Array.isArray(data) || data.length === 0)
+        ) {
+          const fallbackParams = new URLSearchParams({
+            category: "For Family",
+            status: "active",
+          });
+          const fallbackResponse = await fetch(`${API_URL}/products?${fallbackParams}`);
+          if (fallbackResponse.ok) {
+            const fallbackData = await fallbackResponse.json();
+            if (Array.isArray(fallbackData) && fallbackData.length > 0) {
+              data = fallbackData;
+            }
+          }
+        }
         if (alive) setProducts(Array.isArray(data) ? data : []);
       } catch (requestError) {
         if (alive) {
@@ -247,10 +264,11 @@ export default function PurchasePage({ audience = "me" }) {
 
 function ProductSwitcher({ activeAudience }) {
   const navigate = useNavigate();
+  const normalizedAudience = activeAudience === "family" ? "parent" : activeAudience;
 
   const tabs = [
     { label: "For me", path: "/forme", key: "me" },
-    { label: "For Family", path: "/for-family", key: "family" },
+    { label: "For Parent", path: "/for-parent", key: "parent" },
     { label: "Business", path: "/business", key: "business" },
   ];
 
@@ -258,7 +276,7 @@ function ProductSwitcher({ activeAudience }) {
     <div className="mx-auto mb-8 sm:mb-10 flex justify-center">
       <div className="flex max-w-full flex-wrap items-center justify-center rounded-[14px] border border-[#e5e5eb] bg-white p-1 sm:inline-flex sm:p-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
         {tabs.map((tab) => {
-          const isActive = tab.key === activeAudience;
+          const isActive = tab.key === normalizedAudience;
           return (
             <button
               key={tab.label}
