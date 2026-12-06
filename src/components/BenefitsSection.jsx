@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Check, Sparkles, Zap } from "lucide-react";
 
 const BENEFITS = [
   {
@@ -85,20 +86,26 @@ export default function BenefitsSection() {
         relative
         w-full
         overflow-hidden
-        bg-black
+        bg-[#040208]
         text-white
         lg:min-h-screen
       "
     >
+      {/* Subtle purple atmospheric arcs */}
+      <div className="pointer-events-none absolute -right-24 top-0 h-[340px] w-[340px] rounded-full bg-[#7c3aed]/18 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/2 h-[280px] w-[520px] -translate-x-1/2 rounded-full bg-[#7c3aed]/16 blur-[110px]" />
+
       <div
         className="
+          relative
+          z-10
           mx-auto
           w-full
           max-w-[1200px]
           px-5
-          py-12
+          py-14
           sm:px-8
-          sm:py-14
+          sm:py-16
           md:px-10
           md:py-20
         "
@@ -183,19 +190,45 @@ export default function BenefitsSection() {
             TABS
         ================================================= */}
 
+        {/* MOBILE TABS (<md): Active white pill + 3-column divided row */}
+        <div className="mt-7 flex flex-col items-center md:hidden">
+          <button
+            type="button"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3 text-[14px] font-semibold text-[#111118] shadow-[0_10px_30px_rgba(255,255,255,0.16)]"
+          >
+            <span className="text-[16px] leading-none">{activeBenefit.icon}</span>
+            <span>{activeBenefit.label}</span>
+          </button>
+
+          <div className="mt-5 flex w-full max-w-[390px] items-center justify-center divide-x divide-white/15">
+            {BENEFITS.map((benefit, index) => {
+              if (index === activeTab) return null;
+
+              return (
+                <button
+                  key={benefit.id}
+                  type="button"
+                  onClick={() => handleTabChange(index)}
+                  className="flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-3 py-1 text-[12px] font-medium text-white/75 transition-colors hover:text-white max-[375px]:px-2 max-[375px]:text-[11px]"
+                >
+                  <span className="text-[13px] opacity-85">{benefit.icon}</span>
+                  <span>{benefit.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* DESKTOP TABS (>=md) */}
         <div
           className="
             mx-auto
-            mt-8
-            flex
-            max-w-[330px]
-            flex-wrap
-            items-center
-            justify-center
-            gap-x-5
-            gap-y-2.5
-            sm:max-w-none
+            hidden
             md:mt-12
+            md:flex
+            md:flex-wrap
+            md:items-center
+            md:justify-center
             md:gap-7
           "
         >
@@ -213,23 +246,17 @@ export default function BenefitsSection() {
                   group
                   flex
                   items-center
-                  gap-2.5
-                  rounded-[12px]
-                  px-4
-                  py-2.5
-                  text-[14px]
-                  font-medium
+                  gap-2
+                  rounded-[11px]
+                  py-3
+                  text-[13px]
+                  font-normal
                   transition-all
                   duration-300
-                  md:gap-2
-                  md:rounded-[11px]
-                  md:py-3
-                  md:text-[13px]
-                  md:font-normal
                   ${
                     isActive
-                      ? "bg-white px-5 py-3 text-black shadow-[0_10px_30px_rgba(255,255,255,0.12)] md:px-4 md:shadow-[0_10px_30px_rgba(255,255,255,0.08)]"
-                      : "bg-transparent text-white/90 hover:bg-white/5 md:text-white"
+                      ? "bg-white px-4 text-black shadow-[0_10px_30px_rgba(255,255,255,0.08)]"
+                      : "bg-transparent px-4 text-white hover:bg-white/5"
                   }
                 `}
               >
@@ -263,7 +290,7 @@ export default function BenefitsSection() {
             mt-7
             grid
             items-center
-            gap-6
+            gap-7
             sm:mt-8
             sm:gap-8
             md:grid-cols-[1fr_0.9fr]
@@ -277,13 +304,16 @@ export default function BenefitsSection() {
           <div
             className="
               relative
-              h-[235px]
+              h-[225px]
               overflow-hidden
-              rounded-[14px]
+              rounded-[18px]
+              border
+              border-white/10
               bg-[#171717]
               sm:h-[290px]
               md:h-[350px]
               md:rounded-[12px]
+              md:border-0
             "
           >
             {/* STACKED PRELOADED IMAGES WITH SMOOTH CROSS-FADE */}
@@ -348,7 +378,7 @@ export default function BenefitsSection() {
               TEXT CONTENT
           ================================================= */}
 
-          <div className="min-h-0 max-w-[430px] md:min-h-[260px]">
+          <div className="mx-auto min-h-0 max-w-[430px] text-center md:mx-0 md:min-h-[260px] md:text-left">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeBenefit.id}
@@ -360,10 +390,10 @@ export default function BenefitsSection() {
                 {/* TITLE */}
                 <h3
                   className="
-                    text-[24px]
-                    font-semibold
+                    text-[26px]
+                    font-bold
                     tracking-[-0.025em]
-                    sm:text-[26px]
+                    sm:text-[28px]
                     md:text-[30px]
                     md:font-medium
                   "
@@ -388,11 +418,15 @@ export default function BenefitsSection() {
                 {/* DESCRIPTION */}
                 <p
                   className="
+                    mx-auto
                     mt-3
+                    max-w-[340px]
                     text-[13.5px]
                     leading-[1.55]
                     text-white/60
+                    md:mx-0
                     md:mt-5
+                    md:max-w-none
                     md:text-[12px]
                     md:leading-[1.6]
                     md:text-white/40
@@ -402,49 +436,61 @@ export default function BenefitsSection() {
                 </p>
 
                 {/* POINTS */}
-                <div className="mt-4 flex flex-col gap-2.5 md:mt-6">
-                  {activeBenefit.points.map((point) => (
-                    <div
-                      key={point}
-                      className="
-                        flex
-                        items-center
-                        gap-2.5
-                        md:gap-2
-                      "
-                    >
-                      {/* PURPLE CHECK */}
-                      <span
+                <div className="mx-auto mt-6 flex w-fit max-w-[330px] flex-col gap-3.5 text-left md:mx-0 md:mt-6 md:w-full md:max-w-none md:gap-2.5">
+                  {activeBenefit.points.map((point, pointIndex) => {
+                    const PointIcon = [Zap, Check, Sparkles][pointIndex % 3];
+                    return (
+                      <div
+                        key={point}
                         className="
                           flex
-                          h-4
-                          w-4
-                          shrink-0
                           items-center
-                          justify-center
-                          rounded-full
-                          bg-[#7137ff]
-                          text-[9px]
-                          text-white
-                          md:h-[13px]
-                          md:w-[13px]
-                          md:text-[8px]
+                          gap-3
+                          md:gap-2
                         "
                       >
-                        ✓
-                      </span>
+                        {/* PURPLE CHECK */}
+                        <span
+                          className="
+                            flex
+                            h-6
+                            w-6
+                            shrink-0
+                            items-center
+                            justify-center
+                            rounded-full
+                            bg-gradient-to-br
+                            from-[#9d5cff]
+                            to-[#7137ff]
+                            text-white
+                            shadow-[0_0_16px_rgba(124,58,237,0.45)]
+                            md:h-[13px]
+                            md:w-[13px]
+                            md:bg-[#7137ff]
+                            md:bg-none
+                            md:shadow-none
+                          "
+                        >
+                          <PointIcon size={12} strokeWidth={2.3} className="md:hidden" />
+                          <span className="hidden text-[8px] md:inline">✓</span>
+                        </span>
 
-                      <span
-                        className="
-                          text-[13px]
-                          text-white/85
-                          md:text-[10px]
-                        "
-                      >
-                        {point}
-                      </span>
-                    </div>
-                  ))}
+                        <span
+                          className="
+                            text-[14px]
+                            font-medium
+                            leading-snug
+                            text-white/90
+                            md:text-[10px]
+                            md:font-normal
+                            md:text-white/85
+                          "
+                        >
+                          {point}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </motion.div>
             </AnimatePresence>
