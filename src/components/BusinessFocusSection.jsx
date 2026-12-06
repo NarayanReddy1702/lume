@@ -102,52 +102,102 @@ export default function BusinessFocusSection() {
 }
 
 function BusinessHero() {
+  const [flipReady, setFlipReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const preload = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.src = src;
+        if (img.complete) {
+          if (typeof img.decode === "function") {
+            img.decode().then(resolve).catch(resolve);
+          } else {
+            resolve();
+          }
+        } else {
+          img.onload = () => {
+            if (typeof img.decode === "function") {
+              img.decode().then(resolve).catch(resolve);
+            } else {
+              resolve();
+            }
+          };
+          img.onerror = resolve;
+        }
+      });
+
+    const fallbackTimer = window.setTimeout(() => {
+      if (active) setFlipReady(true);
+    }, 250);
+
+    Promise.all([preload("/CardFront.png"), preload("/CardBack.png")]).then(() => {
+      if (!active) return;
+      window.clearTimeout(fallbackTimer);
+      requestAnimationFrame(() => {
+        if (active) setFlipReady(true);
+      });
+    });
+
+    return () => {
+      active = false;
+      window.clearTimeout(fallbackTimer);
+    };
+  }, []);
+
   return (
     <div className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-black px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-20">
       <div className="pointer-events-none absolute left-[31%] top-1/2 h-[360px] w-[360px] -translate-y-1/2 rounded-full bg-[#7c5cff]/12 blur-[100px]" />
 
       <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-12 md:grid-cols-[0.95fr_1.05fr] md:gap-20 lg:gap-32 xl:gap-40">
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 34,
-            scale: 0.96,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            scale: 1,
-          }}
-          transition={{
-            duration: 0.8,
-            ease: "easeOut",
-          }}
-          className="flex justify-center md:justify-end"
-        >
-          <img
-            src="/CardFront.png"
-            alt="Lume card back"
-            className="h-auto max-h-[62svh] w-[260px] select-none object-contain sm:w-[320px] lg:w-[380px]"
-            draggable="false"
-          />
-        </motion.div>
+        <div className="flex justify-center md:justify-end">
+          <div className="relative w-[260px] sm:w-[320px] lg:w-[380px] [perspective:1200px]">
+            <div className="pointer-events-none absolute -inset-4 rounded-[28px] bg-[#8b5cf6]/25 blur-2xl" />
+            <div
+              style={{ transformStyle: "preserve-3d" }}
+              className={`relative aspect-[305/185] w-full ${flipReady ? "lume-card-flip" : ""}`}
+            >
+              {/* FRONT SIDE */}
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "rotateY(0deg) translateZ(1px)",
+                }}
+                className="absolute inset-0 h-full w-full overflow-hidden rounded-[18px] border border-[#a875ff]/45"
+              >
+                <img
+                  src="/CardFront.png"
+                  alt="Lume NFC Card Front"
+                  className="h-full w-full select-none object-cover"
+                  decoding="async"
+                  draggable="false"
+                />
+              </div>
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            x: 36,
-          }}
-          animate={{
-            opacity: 1,
-            x: 0,
-          }}
-          transition={{
-            duration: 0.8,
-            delay: 0.12,
-            ease: "easeOut",
-          }}
-          className="mx-auto w-full max-w-[430px] text-center md:mx-0 md:text-left"
-        >
+              {/* BACK SIDE */}
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  transform: "rotateY(180deg) translateZ(1px)",
+                }}
+                className="absolute inset-0 h-full w-full overflow-hidden rounded-[18px] border border-[#a875ff]/45"
+              >
+                <img
+                  src="/CardBack.png"
+                  alt="Lume NFC Card Back"
+                  className="h-full w-full select-none object-cover"
+                  decoding="async"
+                  draggable="false"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-[430px] text-center md:mx-0 md:text-left">
           <span className="inline-flex rounded-full border border-[#7c5cff]/35 bg-[#7c5cff]/10 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#b9a6ff]">
             Corporate &amp; bulk orders
           </span>
@@ -188,7 +238,7 @@ function BusinessHero() {
           >
             Get Started
           </a>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

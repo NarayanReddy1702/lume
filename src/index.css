@@ -116,6 +116,21 @@ input[type="range"].lume-slider::-moz-range-thumb:hover {
   color: #7c3aed;
 }
 
+@keyframes lumeCardFlip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+.lume-card-flip {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: lumeCardFlip 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

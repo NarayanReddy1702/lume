@@ -123,6 +123,7 @@ export default function CustomizeVideoSection() {
               ref={videoRef}
               src="/videos/video.mp4"
               poster="/images/custom-sleeve-video-cover.jpg"
+              preload="none"
               playsInline
               onTimeUpdate={handleTimeUpdate}
               onLoadedMetadata={handleLoadedMetadata}

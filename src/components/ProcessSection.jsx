@@ -221,11 +221,13 @@ export default function ProcessSection() {
         className="
           relative
           h-[100svh]
+          max-lg:supports-[height:100dvh]:h-[100dvh]
           min-h-[620px]
           w-full
           overflow-hidden
           bg-black
           max-sm:min-h-[680px]
+          lg:h-[100svh]
         "
       >
         <div

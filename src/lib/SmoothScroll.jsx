@@ -15,6 +15,8 @@ export default function SmoothScroll({ children }) {
   useEffect(() => {
     let isActive = true
 
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -28,14 +30,22 @@ export default function SmoothScroll({ children }) {
     // Tell ScrollTrigger to re-measure whenever Lenis moves the page
     lenis.on('scroll', ScrollTrigger.update)
 
+    let lastWidth = window.innerWidth
     const refresh = () => {
       if (isActive) {
         ScrollTrigger.refresh()
       }
     }
+    const handleResize = () => {
+      const nextWidth = window.innerWidth
+      if (nextWidth !== lastWidth || nextWidth >= 1024) {
+        lastWidth = nextWidth
+        refresh()
+      }
+    }
 
     window.addEventListener('load', refresh)
-    window.addEventListener('resize', refresh)
+    window.addEventListener('resize', handleResize)
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(refresh)
@@ -54,7 +64,7 @@ export default function SmoothScroll({ children }) {
         delete window.__lumeLenis
       }
       window.removeEventListener('load', refresh)
-      window.removeEventListener('resize', refresh)
+      window.removeEventListener('resize', handleResize)
       lenis.off?.('scroll', ScrollTrigger.update)
       gsap.ticker.remove(update)
       lenis.destroy()

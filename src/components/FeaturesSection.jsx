@@ -62,6 +62,7 @@ const FEATURES = [
 
 export default function FeaturesSection() {
   const sectionRef = useRef(null);
+  const pinRef = useRef(null);
   const scrollTriggerRef = useRef(null);
 
   const imageRef = useRef(null);
@@ -100,10 +101,10 @@ export default function FeaturesSection() {
 
         const st = ScrollTrigger.create({
           trigger: sectionRef.current,
+          pin: pinRef.current,
           start: isDesktop ? "top 72px" : "top top",
           end: () =>
             isDesktop ? `+=${total * 850}` : `+=${total * 600}`,
-          pin: true,
           scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -326,10 +327,12 @@ export default function FeaturesSection() {
       "
     >
       <div
+        ref={pinRef}
         className="
             relative
             flex
             h-[100svh]
+            max-md:supports-[height:100dvh]:h-[100dvh]
             min-h-[560px]
             w-full
             items-center
@@ -737,6 +740,8 @@ export default function FeaturesSection() {
                 min-h-0
                 w-full
                 max-w-[540px]
+                overflow-hidden
+                rounded-[24px]
 
                 items-center
                 justify-center
@@ -749,6 +754,8 @@ export default function FeaturesSection() {
                 lg:h-[min(60vh,540px)]
                 md:max-h-full
                 md:max-w-none
+                md:overflow-visible
+                md:rounded-none
               "
           >
             {/* PURPLE BACKGROUND */}
