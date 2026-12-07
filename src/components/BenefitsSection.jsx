@@ -119,19 +119,30 @@ export default function BenefitsSection() {
 
           <span
             className="
+              inline-flex
+              items-center
+              justify-center
               rounded-full
               border
-              border-[#8b5cf6]/70
-              bg-[#170b2e]/75
-              px-5
-              py-1.5
-              text-[11px]
-              font-medium
+              border-[#a855f7]/90
+              bg-gradient-to-r
+              from-[#3b1578]/85
+              via-[#260e52]/90
+              to-[#3b1578]/85
+              px-6
+              py-2
+              text-[13px]
+              font-semibold
               tracking-wide
               text-white
-              shadow-[0_0_20px_rgba(139,92,246,0.35)]
-              md:border-[#8b5cf6]/70
-              md:text-[10px]
+              shadow-[0_0_26px_rgba(168,85,247,0.55),inset_0_0_16px_rgba(168,85,247,0.32)]
+              sm:px-7
+              sm:py-2.5
+              sm:text-[13.5px]
+              md:border-[#a855f7]/90
+              md:px-6
+              md:py-2
+              md:text-[12px]
             "
           >
             Benefits

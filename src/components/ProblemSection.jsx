@@ -137,9 +137,9 @@ export default function LumeChoiceSection() {
             ease: "none",
             scrollTrigger: {
               trigger: mNfcCard,
-              start: "top 75%",
-              end: "bottom 22%",
-              scrub: 0.8,
+              start: "center 76%",
+              end: "center 51%",
+              scrub: 0.5,
               invalidateOnRefresh: true,
             },
           });
@@ -614,58 +614,66 @@ export default function LumeChoiceSection() {
                   sm:w-[276px]
                 "
               >
-                <div ref={mobileNfcFloatRef} className="h-full w-full [perspective:1200px]">
-                  <div
-                    ref={mobileNfcFlipRef}
-                    className="relative h-full w-full [transform-style:preserve-3d]"
-                  >
-                    {/* FRONT FACE */}
+                <div ref={mobileNfcFloatRef} className="h-full w-full">
+                  <div className="h-full w-full [perspective:1200px]">
                     <div
-                      className="
-                        absolute
-                        inset-0
-                        h-full
-                        w-full
-                        overflow-hidden
-                        rounded-[16px]
-                        border
-                        border-[#a875ff]/45
-                        shadow-[0_0_40px_rgba(139,92,246,0.38)]
-                        [backface-visibility:hidden]
-                        [-webkit-backface-visibility:hidden]
-                      "
+                      ref={mobileNfcFlipRef}
+                      style={{ transformStyle: "preserve-3d" }}
+                      className="relative h-full w-full"
                     >
-                      <img
-                        src="/CardFront.png"
-                        alt="Lume NFC Card Front"
-                        className="h-full w-full object-cover"
-                        draggable="false"
-                      />
-                    </div>
+                      {/* FRONT FACE */}
+                      <div
+                        style={{
+                          backfaceVisibility: "hidden",
+                          WebkitBackfaceVisibility: "hidden",
+                          transform: "rotateY(0deg) translateZ(1px)",
+                        }}
+                        className="
+                          absolute
+                          inset-0
+                          h-full
+                          w-full
+                          overflow-hidden
+                          rounded-[16px]
+                          border
+                          border-[#a875ff]/45
+                          shadow-[0_0_40px_rgba(139,92,246,0.38)]
+                        "
+                      >
+                        <img
+                          src="/CardFront.png"
+                          alt="Lume NFC Card Front"
+                          className="h-full w-full object-cover"
+                          draggable="false"
+                        />
+                      </div>
 
-                    {/* BACK FACE */}
-                    <div
-                      className="
-                        absolute
-                        inset-0
-                        h-full
-                        w-full
-                        overflow-hidden
-                        rounded-[16px]
-                        border
-                        border-[#a875ff]/45
-                        shadow-[0_0_40px_rgba(139,92,246,0.38)]
-                        [transform:rotateY(180deg)]
-                        [backface-visibility:hidden]
-                        [-webkit-backface-visibility:hidden]
-                      "
-                    >
-                      <img
-                        src="/CardBack.png"
-                        alt="Lume NFC Card Back"
-                        className="h-full w-full object-cover"
-                        draggable="false"
-                      />
+                      {/* BACK FACE */}
+                      <div
+                        style={{
+                          backfaceVisibility: "hidden",
+                          WebkitBackfaceVisibility: "hidden",
+                          transform: "rotateY(180deg) translateZ(1px)",
+                        }}
+                        className="
+                          absolute
+                          inset-0
+                          h-full
+                          w-full
+                          overflow-hidden
+                          rounded-[16px]
+                          border
+                          border-[#a875ff]/45
+                          shadow-[0_0_40px_rgba(139,92,246,0.38)]
+                        "
+                      >
+                        <img
+                          src="/CardBack.png"
+                          alt="Lume NFC Card Back"
+                          className="h-full w-full object-cover"
+                          draggable="false"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>

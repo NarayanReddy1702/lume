@@ -682,7 +682,7 @@ export default function RealFrictionSection() {
               "
             >
               <img
-                src="/videos/1000325641.gif"
+                src="/images/works/5.gif"
                 alt="Lume App"
                 className="
                   h-full
@@ -691,10 +691,6 @@ export default function RealFrictionSection() {
                   object-contain
 
                   select-none
-
-                  scale-[1.58]
-                  -translate-y-[2.5%]
-                  lg:translate-y-0
                   drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)]
                 "
                 draggable="false"
