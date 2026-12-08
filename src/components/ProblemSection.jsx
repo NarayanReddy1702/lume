@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function LumeChoiceSection() {
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
+  const mobileContentRef = useRef(null);
 
   const textRef = useRef(null);
 
@@ -86,36 +87,54 @@ export default function LumeChoiceSection() {
           if (mTopNumber) mTopNumber.textContent = "0%";
           if (mBottomNumber) mBottomNumber.textContent = "0%";
 
-          // Scroll-triggered text illumination (no pinning)
-          const textTl = gsap.timeline({
+          // Pinned text illumination & 3D card flip (mirrors desktop animation)
+          const mobilePinnedTimeline = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 85%",
-              end: "top 35%",
-              scrub: 0.6,
+              start: "top top",
+              end: "+=1600",
+              pin: mobileContentRef.current,
+              scrub: 1,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
             },
           });
 
-          textTl
+          mobilePinnedTimeline
             .to(
               mobileWhiteChars,
               {
                 color: "#ffffff",
-                stagger: 0.02,
+                stagger: 0.025,
+                duration: 1.4,
                 ease: "none",
               },
-              0
+              "abc"
             )
             .to(
               mobilePurpleChars,
               {
                 color: "#a875ff",
-                stagger: 0.02,
+                stagger: 0.025,
+                duration: 0.7,
                 ease: "none",
               },
-              0.25
-            );
+              "abc+=0.45"
+            )
+            .to(
+              mNfcFlip,
+              {
+                rotateY: 180,
+                duration: 1.8,
+                ease: "none",
+              },
+              "abc"
+            )
+            .to(mNfcFlip, {
+              rotateY: 180,
+              duration: 0.4,
+              ease: "none",
+            });
 
           // Card entrances
           gsap.to(mNfcCard, {
@@ -125,22 +144,9 @@ export default function LumeChoiceSection() {
             duration: 0.95,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: mNfcCard,
-              start: "top 86%",
+              trigger: sectionRef.current,
+              start: "top 75%",
               once: true,
-            },
-          });
-
-          // 3D Card Flip on scroll
-          gsap.to(mNfcFlip, {
-            rotateY: 180,
-            ease: "none",
-            scrollTrigger: {
-              trigger: mNfcCard,
-              start: "center 76%",
-              end: "center 51%",
-              scrub: 0.5,
-              invalidateOnRefresh: true,
             },
           });
 
@@ -153,8 +159,8 @@ export default function LumeChoiceSection() {
             delay: 0.1,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: mTopCard,
-              start: "top 86%",
+              trigger: sectionRef.current,
+              start: "top 72%",
               once: true,
             },
           });
@@ -173,8 +179,8 @@ export default function LumeChoiceSection() {
                 }
               },
               scrollTrigger: {
-                trigger: mTopCard,
-                start: "top 86%",
+                trigger: sectionRef.current,
+                start: "top 72%",
                 once: true,
               },
             }
@@ -189,8 +195,8 @@ export default function LumeChoiceSection() {
             delay: 0.2,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: mBottomCard,
-              start: "top 88%",
+              trigger: sectionRef.current,
+              start: "top 70%",
               once: true,
             },
           });
@@ -209,8 +215,8 @@ export default function LumeChoiceSection() {
                 }
               },
               scrollTrigger: {
-                trigger: mBottomCard,
-                start: "top 88%",
+                trigger: sectionRef.current,
+                start: "top 70%",
                 once: true,
               },
             }
@@ -566,12 +572,27 @@ export default function LumeChoiceSection() {
       {/* =====================================================
           MOBILE & TABLET VERSION (<lg)
       ====================================================== */}
-      <div className="relative lg:hidden">
+      <div
+        ref={mobileContentRef}
+        className="
+          relative
+          flex
+          min-h-[100svh]
+          max-lg:supports-[height:100dvh]:min-h-[100dvh]
+          w-full
+          flex-col
+          justify-center
+          overflow-hidden
+          pt-[72px]
+          pb-6
+          lg:hidden
+        "
+      >
         {/* Ambient Purple & Horizon Glows */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_45%,rgba(124,58,237,0.22),transparent_72%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(ellipse_85%_50%_at_50%_75%,rgba(147,83,255,0.42),rgba(104,44,214,0.16)_50%,transparent_75%)]" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[540px] px-5 py-8 sm:px-8 sm:py-10">
+        <div className="relative z-10 mx-auto w-full max-w-[540px] px-5 py-4 sm:px-8 sm:py-6">
           {/* HEADING & SUBTITLE */}
           <div>
             <h2 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[34px] max-[365px]:text-[25px]">

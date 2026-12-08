@@ -149,47 +149,49 @@ export default function RealFrictionSection() {
           );
         } else {
           /* =====================================================
-             MOBILE & TABLET: SCROLL-LINKED ANIMATIONS (NO PIN)
+             MOBILE & TABLET: PINNED TIMELINE (MATCHES DESKTOP)
           ===================================================== */
-          gsap.set(titleChars, { color: "#686876" });
-          gsap.set(secondLineChars, { color: "#686876" });
-          gsap.set(highlightChars, { color: "#686876" });
-          gsap.set(descriptionChars, { color: "rgba(255, 255, 255, 0.35)" });
+          gsap.set(titleChars, { color: "#555555" });
+          gsap.set(secondLineChars, { color: "#4c4c4c" });
+          gsap.set(highlightChars, { color: "#4c4c4c" });
+          gsap.set(descriptionChars, { color: "#3f3f3f" });
 
           gsap.set(leftPhoneRef.current, {
             opacity: 0,
-            x: -36,
-            y: 42,
-            rotate: -5,
-            scale: 0.94,
+            x: -48,
+            y: 48,
+            rotate: -6,
+            scale: 0.92,
             transformOrigin: "center bottom",
           });
 
           gsap.set(rightPhoneRef.current, {
             opacity: 0,
-            x: 36,
-            y: 42,
-            rotate: 5,
-            scale: 0.94,
+            x: 48,
+            y: 48,
+            rotate: 6,
+            scale: 0.92,
             transformOrigin: "center bottom",
           });
 
-          const mobileTextTl = gsap.timeline({
+          const mobileTimeline = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 85%",
-              end: "top 28%",
-              scrub: 0.6,
+              start: "top top",
+              end: "+=1400",
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
             },
           });
 
-          mobileTextTl
+          mobileTimeline
             .to(
               titleChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.02, from: "start" },
+                stagger: { each: 0.025, from: "start" },
                 ease: "none",
               },
               0
@@ -198,41 +200,29 @@ export default function RealFrictionSection() {
               secondLineChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.02, from: "start" },
+                stagger: { each: 0.025, from: "start" },
                 ease: "none",
               },
-              0.25
+              0.35
             )
             .to(
               highlightChars,
               {
                 color: "#a875ff",
-                stagger: { each: 0.02, from: "start" },
+                stagger: { each: 0.025, from: "start" },
                 ease: "none",
               },
-              0.38
+              0.5
             )
             .to(
               descriptionChars,
               {
-                color: "rgba(255, 255, 255, 0.78)",
+                color: "#a1a1aa",
                 stagger: { each: 0.008, from: "start" },
                 ease: "none",
               },
-              0.5
-            );
-
-          const mobilePhonesTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: leftPhoneRef.current,
-              start: "top 88%",
-              end: "top 42%",
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          mobilePhonesTl
+              0.7
+            )
             .to(
               leftPhoneRef.current,
               {
@@ -243,7 +233,7 @@ export default function RealFrictionSection() {
                 scale: 1,
                 ease: "power2.out",
               },
-              0
+              0.4
             )
             .to(
               rightPhoneRef.current,
@@ -255,7 +245,17 @@ export default function RealFrictionSection() {
                 scale: 1,
                 ease: "power2.out",
               },
-              0.08
+              0.5
+            )
+            .to(
+              leftPhoneRef.current,
+              { y: -12, ease: "none" },
+              1.15
+            )
+            .to(
+              rightPhoneRef.current,
+              { y: -16, ease: "none" },
+              1.15
             );
         }
 
@@ -273,6 +273,8 @@ export default function RealFrictionSection() {
       ref={sectionRef}
       className="
         relative
+        min-h-[100svh]
+        max-lg:supports-[height:100dvh]:min-h-[100dvh]
         w-full
         overflow-hidden
         bg-[#040208]
@@ -318,18 +320,20 @@ export default function RealFrictionSection() {
           z-10
           mx-auto
           flex
+          min-h-[100svh]
+          max-lg:supports-[height:100dvh]:min-h-[100dvh]
           w-full
           max-w-[1500px]
           flex-col
           items-center
           justify-center
           px-5
-          pt-12
-          pb-12
+          pt-[70px]
+          pb-6
 
           sm:px-8
-          sm:pt-14
-          sm:pb-14
+          sm:pt-20
+          sm:pb-8
 
           lg:min-h-screen
           lg:px-16
