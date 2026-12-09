@@ -88,9 +88,10 @@ export default function ProcessSection() {
 
         start: "top top",
 
-        end: () => `+=${(STEPS.length - 1) * window.innerHeight}`,
+        end: () =>
+          `+=${(STEPS.length - 1) * (pinRef.current?.offsetHeight || window.innerHeight)}`,
 
-        scrub: 0.8,
+        scrub: window.innerWidth < 1024 ? 0.5 : 0.8,
 
         anticipatePin: 1,
 
@@ -210,7 +211,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative w-full bg-black"
+      className="relative w-full overflow-x-clip bg-black lg:overflow-visible"
     >
       {/* ============================================
           THIS ELEMENT GETS PINNED
@@ -221,13 +222,12 @@ export default function ProcessSection() {
         className="
           relative
           h-[100svh]
-          max-lg:supports-[height:100dvh]:h-[100dvh]
-          min-h-[620px]
+          min-h-[560px]
           w-full
           overflow-hidden
           bg-black
-          max-sm:min-h-[680px]
           lg:h-[100svh]
+          lg:min-h-[620px]
         "
       >
         <div
@@ -237,20 +237,32 @@ export default function ProcessSection() {
             h-full
             w-full
             max-w-[1400px]
-            items-center
-            px-6
+            items-start
+            px-5
+            pt-[72px]
+            pb-4
+            sm:px-6
+            sm:pt-20
+            sm:pb-6
+            lg:items-center
             lg:px-10
+            lg:py-0
           "
         >
           <div
             className="
               grid
+              h-full
               w-full
               grid-cols-1
-              items-center
-              gap-6
-              sm:gap-8
+              grid-rows-[auto_minmax(0,1fr)]
+              items-stretch
+              gap-3
+              sm:gap-5
+              lg:h-auto
               lg:grid-cols-[0.8fr_1.2fr]
+              lg:grid-rows-none
+              lg:items-center
               lg:gap-20
             "
           >
@@ -284,7 +296,7 @@ export default function ProcessSection() {
               <h2
                 className="
                   mx-auto
-                  mt-4
+                  mt-2.5
                   max-w-[520px]
                   text-2xl
                   font-semibold
@@ -308,7 +320,7 @@ export default function ProcessSection() {
               <p
                 className="
                   mx-auto
-                  mt-3
+                  mt-2
                   max-w-[430px]
                   text-xs
                   leading-relaxed
@@ -331,13 +343,13 @@ export default function ProcessSection() {
 
             <div
               className="
-              relative
-              flex
-              h-[470px]
-              sm:h-[500px]
-              md:h-[540px]
-              lg:h-[600px]
-              xl:h-[540px]
+                relative
+                flex
+                h-full
+                min-h-[240px]
+                sm:min-h-[340px]
+                lg:h-[600px]
+                xl:h-[540px]
                 w-full
                 items-center
               "
@@ -430,9 +442,9 @@ export default function ProcessSection() {
                       justify-between
                       items-center
                       overflow-hidden
-                      p-4
-                      min-[380px]:p-5
-                      sm:p-8
+                      p-3.5
+                      min-[380px]:p-4
+                      sm:p-6
                       md:p-8
                       lg:p-10
                     "
@@ -483,9 +495,9 @@ export default function ProcessSection() {
 
                     {/* Phone */}
 
-                    <div className="flex-1 relative w-full h-[250px] sm:h-[280px] md:h-full flex justify-center md:justify-end items-end">
+                    <div className="flex-1 min-h-0 relative w-full pt-2 md:h-full md:pt-0 flex justify-center md:justify-end items-end">
                       <img
-                        className="bottom-0 max-h-[240px] sm:max-h-[270px] md:max-h-[96%] lg:max-h-[98%] h-auto md:h-[94%] lg:h-[96%] w-auto max-w-full object-contain select-none"
+                        className="bottom-0 h-full max-h-full md:h-[94%] lg:h-[96%] md:max-h-[96%] lg:max-h-[98%] w-auto max-w-full object-contain select-none"
                         src={step.img}
                         alt="Lume app preview"
                       />

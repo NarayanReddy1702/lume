@@ -104,8 +104,8 @@ export default function FeaturesSection() {
           pin: pinRef.current,
           start: isDesktop ? "top 72px" : "top top",
           end: () =>
-            isDesktop ? `+=${total * 850}` : `+=${total * 600}`,
-          scrub: 1,
+            isDesktop ? `+=${total * 850}` : `+=${total * 500}`,
+          scrub: isDesktop ? 1 : 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -322,8 +322,10 @@ export default function FeaturesSection() {
       className="
         relative
         w-full
+        overflow-x-clip
         bg-white
         text-black
+        md:overflow-visible
       "
     >
       <div
@@ -332,7 +334,6 @@ export default function FeaturesSection() {
             relative
             flex
             h-[100svh]
-            max-md:supports-[height:100dvh]:h-[100dvh]
             min-h-[560px]
             w-full
             items-center
