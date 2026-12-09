@@ -92,9 +92,9 @@ export default function LumeChoiceSection() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=1600",
+              end: "+=1200",
               pin: mobileContentRef.current,
-              scrub: 1,
+              scrub: 0.5,
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
@@ -563,9 +563,10 @@ export default function LumeChoiceSection() {
       className="
         relative
         w-full
-        overflow-hidden
+        overflow-x-clip
         bg-[#040208]
         lg:min-h-screen
+        lg:overflow-hidden
         lg:bg-black
       "
     >
@@ -577,13 +578,13 @@ export default function LumeChoiceSection() {
         className="
           relative
           flex
-          min-h-[100svh]
-          max-lg:supports-[height:100dvh]:min-h-[100dvh]
+          h-[100svh]
+          min-h-[580px]
           w-full
           flex-col
           justify-center
           overflow-hidden
-          pt-[72px]
+          pt-[68px]
           pb-6
           lg:hidden
         "

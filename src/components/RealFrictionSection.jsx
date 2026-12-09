@@ -178,9 +178,9 @@ export default function RealFrictionSection() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=1400",
+              end: "+=1200",
               pin: true,
-              scrub: 1,
+              scrub: 0.5,
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
@@ -191,7 +191,8 @@ export default function RealFrictionSection() {
               titleChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.025, from: "start" },
+                stagger: { each: 0.02, from: "start" },
+                duration: 0.45,
                 ease: "none",
               },
               0
@@ -200,28 +201,31 @@ export default function RealFrictionSection() {
               secondLineChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.025, from: "start" },
+                stagger: { each: 0.02, from: "start" },
+                duration: 0.35,
                 ease: "none",
               },
-              0.35
+              0.3
             )
             .to(
               highlightChars,
               {
                 color: "#a875ff",
-                stagger: { each: 0.025, from: "start" },
+                stagger: { each: 0.02, from: "start" },
+                duration: 0.4,
                 ease: "none",
               },
-              0.5
+              0.42
             )
             .to(
               descriptionChars,
               {
                 color: "#a1a1aa",
-                stagger: { each: 0.008, from: "start" },
+                stagger: { each: 0.004, from: "start" },
+                duration: 0.35,
                 ease: "none",
               },
-              0.7
+              0.55
             )
             .to(
               leftPhoneRef.current,
@@ -231,9 +235,10 @@ export default function RealFrictionSection() {
                 y: 0,
                 rotate: 0,
                 scale: 1,
+                duration: 0.5,
                 ease: "power2.out",
               },
-              0.4
+              0.35
             )
             .to(
               rightPhoneRef.current,
@@ -243,19 +248,20 @@ export default function RealFrictionSection() {
                 y: 0,
                 rotate: 0,
                 scale: 1,
+                duration: 0.5,
                 ease: "power2.out",
               },
-              0.5
+              0.45
             )
             .to(
               leftPhoneRef.current,
-              { y: -12, ease: "none" },
-              1.15
+              { y: -12, duration: 0.35, ease: "none" },
+              1.1
             )
             .to(
               rightPhoneRef.current,
-              { y: -16, ease: "none" },
-              1.15
+              { y: -16, duration: 0.35, ease: "none" },
+              1.1
             );
         }
 
@@ -273,14 +279,16 @@ export default function RealFrictionSection() {
       ref={sectionRef}
       className="
         relative
-        min-h-[100svh]
-        max-lg:supports-[height:100dvh]:min-h-[100dvh]
+        h-[100svh]
+        min-h-[580px]
         w-full
-        overflow-hidden
+        overflow-x-clip
         bg-[#040208]
         text-white
 
+        lg:h-auto
         lg:min-h-screen
+        lg:overflow-hidden
       "
     >
       {/* Ambient top & bottom purple stage glows */}
@@ -320,15 +328,14 @@ export default function RealFrictionSection() {
           z-10
           mx-auto
           flex
-          min-h-[100svh]
-          max-lg:supports-[height:100dvh]:min-h-[100dvh]
+          h-full
           w-full
           max-w-[1500px]
           flex-col
           items-center
           justify-center
           px-5
-          pt-[70px]
+          pt-[68px]
           pb-6
 
           sm:px-8
@@ -421,9 +428,9 @@ export default function RealFrictionSection() {
               friction-description
               mx-auto
               mt-3.5
-              max-w-[355px]
-              text-[12px]
-              leading-[1.55]
+              max-w-[360px]
+              text-[11.5px]
+              leading-[1.5]
 
               sm:mt-5
               sm:max-w-[520px]
