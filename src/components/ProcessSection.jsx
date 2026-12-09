@@ -262,6 +262,9 @@ export default function ProcessSection() {
             sm:px-6
             sm:pt-20
             sm:pb-6
+            md:items-center
+            md:pt-20
+            md:pb-8
             lg:items-center
             lg:px-10
             lg:py-0
@@ -277,6 +280,10 @@ export default function ProcessSection() {
               items-stretch
               gap-3
               sm:gap-5
+              md:h-auto
+              md:grid-rows-none
+              md:items-center
+              md:gap-8
               lg:h-auto
               lg:grid-cols-[0.8fr_1.2fr]
               lg:grid-rows-none
@@ -366,6 +373,7 @@ export default function ProcessSection() {
                 h-full
                 min-h-[240px]
                 sm:min-h-[340px]
+                md:h-[460px]
                 lg:h-[600px]
                 xl:h-[540px]
                 w-full
@@ -463,13 +471,13 @@ export default function ProcessSection() {
                       p-3.5
                       min-[380px]:p-4
                       sm:p-6
-                      md:p-8
+                      md:p-6
                       lg:p-10
                     "
                   >
                     {/* Text */}
 
-                    <div className="w-full md:w-[280px] lg:w-[320px] shrink-0 text-left z-10">
+                    <div className="w-full md:w-[270px] lg:w-[320px] shrink-0 text-left z-10">
                       <span
                         className="
                           text-lg
@@ -488,6 +496,10 @@ export default function ProcessSection() {
                           sm:mt-3
                           text-lg
                           sm:text-2xl
+                          md:text-[18.5px]
+                          md:leading-[1.15]
+                          lg:text-2xl
+                          lg:leading-[1.05]
                           font-semibold
                           leading-[1.05]
                           tracking-tight
@@ -513,7 +525,7 @@ export default function ProcessSection() {
 
                     {/* Phone */}
 
-                    <div className="flex-1 min-h-0 relative w-full pt-2 md:h-full md:pt-0 flex justify-center md:justify-end items-end">
+                    <div className="flex-1 min-h-0 relative w-full pt-2 md:h-full md:pt-0 flex justify-center md:justify-end items-end md:items-center lg:items-end">
                       <img
                         className="bottom-0 h-full max-h-full md:h-[94%] lg:h-[96%] md:max-h-[96%] lg:max-h-[98%] w-auto max-w-full object-contain select-none"
                         src={step.img}

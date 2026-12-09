@@ -376,8 +376,8 @@ export default function FeaturesSection() {
             md:static
             md:h-[100svh]
             md:min-h-[560px]
-            md:pb-3
-            md:pt-14
+            md:pb-16
+            md:pt-10
             lg:pb-4
             lg:pt-12
           "
@@ -401,10 +401,11 @@ export default function FeaturesSection() {
               md:grid-cols-[0.9fr_1.1fr]
               md:grid-rows-[auto_auto]
               md:items-stretch
-              md:content-start
+              md:content-center
               md:gap-x-8
-              md:gap-y-4
+              md:gap-y-8
               md:px-12
+              lg:content-start
               lg:gap-x-12
               lg:gap-y-5
               lg:px-16
@@ -629,15 +630,16 @@ export default function FeaturesSection() {
                 md:flex
                 order-1
                 flex-col
-                justify-start
+                justify-center
                 h-full
                 min-h-0
                 max-h-full
                 md:pl-4
+                lg:justify-start
                 lg:pl-6
               "
           >
-            <div className="flex flex-col gap-y-3 lg:gap-y-3.5 xl:gap-y-6">
+            <div className="flex flex-col gap-y-5 lg:gap-y-3.5 xl:gap-y-6">
               {FEATURES.map(
                 (feature, index) => {
                   const isActive =
@@ -781,7 +783,7 @@ export default function FeaturesSection() {
 
                 md:mt-0
                 md:flex-1
-                md:h-[min(60vh,520px)]
+                md:h-[min(64vh,640px)]
                 lg:h-[min(60vh,540px)]
                 md:max-h-full
                 md:max-w-none
