@@ -87,15 +87,13 @@ export default function LumeChoiceSection() {
           if (mTopNumber) mTopNumber.textContent = "0%";
           if (mBottomNumber) mBottomNumber.textContent = "0%";
 
-          // Pinned text illumination & 3D card flip (mirrors desktop animation)
+          // Sticky text illumination & 3D card flip (native sticky on mobile/tablet)
           const mobilePinnedTimeline = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=1200",
-              pin: mobileContentRef.current,
-              scrub: 0.5,
-              anticipatePin: 1,
+              end: "bottom bottom",
+              scrub: 0.4,
               invalidateOnRefresh: true,
             },
           });
@@ -562,9 +560,11 @@ export default function LumeChoiceSection() {
       ref={sectionRef}
       className="
         relative
+        h-[240svh]
         w-full
         overflow-x-clip
         bg-[#040208]
+        lg:h-auto
         lg:min-h-screen
         lg:overflow-hidden
         lg:bg-black
@@ -576,10 +576,12 @@ export default function LumeChoiceSection() {
       <div
         ref={mobileContentRef}
         className="
-          relative
+          sticky
+          top-0
           flex
           h-[100svh]
-          min-h-[580px]
+          max-lg:supports-[height:100dvh]:h-[100dvh]
+          min-h-[560px]
           w-full
           flex-col
           justify-center

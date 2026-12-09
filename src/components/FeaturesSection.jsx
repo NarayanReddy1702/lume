@@ -99,32 +99,57 @@ export default function FeaturesSection() {
         const { isDesktop } = context.conditions;
         const total = FEATURES.length;
 
-        const st = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          pin: pinRef.current,
-          start: isDesktop ? "top 72px" : "top top",
-          end: () =>
-            isDesktop ? `+=${total * 850}` : `+=${total * 500}`,
-          scrub: isDesktop ? 1 : 0.5,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const progress = self.progress;
+        const st = ScrollTrigger.create(
+          isDesktop
+            ? {
+                trigger: sectionRef.current,
+                pin: pinRef.current,
+                start: "top 72px",
+                end: () => `+=${total * 850}`,
+                scrub: 1,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                  const progress = self.progress;
 
-            /* ACTIVE ITEM */
-            const index = Math.min(
-              total - 1,
-              Math.floor(progress * total)
-            );
+                  /* ACTIVE ITEM */
+                  const index = Math.min(
+                    total - 1,
+                    Math.floor(progress * total)
+                  );
 
-            setActiveIndex((current) => {
-              if (current === index) {
-                return current;
+                  setActiveIndex((current) => {
+                    if (current === index) {
+                      return current;
+                    }
+                    return index;
+                  });
+                },
               }
-              return index;
-            });
-          },
-        });
+            : {
+                trigger: sectionRef.current,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.4,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                  const progress = self.progress;
+
+                  /* ACTIVE ITEM */
+                  const index = Math.min(
+                    total - 1,
+                    Math.floor(progress * total)
+                  );
+
+                  setActiveIndex((current) => {
+                    if (current === index) {
+                      return current;
+                    }
+                    return index;
+                  });
+                },
+              }
+        );
 
         scrollTriggerRef.current = st;
         requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -321,19 +346,23 @@ export default function FeaturesSection() {
       ref={sectionRef}
       className="
         relative
+        h-[280svh]
         w-full
         overflow-x-clip
         bg-white
         text-black
+        md:h-auto
         md:overflow-visible
       "
     >
       <div
         ref={pinRef}
         className="
-            relative
+            sticky
+            top-0
             flex
             h-[100svh]
+            max-md:supports-[height:100dvh]:h-[100dvh]
             min-h-[560px]
             w-full
             items-center
@@ -344,6 +373,7 @@ export default function FeaturesSection() {
             pb-5
             sm:pt-20
             sm:pb-6
+            md:static
             md:h-[100svh]
             md:min-h-[560px]
             md:pb-3

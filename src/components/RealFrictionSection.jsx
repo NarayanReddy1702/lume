@@ -178,10 +178,8 @@ export default function RealFrictionSection() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=1200",
-              pin: true,
-              scrub: 0.5,
-              anticipatePin: 1,
+              end: "bottom bottom",
+              scrub: 0.4,
               invalidateOnRefresh: true,
             },
           });
@@ -279,8 +277,7 @@ export default function RealFrictionSection() {
       ref={sectionRef}
       className="
         relative
-        h-[100svh]
-        min-h-[580px]
+        h-[240svh]
         w-full
         overflow-x-clip
         bg-[#040208]
@@ -291,36 +288,37 @@ export default function RealFrictionSection() {
         lg:overflow-hidden
       "
     >
-      {/* Ambient top & bottom purple stage glows */}
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          bg-[radial-gradient(ellipse_90%_55%_at_50%_15%,rgba(116,58,235,0.20),transparent_70%)]
-        "
-      />
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-x-0
-          bottom-0
-          h-[42%]
-          bg-[radial-gradient(ellipse_90%_60%_at_50%_96%,rgba(147,83,255,0.52),rgba(104,44,214,0.22)_46%,transparent_75%)]
-        "
-      />
-      <div
-        className="
-          pointer-events-none
-          absolute
-          inset-x-0
-          bottom-0
-          h-28
-          bg-[radial-gradient(ellipse_70%_70%_at_50%_100%,rgba(168,117,255,0.45),transparent_72%)]
-          blur-xl
-        "
-      />
+      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100svh] max-lg:supports-[height:100dvh]:h-[100dvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
+        {/* Ambient top & bottom purple stage glows */}
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            bg-[radial-gradient(ellipse_90%_55%_at_50%_15%,rgba(116,58,235,0.20),transparent_70%)]
+          "
+        />
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-x-0
+            bottom-0
+            h-[42%]
+            bg-[radial-gradient(ellipse_90%_60%_at_50%_96%,rgba(147,83,255,0.52),rgba(104,44,214,0.22)_46%,transparent_75%)]
+          "
+        />
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-x-0
+            bottom-0
+            h-28
+            bg-[radial-gradient(ellipse_70%_70%_at_50%_100%,rgba(168,117,255,0.45),transparent_72%)]
+            blur-xl
+          "
+        />
 
       <div
         className="
@@ -723,6 +721,7 @@ export default function RealFrictionSection() {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

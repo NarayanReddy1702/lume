@@ -56,48 +56,36 @@ export default function ProcessSection() {
   const activeStepRef = useRef(-1);
 
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const panels = panelsRef.current;
-      const dots = dotsRef.current;
-      activeStepRef.current = -1;
+    const mm = gsap.matchMedia(sectionRef);
 
-      // ------------------------------------------
-      // INITIAL STATE
-      // ------------------------------------------
+    mm.add(
+      {
+        isDesktop: "(min-width: 1024px)",
+        isMobileOrTablet: "(max-width: 1023px)",
+      },
+      (context) => {
+        const { isDesktop } = context.conditions;
+        const panels = panelsRef.current;
+        const dots = dotsRef.current;
+        activeStepRef.current = -1;
 
-      gsap.set(panels, {
-        opacity: 0,
-        y: 40,
-        scale: 0.97,
-      });
+        // ------------------------------------------
+        // INITIAL STATE
+        // ------------------------------------------
 
-      gsap.set(panels[0], {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-      });
+        gsap.set(panels, {
+          opacity: 0,
+          y: 40,
+          scale: 0.97,
+        });
 
-      // ------------------------------------------
-      // MAIN SCROLL TRIGGER
-      // ------------------------------------------
+        gsap.set(panels[0], {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        });
 
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-
-        pin: pinRef.current,
-
-        start: "top top",
-
-        end: () =>
-          `+=${(STEPS.length - 1) * (pinRef.current?.offsetHeight || window.innerHeight)}`,
-
-        scrub: window.innerWidth < 1024 ? 0.5 : 0.8,
-
-        anticipatePin: 1,
-
-        invalidateOnRefresh: true,
-
-        onUpdate: (self) => {
+        const handleUpdate = (self) => {
           const progress = self.progress;
 
           // ----------------------------------------
@@ -162,7 +150,7 @@ export default function ProcessSection() {
             // Active panel
             if (
               progress >= stepStart &&
-              progress < stepEnd
+              (index === total - 1 ? progress <= stepEnd : progress < stepEnd)
             ) {
               const fadeIn = gsap.utils.clamp(
                 0,
@@ -195,14 +183,41 @@ export default function ProcessSection() {
               });
             }
           });
-        },
-      });
+        };
 
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, sectionRef);
+        // ------------------------------------------
+        // MAIN SCROLL TRIGGER
+        // ------------------------------------------
+
+        ScrollTrigger.create(
+          isDesktop
+            ? {
+                trigger: sectionRef.current,
+                pin: pinRef.current,
+                start: "top top",
+                end: () =>
+                  `+=${(STEPS.length - 1) * (pinRef.current?.offsetHeight || window.innerHeight)}`,
+                scrub: 0.8,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: handleUpdate,
+              }
+            : {
+                trigger: sectionRef.current,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.4,
+                invalidateOnRefresh: true,
+                onUpdate: handleUpdate,
+              }
+        );
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      }
+    );
 
     return () => {
-      ctx.revert();
+      mm.revert();
       ScrollTrigger.refresh();
     };
   }, []);
@@ -211,7 +226,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative w-full overflow-x-clip bg-black lg:overflow-visible"
+      className="relative h-[260svh] w-full overflow-x-clip bg-black lg:h-auto lg:overflow-visible"
     >
       {/* ============================================
           THIS ELEMENT GETS PINNED
@@ -220,12 +235,15 @@ export default function ProcessSection() {
       <div
         ref={pinRef}
         className="
-          relative
+          sticky
+          top-0
           h-[100svh]
+          max-lg:supports-[height:100dvh]:h-[100dvh]
           min-h-[560px]
           w-full
           overflow-hidden
           bg-black
+          lg:static
           lg:h-[100svh]
           lg:min-h-[620px]
         "
