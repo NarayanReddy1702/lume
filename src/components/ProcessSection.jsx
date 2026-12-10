@@ -238,11 +238,11 @@ export default function ProcessSection() {
           sticky
           top-0
           h-[100svh]
-          max-lg:supports-[height:100dvh]:h-[100dvh]
           min-h-[560px]
           w-full
           overflow-hidden
           bg-black
+          max-lg:[transform:translate3d(0,0,0)]
           lg:static
           lg:h-[100svh]
           lg:min-h-[620px]

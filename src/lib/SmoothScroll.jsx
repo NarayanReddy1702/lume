@@ -4,18 +4,42 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 /**
- * Drives the page with Lenis (smooth, eased scrolling) and keeps GSAP's
- * ScrollTrigger perfectly in sync by driving both off the same rAF tick.
- * Any gsap.timeline({ scrollTrigger: {...} }) elsewhere in the app will
- * now scrub against Lenis's eased scroll position, not raw window.scrollY.
+ * Drives the page with Lenis (smooth, eased scrolling) on desktop and keeps
+ * GSAP's ScrollTrigger in sync. Touch devices use native compositor scrolling
+ * so sticky/pinned sections do not jitter against iOS/Android momentum scroll.
  */
 export default function SmoothScroll({ children }) {
   useEffect(() => {
-    let isActive = true
+    const isTouchDevice =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: coarse)').matches
 
-    ScrollTrigger.config({ ignoreMobileResize: true })
+    if (isTouchDevice) {
+      const refresh = () => ScrollTrigger.refresh()
+      let lastWidth = window.innerWidth
+      const handleResize = () => {
+        const nextWidth = window.innerWidth
+        if (nextWidth !== lastWidth) {
+          lastWidth = nextWidth
+          refresh()
+        }
+      }
+      window.addEventListener('load', refresh)
+      window.addEventListener('resize', handleResize)
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(refresh)
+      }
+      requestAnimationFrame(refresh)
+      return () => {
+        window.removeEventListener('load', refresh)
+        window.removeEventListener('resize', handleResize)
+      }
+    }
+
+    let isActive = true
 
     const lenis = new Lenis({
       duration: 1.1,

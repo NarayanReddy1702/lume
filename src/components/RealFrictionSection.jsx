@@ -288,7 +288,7 @@ export default function RealFrictionSection() {
         lg:overflow-hidden
       "
     >
-      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100svh] max-lg:supports-[height:100dvh]:h-[100dvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
+      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100svh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden max-lg:[transform:translate3d(0,0,0)] lg:contents">
         {/* Ambient top & bottom purple stage glows */}
         <div
           className="
@@ -691,7 +691,7 @@ export default function RealFrictionSection() {
               "
             >
               <img
-                src="/images/works/5.gif"
+                src="/images/feature/first.png"
                 alt="Lume App"
                 className="
                   h-full

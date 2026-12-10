@@ -580,7 +580,6 @@ export default function LumeChoiceSection() {
           top-0
           flex
           h-[100svh]
-          max-lg:supports-[height:100dvh]:h-[100dvh]
           min-h-[560px]
           w-full
           flex-col
@@ -588,6 +587,7 @@ export default function LumeChoiceSection() {
           overflow-hidden
           pt-[68px]
           pb-6
+          [transform:translate3d(0,0,0)]
           lg:hidden
         "
       >
