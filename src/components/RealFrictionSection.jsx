@@ -138,13 +138,13 @@ export default function RealFrictionSection() {
 
           timeline.to(
             leftPhoneRef.current,
-            { y: -15, ease: "none" },
+            { y: -16, ease: "none" },
             1.15
           );
 
           timeline.to(
             rightPhoneRef.current,
-            { y: -20, ease: "none" },
+            { y: -16, ease: "none" },
             1.15
           );
         } else {
@@ -517,22 +517,22 @@ export default function RealFrictionSection() {
                 flex
 
                 h-[245px]
-                w-[135px]
+                w-[138px]
 
                 items-center
                 justify-center
 
-                max-[380px]:h-[215px]
-                max-[380px]:w-[118px]
+                max-[380px]:h-[214px]
+                max-[380px]:w-[120px]
 
-                max-[340px]:h-[195px]
-                max-[340px]:w-[106px]
+                max-[340px]:h-[192px]
+                max-[340px]:w-[108px]
 
                 sm:h-[295px]
-                sm:w-[165px]
+                sm:w-[166px]
 
                 lg:h-[390px]
-                lg:w-[260px]
+                lg:w-[220px]
               "
             >
               <img
@@ -541,6 +541,7 @@ export default function RealFrictionSection() {
                 className="
                   h-full
                   w-full
+                  scale-[1.042]
 
                   object-contain
 
@@ -659,22 +660,22 @@ export default function RealFrictionSection() {
                 flex
 
                 h-[245px]
-                w-[135px]
+                w-[138px]
 
                 items-center
                 justify-center
 
-                max-[380px]:h-[215px]
-                max-[380px]:w-[118px]
+                max-[380px]:h-[214px]
+                max-[380px]:w-[120px]
 
-                max-[340px]:h-[195px]
-                max-[340px]:w-[106px]
+                max-[340px]:h-[192px]
+                max-[340px]:w-[108px]
 
                 sm:h-[295px]
-                sm:w-[165px]
+                sm:w-[166px]
 
                 lg:h-[390px]
-                lg:w-[260px]
+                lg:w-[220px]
               "
             >
               <img
@@ -683,6 +684,7 @@ export default function RealFrictionSection() {
                 className="
                   h-full
                   w-full
+                  translate-x-[1.5%]
 
                   object-contain
 

@@ -233,9 +233,18 @@ export default function BlogDetails() {
             }`}
         >
           <span
-            className={`h-6 w-6 rounded-full ${isDark ? "bg-white/10" : "bg-black/10"
+            className={`inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-full border ${isDark
+              ? "border-white/15 bg-white/[0.06]"
+              : "border-black/10 bg-black/[0.04]"
               }`}
-          />
+          >
+            <img
+              src={isDark ? "/logo.png" : "/black-logo.png"}
+              alt="Lume"
+              className="h-3.5 w-3.5 object-cover object-left"
+              draggable="false"
+            />
+          </span>
 
           <span>{blog.author}</span>
 
@@ -386,23 +395,6 @@ export default function BlogDetails() {
             )}
           </>
         )}
-
-        {/* ======================================================
-            ADVERTISEMENT
-        ====================================================== */}
-
-        <div
-          className={`mx-auto my-8 flex h-[90px] max-w-[560px] items-center justify-center rounded-[8px] border text-center text-[10px] ${isDark
-            ? "border-white/5 bg-[#171825] text-white/35"
-            : "border-black/5 bg-[#f3f4f6] text-black/40"
-            }`}
-        >
-          <div>
-            <div>Advertisement</div>
-            <div>You can place ads</div>
-            <div>750x100</div>
-          </div>
-        </div>
 
         {/* ======================================================
             CLOSING
