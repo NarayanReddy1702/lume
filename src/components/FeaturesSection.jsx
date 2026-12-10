@@ -130,7 +130,7 @@ export default function FeaturesSection() {
                 trigger: sectionRef.current,
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.4,
+                scrub: true,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => {
                   const progress = self.progress;
@@ -348,7 +348,6 @@ export default function FeaturesSection() {
         relative
         h-[280svh]
         w-full
-        overflow-x-clip
         bg-white
         text-black
         md:h-auto
@@ -370,7 +369,6 @@ export default function FeaturesSection() {
             bg-white
             pt-[74px]
             pb-5
-            max-md:[transform:translate3d(0,0,0)]
             sm:pt-20
             sm:pb-6
             md:static

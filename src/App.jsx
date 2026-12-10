@@ -74,7 +74,7 @@ function Home() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-void overflow-x-clip">
+      <div className="relative min-h-screen bg-void">
 
         <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(124,92,255,0.15),_transparent_60%)]" />
 
@@ -111,7 +111,7 @@ function BusinessPage() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-void overflow-x-clip">
+      <div className="relative min-h-screen bg-void">
         <Navbar animateOnMount={false} />
 
         <main className="relative">
@@ -268,7 +268,7 @@ function PrivacyPolicyRoute() {
 
   return (
     <SmoothScroll>
-      <div className="relative min-h-screen bg-void overflow-x-clip">
+      <div className="relative min-h-screen bg-void">
         <Navbar animateOnMount={false} />
 
         <main className="relative">

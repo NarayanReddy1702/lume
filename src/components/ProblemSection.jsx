@@ -77,7 +77,6 @@ export default function LumeChoiceSection() {
 
           gsap.set(mNfcFlip, {
             rotateY: 0,
-            transformPerspective: 1200,
             transformStyle: "preserve-3d",
             transformOrigin: "center center",
           });
@@ -87,52 +86,49 @@ export default function LumeChoiceSection() {
           if (mTopNumber) mTopNumber.textContent = "0%";
           if (mBottomNumber) mBottomNumber.textContent = "0%";
 
-          // Sticky text illumination & 3D card flip (native sticky on mobile/tablet)
-          const mobilePinnedTimeline = gsap.timeline({
+          // Sticky 3D card flip & threshold-triggered text illumination on mobile/tablet
+          // Text chars use toggleActions instead of continuous scrub to avoid 60Hz/120Hz vibration on iPhone ProMotion
+          const mobileTextRevealTl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 0.4,
-              invalidateOnRefresh: true,
+              start: "top 45%",
+              toggleActions: "play none none reverse",
             },
           });
 
-          mobilePinnedTimeline
+          mobileTextRevealTl
             .to(
               mobileWhiteChars,
               {
                 color: "#ffffff",
-                stagger: 0.025,
-                duration: 1.4,
-                ease: "none",
+                stagger: 0.015,
+                duration: 0.35,
+                ease: "power2.out",
               },
-              "abc"
+              0
             )
             .to(
               mobilePurpleChars,
               {
                 color: "#a875ff",
-                stagger: 0.025,
-                duration: 0.7,
-                ease: "none",
+                stagger: 0.018,
+                duration: 0.35,
+                ease: "power2.out",
               },
-              "abc+=0.45"
-            )
-            .to(
-              mNfcFlip,
-              {
-                rotateY: 180,
-                duration: 1.8,
-                ease: "none",
-              },
-              "abc"
-            )
-            .to(mNfcFlip, {
-              rotateY: 180,
-              duration: 0.4,
-              ease: "none",
-            });
+              0.18
+            );
+
+          gsap.to(mNfcFlip, {
+            rotateY: 180,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
 
           // Card entrances
           gsap.to(mNfcCard, {
@@ -156,6 +152,7 @@ export default function LumeChoiceSection() {
             duration: 0.85,
             delay: 0.1,
             ease: "power3.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 72%",
@@ -192,6 +189,7 @@ export default function LumeChoiceSection() {
             duration: 0.85,
             delay: 0.2,
             ease: "power3.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 70%",
@@ -220,28 +218,10 @@ export default function LumeChoiceSection() {
             }
           );
 
-          // Continuous floating motion
-          gsap.to(mNfcFloat, {
-            y: -6,
-            duration: 3,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-          gsap.to(mTopFloat, {
-            y: -6,
-            duration: 2.7,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-          gsap.to(mBottomFloat, {
-            y: -5,
-            duration: 3.2,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
+          // Skip continuous JS yoyo float on mobile cards to prevent 60Hz text vibration on 120Hz iOS ProMotion
+          void mNfcFloat;
+          void mTopFloat;
+          void mBottomFloat;
 
           ScrollTrigger.refresh();
           return;
@@ -562,7 +542,6 @@ export default function LumeChoiceSection() {
         relative
         h-[240svh]
         w-full
-        overflow-x-clip
         bg-[#040208]
         lg:h-auto
         lg:min-h-screen
@@ -587,7 +566,6 @@ export default function LumeChoiceSection() {
           overflow-hidden
           pt-[68px]
           pb-6
-          [transform:translate3d(0,0,0)]
           lg:hidden
         "
       >
@@ -625,8 +603,8 @@ export default function LumeChoiceSection() {
 
           {/* CARD STACK */}
           <div className="relative mx-auto mt-6 h-[285px] w-full max-w-[380px] sm:mt-8 sm:h-[320px] sm:max-w-[440px]">
-            {/* CENTER ANGLED & 3D FLIPPING NFC CARD (static centering wrapper) */}
-            <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+            {/* CENTER ANGLED & 3D FLIPPING NFC CARD (isolated so 3D plane cannot intersect z-20 cards) */}
+            <div className="isolate transform-gpu absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
               <div
                 ref={mobileNfcCardRef}
                 className="
@@ -724,12 +702,11 @@ export default function LumeChoiceSection() {
                   border
                   border-[#a875ff]/45
                   bg-gradient-to-br
-                  from-[#2c1554]/95
-                  via-[#19112b]/95
-                  to-[#120e1d]/95
+                  from-[#2c1554]
+                  via-[#19112b]
+                  to-[#120e1d]
                   p-3.5
                   shadow-[0_0_26px_rgba(139,92,246,0.25)]
-                  backdrop-blur-md
                   max-[365px]:p-3
                   sm:p-4
                 "
@@ -775,12 +752,11 @@ export default function LumeChoiceSection() {
                   border
                   border-[#a875ff]/45
                   bg-gradient-to-br
-                  from-[#2c1554]/95
-                  via-[#19112b]/95
-                  to-[#120e1d]/95
+                  from-[#2c1554]
+                  via-[#19112b]
+                  to-[#120e1d]
                   p-3.5
                   shadow-[0_0_26px_rgba(139,92,246,0.25)]
-                  backdrop-blur-md
                   max-[365px]:p-3
                   sm:p-4
                 "

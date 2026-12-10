@@ -112,6 +112,7 @@ export default function ProcessSection() {
           // ----------------------------------------
 
           if (currentStep !== activeStepRef.current) {
+            const prevStep = activeStepRef.current;
             activeStepRef.current = currentStep;
 
             dots.forEach((dot, index) => {
@@ -131,58 +132,90 @@ export default function ProcessSection() {
                 overwrite: true,
               });
             });
+
+            if (!isDesktop) {
+              const movingDown = prevStep === -1 || currentStep > prevStep;
+              panels.forEach((panel, index) => {
+                if (!panel) return;
+                if (index === currentStep) {
+                  gsap.fromTo(
+                    panel,
+                    { opacity: 0, y: movingDown ? 26 : -26, scale: 0.98 },
+                    {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      duration: 0.4,
+                      ease: "power2.out",
+                      overwrite: true,
+                    }
+                  );
+                } else {
+                  gsap.to(panel, {
+                    opacity: 0,
+                    y: index < currentStep ? -24 : 24,
+                    scale: 0.98,
+                    duration: 0.28,
+                    ease: "power2.out",
+                    overwrite: true,
+                  });
+                }
+              });
+            }
           }
 
           // ----------------------------------------
-          // PANELS
+          // PANELS (Desktop continuous scrub)
           // ----------------------------------------
 
-          panels.forEach((panel, index) => {
-            if (!panel) return;
+          if (isDesktop) {
+            panels.forEach((panel, index) => {
+              if (!panel) return;
 
-            const stepStart = index / total;
-            const stepEnd = (index + 1) / total;
+              const stepStart = index / total;
+              const stepEnd = (index + 1) / total;
 
-            const localProgress =
-              (progress - stepStart) /
-              (stepEnd - stepStart);
+              const localProgress =
+                (progress - stepStart) /
+                (stepEnd - stepStart);
 
-            // Active panel
-            if (
-              progress >= stepStart &&
-              (index === total - 1 ? progress <= stepEnd : progress < stepEnd)
-            ) {
-              const fadeIn = gsap.utils.clamp(
-                0,
-                1,
-                localProgress * 4
-              );
+              // Active panel
+              if (
+                progress >= stepStart &&
+                (index === total - 1 ? progress <= stepEnd : progress < stepEnd)
+              ) {
+                const fadeIn = gsap.utils.clamp(
+                  0,
+                  1,
+                  localProgress * 4
+                );
 
-              gsap.set(panel, {
-                opacity: fadeIn,
-                y: 40 - fadeIn * 40,
-                scale: 0.97 + fadeIn * 0.03,
-              });
-            }
+                gsap.set(panel, {
+                  opacity: fadeIn,
+                  y: 40 - fadeIn * 40,
+                  scale: 0.97 + fadeIn * 0.03,
+                });
+              }
 
-            // Previous panels
-            else if (index < currentStep) {
-              gsap.set(panel, {
-                opacity: 0,
-                y: -40,
-                scale: 0.97,
-              });
-            }
+              // Previous panels
+              else if (index < currentStep) {
+                gsap.set(panel, {
+                  opacity: 0,
+                  y: -40,
+                  scale: 0.97,
+                });
+              }
 
-            // Future panels
-            else {
-              gsap.set(panel, {
-                opacity: 0,
-                y: 40,
-                scale: 0.97,
-              });
-            }
-          });
+              // Future panels
+              else {
+                gsap.set(panel, {
+                  opacity: 0,
+                  y: 40,
+                  scale: 0.97,
+                });
+              }
+            });
+          }
         };
 
         // ------------------------------------------
@@ -206,7 +239,7 @@ export default function ProcessSection() {
                 trigger: sectionRef.current,
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.4,
+                scrub: true,
                 invalidateOnRefresh: true,
                 onUpdate: handleUpdate,
               }
@@ -226,7 +259,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative h-[260svh] w-full overflow-x-clip bg-black lg:h-auto lg:overflow-visible"
+      className="relative h-[260svh] w-full bg-black lg:h-auto lg:overflow-visible"
     >
       {/* ============================================
           THIS ELEMENT GETS PINNED
@@ -242,7 +275,6 @@ export default function ProcessSection() {
           w-full
           overflow-hidden
           bg-black
-          max-lg:[transform:translate3d(0,0,0)]
           lg:static
           lg:h-[100svh]
           lg:min-h-[620px]
