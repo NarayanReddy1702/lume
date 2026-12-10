@@ -104,7 +104,12 @@ export default function BlogPage() {
           img.content?.toLowerCase().includes(q)
       );
 
-      return inTitle || inExcerpt || inAuthor || inTags || inSections || inContentImages;
+      const inContent = String(blog.content || "")
+        .replace(/<[^>]+>/g, " ")
+        .toLowerCase()
+        .includes(q);
+
+      return inTitle || inExcerpt || inAuthor || inTags || inSections || inContentImages || inContent;
     });
   }, [blogs, activeTag, searchQuery]);
 
@@ -532,11 +537,13 @@ function BlogCard({ blog, onPreview }) {
 function normalizeBlog(raw) {
   const intro = Array.isArray(raw.intro) ? raw.intro : [];
   const sections = Array.isArray(raw.sections) ? raw.sections : [];
+  const plainContent = String(raw.content || "").replace(/<[^>]+>/g, " ").trim();
 
   // Approximate reading time
   const totalWords = [
     raw.title || "",
     raw.excerpt || "",
+    plainContent,
     intro.join(" "),
     sections.map((s) => `${s.title || ""} ${(s.paragraphs || []).join(" ")}`).join(" "),
   ]
@@ -549,9 +556,10 @@ function normalizeBlog(raw) {
     _id: raw._id || raw.slug,
     title: raw.title || "Untitled Article",
     slug: raw.slug || slugify(raw.title || "article"),
-    excerpt: raw.excerpt || intro[0] || "Read insights from the Lume team.",
+    excerpt: raw.excerpt || intro[0] || plainContent.slice(0, 140) || "Read insights from the Lume team.",
     author: raw.author || "Lume",
     tags: Array.isArray(raw.tags) ? raw.tags : [],
+    content: raw.content || "",
     intro,
     sections,
     quote: raw.quote || "",

@@ -260,118 +260,131 @@ export default function BlogDetails() {
         </div>
 
         {/* ======================================================
-            INTRO
+            RICH CONTENT OR LEGACY INTRO / SECTIONS / MEDIA
         ====================================================== */}
 
-        <div
-          className={`mt-6 space-y-5 text-[14px] leading-[1.75] ${isDark ? "text-white/70" : "text-[#374151]"
-            }`}
-        >
-          {(blog.intro || []).map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
+        {typeof blog.content === "string" && blog.content.trim().length > 0 ? (
+          <div
+            className={`lume-blog-prose mt-8 ${isDark ? "lume-blog-prose-dark" : "lume-blog-prose-light"}`}
+            dangerouslySetInnerHTML={{ __html: blog.content }}
+          />
+        ) : (
+          <>
+            {/* ======================================================
+                INTRO
+            ====================================================== */}
 
-        {/* ======================================================
-            ARTICLE SECTIONS
-        ====================================================== */}
+            <div
+              className={`mt-6 space-y-5 text-[14px] leading-[1.75] ${isDark ? "text-white/70" : "text-[#374151]"
+                }`}
+            >
+              {(blog.intro || []).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
 
-        <div className="mt-8">
-          {(blog.sections || []).map((section, index) => (
-            <section key={section.title || index} className="mb-8">
-              <h2
-                className={`text-[23px] font-medium leading-tight tracking-[-0.025em] ${isDark ? "text-white" : "text-[#111827]"
+            {/* ======================================================
+                ARTICLE SECTIONS
+            ====================================================== */}
+
+            <div className="mt-8">
+              {(blog.sections || []).map((section, index) => (
+                <section key={section.title || index} className="mb-8">
+                  <h2
+                    className={`text-[23px] font-medium leading-tight tracking-[-0.025em] ${isDark ? "text-white" : "text-[#111827]"
+                      }`}
+                  >
+                    {section.title}
+                  </h2>
+
+                  <div
+                    className={`mt-3.5 space-y-4 text-[14px] leading-[1.75] ${isDark ? "text-white/70" : "text-[#374151]"
+                      }`}
+                  >
+                    {(section.paragraphs || []).map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex}>{paragraph}</p>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+
+            {/* ======================================================
+                QUOTE
+            ====================================================== */}
+
+            {blog.quote && (
+              <blockquote
+                className={`my-8 rounded-[8px] border-l-4 px-6 py-5 text-[15px] italic leading-[1.6] ${isDark
+                  ? "border-[#9d5cff] bg-[#141420] text-white/90"
+                  : "border-[#7c3aed] bg-[#f8f7ff] text-[#1f2937]"
                   }`}
               >
-                {section.title}
-              </h2>
+                “ {blog.quote} ”
+              </blockquote>
+            )}
 
+            {/* ======================================================
+                SECOND IMAGE
+            ====================================================== */}
+
+            {blog.secondImage && (
               <div
-                className={`mt-3.5 space-y-4 text-[14px] leading-[1.75] ${isDark ? "text-white/70" : "text-[#374151]"
+                className={`my-8 overflow-hidden rounded-[10px] border ${isDark ? "border-white/10" : "border-black/10"
                   }`}
               >
-                {(section.paragraphs || []).map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex}>{paragraph}</p>
+                <img
+                  src={blog.secondImage}
+                  alt=""
+                  className="block h-[400px] w-full object-cover"
+                />
+              </div>
+            )}
+
+            {/* ======================================================
+                ADDITIONAL ARTICLE IMAGES & CONTENT
+            ====================================================== */}
+
+            {Array.isArray(blog.contentImages) && blog.contentImages.length > 0 && (
+              <div className="my-10 space-y-8">
+                {blog.contentImages.map((item, idx) => (
+                  <figure
+                    key={idx}
+                    className={`overflow-hidden rounded-[10px] border p-4 sm:p-6 transition-all duration-300 ${isDark
+                      ? "border-white/10 bg-[#12131e]/70 hover:border-white/20"
+                      : "border-black/10 bg-[#f9fafb] hover:border-black/20 shadow-xs"
+                      }`}
+                  >
+                    {item.url && (
+                      <div className="overflow-hidden rounded-[8px]">
+                        <img
+                          src={item.url}
+                          alt={item.caption || `Article image ${idx + 1}`}
+                          className="block max-h-[500px] w-full object-cover transition-transform duration-500 hover:scale-[1.01]"
+                        />
+                      </div>
+                    )}
+                    {item.caption && (
+                      <figcaption
+                        className={`mt-4 text-[15px] font-medium tracking-tight ${isDark ? "text-white/95" : "text-[#111827]"
+                          }`}
+                      >
+                        {item.caption}
+                      </figcaption>
+                    )}
+                    {item.content && (
+                      <p
+                        className={`mt-2.5 whitespace-pre-line text-[13px] leading-[1.7] ${isDark ? "text-white/65" : "text-[#4b5563]"
+                          }`}
+                      >
+                        {item.content}
+                      </p>
+                    )}
+                  </figure>
                 ))}
               </div>
-            </section>
-          ))}
-        </div>
-
-        {/* ======================================================
-            QUOTE
-        ====================================================== */}
-
-        {blog.quote && (
-          <blockquote
-            className={`my-8 rounded-[8px] border-l-4 px-6 py-5 text-[15px] italic leading-[1.6] ${isDark
-              ? "border-[#9d5cff] bg-[#141420] text-white/90"
-              : "border-[#7c3aed] bg-[#f8f7ff] text-[#1f2937]"
-              }`}
-          >
-            “ {blog.quote} ”
-          </blockquote>
-        )}
-
-        {/* ======================================================
-            SECOND IMAGE
-        ====================================================== */}
-
-        {blog.secondImage && (
-          <div
-            className={`my-8 overflow-hidden rounded-[10px] border ${isDark ? "border-white/10" : "border-black/10"
-              }`}
-          >
-            <img
-              src={blog.secondImage}
-              alt=""
-              className="block h-[400px] w-full object-cover"
-            />
-          </div>
-        )}
-
-        {/* ======================================================
-            ADDITIONAL ARTICLE IMAGES & CONTENT
-        ====================================================== */}
-
-        {Array.isArray(blog.contentImages) && blog.contentImages.length > 0 && (
-          <div className="my-10 space-y-8">
-            {blog.contentImages.map((item, idx) => (
-              <figure
-                key={idx}
-                className={`overflow-hidden rounded-[10px] border p-4 sm:p-6 transition-all duration-300 ${isDark
-                  ? "border-white/10 bg-[#12131e]/70 hover:border-white/20"
-                  : "border-black/10 bg-[#f9fafb] hover:border-black/20 shadow-xs"
-                  }`}
-              >
-                {item.url && (
-                  <div className="overflow-hidden rounded-[8px]">
-                    <img
-                      src={item.url}
-                      alt={item.caption || `Article image ${idx + 1}`}
-                      className="block max-h-[500px] w-full object-cover transition-transform duration-500 hover:scale-[1.01]"
-                    />
-                  </div>
-                )}
-                {item.caption && (
-                  <figcaption
-                    className={`mt-4 text-[15px] font-medium tracking-tight ${isDark ? "text-white/95" : "text-[#111827]"
-                      }`}
-                  >
-                    {item.caption}
-                  </figcaption>
-                )}
-                {item.content && (
-                  <p
-                    className={`mt-2.5 whitespace-pre-line text-[13px] leading-[1.7] ${isDark ? "text-white/65" : "text-[#4b5563]"
-                      }`}
-                  >
-                    {item.content}
-                  </p>
-                )}
-              </figure>
-            ))}
-          </div>
+            )}
+          </>
         )}
 
         {/* ======================================================
@@ -395,33 +408,35 @@ export default function BlogDetails() {
             CLOSING
         ====================================================== */}
 
-        <section className="mt-8">
-          <h2
-            className={`text-[22px] font-medium tracking-[-0.025em] ${isDark ? "text-white" : "text-[#111827]"
-              }`}
-          >
-            Closing
-          </h2>
+        {(blog.closing || !(typeof blog.content === "string" && blog.content.trim().length > 0)) && (
+          <section className="mt-8">
+            <h2
+              className={`text-[22px] font-medium tracking-[-0.025em] ${isDark ? "text-white" : "text-[#111827]"
+                }`}
+            >
+              Closing
+            </h2>
 
-          <p
-            className={`mt-3 text-[14px] leading-[1.7] ${isDark ? "text-white/65" : "text-[#4b5563]"
-              }`}
-          >
-            {(blog.closing || "").split("Get Lume.")[0]}
+            <p
+              className={`mt-3 text-[14px] leading-[1.7] ${isDark ? "text-white/65" : "text-[#4b5563]"
+                }`}
+            >
+              {(blog.closing || "").split("Get Lume.")[0]}
 
-            {(blog.closing || "").includes("Get Lume.") && (
-              <Link
-                to="/"
-                className={`transition-colors hover:underline ${isDark
-                  ? "text-[#9d5cff] hover:text-[#b77aff]"
-                  : "text-[#7c3aed] hover:text-[#6d28d9]"
-                  }`}
-              >
-                Get Lume.
-              </Link>
-            )}
-          </p>
-        </section>
+              {(blog.closing || "").includes("Get Lume.") && (
+                <Link
+                  to="/"
+                  className={`transition-colors hover:underline ${isDark
+                    ? "text-[#9d5cff] hover:text-[#b77aff]"
+                    : "text-[#7c3aed] hover:text-[#6d28d9]"
+                    }`}
+                >
+                  Get Lume.
+                </Link>
+              )}
+            </p>
+          </section>
+        )}
 
         {/* ======================================================
             BOTTOM BUY LUME CTA (Redirects to /forme)
