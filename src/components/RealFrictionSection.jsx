@@ -312,7 +312,7 @@ export default function RealFrictionSection() {
         lg:overflow-hidden
       "
     >
-      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100svh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
+      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100dvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
         {/* Ambient top & bottom purple stage glows */}
         <div
           className="

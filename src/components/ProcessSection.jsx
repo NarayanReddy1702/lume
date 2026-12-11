@@ -270,7 +270,7 @@ export default function ProcessSection() {
         className="
           sticky
           top-0
-          h-[100svh]
+          h-[100dvh]
           min-h-[560px]
           w-full
           overflow-hidden

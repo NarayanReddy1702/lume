@@ -360,7 +360,7 @@ export default function FeaturesSection() {
             sticky
             top-0
             flex
-            h-[100svh]
+            h-[100dvh]
             min-h-[560px]
             w-full
             items-center

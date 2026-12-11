@@ -8,10 +8,11 @@ import {
   User,
   ArrowRight,
   BookOpen,
-  Sparkles,
   X,
   SlidersHorizontal,
   ChevronRight,
+  ChevronDown,
+  Filter,
   ExternalLink,
 } from "lucide-react";
 import { BLOGS as FALLBACK_BLOGS } from "../data/blogData";
@@ -23,9 +24,9 @@ export default function BlogPage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTag, setActiveTag] = useState("All");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPreviewBlog, setSelectedPreviewBlog] = useState(null);
-  const [isLiveFromBackend, setIsLiveFromBackend] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -41,18 +42,15 @@ export default function BlogPage() {
         if (isMounted) {
           if (Array.isArray(data) && data.length > 0) {
             setBlogs(data.map(normalizeBlog));
-            setIsLiveFromBackend(true);
           } else {
             // If backend returned empty list, fall back to default rich blog data
             setBlogs(getFallbackBlogs());
-            setIsLiveFromBackend(false);
           }
         }
       } catch (err) {
         console.warn("Backend blog request failed, using local catalog:", err.message);
         if (isMounted) {
           setBlogs(getFallbackBlogs());
-          setIsLiveFromBackend(false);
         }
       } finally {
         if (isMounted) setLoading(false);
@@ -136,19 +134,11 @@ export default function BlogPage() {
             HERO HEADER
         ============================================================ */}
         <header className="mb-14 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#7137ff]/30 bg-[#7137ff]/10 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#b588ff] backdrop-blur-md">
-            <Sparkles size={13} className="text-[#9d5cff]" />
-            <span>LUME JOURNAL</span>
-            <span className="h-1 w-1 rounded-full bg-[#9d5cff]" />
-            <span className="text-white/60">
-              {isLiveFromBackend ? "Live From Backend" : "Official Articles"}
-            </span>
-          </div>
-
-          <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-[760px]">
               <h1 className="text-[clamp(36px,4.5vw,62px)] font-medium leading-[1.05] tracking-[-0.035em] text-white">
-                Insights on deep focus, quiet craft & intentional work.
+                Insights on deep focus, quiet craft &{" "}
+                <span className="text-[#38bdf8]">intentional work.</span>
               </h1>
               <p className="mt-4 max-w-[620px] text-[14px] leading-[1.65] text-white/55">
                 Explore in-depth essays, mental models, and real-world routines built for
@@ -195,35 +185,73 @@ export default function BlogPage() {
               )}
             </div>
 
-            {/* Active Tag count / info */}
-            <div className="flex items-center gap-2 text-[12px] text-white/40">
-              <SlidersHorizontal size={14} />
-              <span>
-                Showing <strong className="text-white">{filteredBlogs.length}</strong> of{" "}
-                {blogs.length} articles
-              </span>
+            {/* Active Tag count & Filter Toggle */}
+            <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end sm:gap-4">
+              <div className="flex items-center gap-2 text-[12px] text-white/40">
+                <SlidersHorizontal size={14} />
+                <span>
+                  Showing <strong className="text-white">{filteredBlogs.length}</strong> of{" "}
+                  {blogs.length} articles
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsFilterOpen((prev) => !prev)}
+                aria-expanded={isFilterOpen}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-all ${
+                  isFilterOpen || activeTag !== "All"
+                    ? "border-[#9d5cff] bg-[#7137ff]/20 text-white shadow-[0_0_16px_rgba(113,55,255,0.28)]"
+                    : "border-white/15 bg-white/[0.04] text-white/75 hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+                }`}
+              >
+                <Filter size={13} className="text-[#b588ff]" />
+                <span>Filter</span>
+                {activeTag !== "All" && (
+                  <span className="rounded-full bg-[#7137ff] px-2 py-0.5 text-[10px] font-semibold text-white">
+                    {activeTag}
+                  </span>
+                )}
+                <ChevronDown
+                  size={13}
+                  className={`transition-transform duration-200 ${isFilterOpen ? "rotate-180" : ""}`}
+                />
+              </button>
             </div>
           </div>
 
-          {/* Category Pill Filters */}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {allTags.map((tag) => {
-              const isActive = activeTag === tag;
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => setActiveTag(tag)}
-                  className={`rounded-full px-4 py-1.5 text-[11px] font-medium transition-all ${isActive
-                    ? "border border-[#9d5cff] bg-[#7137ff] text-white shadow-[0_0_16px_rgba(113,55,255,0.4)]"
-                    : "border border-white/10 bg-white/[0.02] text-white/60 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
-                    }`}
-                >
-                  {tag}
-                </button>
-              );
-            })}
-          </div>
+          {/* Category Pill Filters (Collapsible via Filter button) */}
+          <AnimatePresence initial={false}>
+            {isFilterOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="overflow-hidden"
+              >
+                <div className="mt-4 flex flex-nowrap items-center gap-2 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:py-0">
+                  {allTags.map((tag) => {
+                    const isActive = activeTag === tag;
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => setActiveTag(tag)}
+                        className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[11px] font-medium transition-all ${
+                          isActive
+                            ? "border border-[#9d5cff] bg-[#7137ff] text-white shadow-[0_0_16px_rgba(113,55,255,0.4)]"
+                            : "border border-white/10 bg-white/[0.02] text-white/60 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </header>
 
         {/* ============================================================
