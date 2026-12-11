@@ -101,13 +101,28 @@ function Home() {
   );
 }
 
-function BusinessPage() {
+function useScrollTopOnRoute(deps = []) {
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+    const resetTop = () => {
+      if (window.__lumeLenis) {
+        window.__lumeLenis.scrollTo(0, { immediate: true });
+      }
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+    };
+
+    resetTop();
+    const rafId = requestAnimationFrame(resetTop);
+    return () => cancelAnimationFrame(rafId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+function BusinessPage() {
+  useScrollTopOnRoute();
 
   return (
     <SmoothScroll>
@@ -125,12 +140,7 @@ function BusinessPage() {
 }
 
 function ContactRoute() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute();
 
   return (
     <SmoothScroll>
@@ -148,12 +158,7 @@ function ContactRoute() {
 }
 
 function CalculatorRoute() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute();
 
   return (
     <div className="relative min-h-[100svh] w-full bg-[#07070a] overflow-x-hidden">
@@ -165,12 +170,7 @@ function CalculatorRoute() {
 }
 
 function PurchaseRoute({ audience }) {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute([audience]);
 
   return (
     <SmoothScroll>
@@ -188,12 +188,7 @@ function PurchaseRoute({ audience }) {
 }
 
 function CheckoutRoute() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute();
 
   return (
     <SmoothScroll>
@@ -211,12 +206,7 @@ function CheckoutRoute() {
 }
 
 function OrderSuccessRoute() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute();
 
   return (
     <SmoothScroll>
@@ -235,12 +225,7 @@ function OrderSuccessRoute() {
 
 
 function BlogRoute() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute();
 
   return (
     <SmoothScroll>
@@ -259,12 +244,7 @@ function BlogRoute() {
 
 
 function PrivacyPolicyRoute() {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  }, []);
+  useScrollTopOnRoute();
 
   return (
     <SmoothScroll>

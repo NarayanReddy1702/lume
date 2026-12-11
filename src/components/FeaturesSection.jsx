@@ -105,8 +105,8 @@ export default function FeaturesSection() {
                 trigger: sectionRef.current,
                 pin: pinRef.current,
                 start: "top 72px",
-                end: () => `+=${total * 850}`,
-                scrub: 1,
+                end: () => `+=${total * 1350}`,
+                scrub: 1.4,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => {
@@ -300,7 +300,7 @@ export default function FeaturesSection() {
 
       opacity: 1,
 
-      duration: 1,
+      duration: 1.35,
 
       ease: "power3.out",
 
@@ -315,7 +315,7 @@ export default function FeaturesSection() {
       rotateX: 0,
       rotateY: 0,
 
-      duration: 1.1,
+      duration: 1.45,
 
       ease: "power3.out",
 
@@ -332,7 +332,7 @@ export default function FeaturesSection() {
 
       scale: 1,
 
-      duration: 1.15,
+      duration: 1.5,
 
       ease: "power3.out",
 
@@ -346,7 +346,7 @@ export default function FeaturesSection() {
       ref={sectionRef}
       className="
         relative
-        h-[280svh]
+        h-[360svh]
         w-full
         bg-white
         text-black
@@ -695,7 +695,7 @@ export default function FeaturesSection() {
                             text-[11px]
                             lg:text-[12px]
                             transition-colors
-                            duration-300
+                            duration-500
                             ${isActive
                             ? "text-[#7c3aed]"
                             : "text-[#b9b9c4]"
@@ -716,7 +716,7 @@ export default function FeaturesSection() {
                               font-semibold
                               leading-tight
                               transition-colors
-                              duration-300
+                              duration-500
                               ${isActive
                               ? "text-black"
                               : "text-[#b8b8b8]"
@@ -737,7 +737,7 @@ export default function FeaturesSection() {
                               leading-[1.4]
                               lg:leading-[1.45]
                               transition-colors
-                              duration-300
+                              duration-500
                               ${isActive
                               ? "text-[#85859a]"
                               : "text-[#d0d0d8]"

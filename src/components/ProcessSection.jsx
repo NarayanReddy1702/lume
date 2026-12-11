@@ -127,7 +127,7 @@ export default function ProcessSection() {
                     ? "#b9a6ff"
                     : "rgba(255,255,255,0.18)",
 
-                duration: 0.25,
+                duration: 0.45,
 
                 overwrite: true,
               });
@@ -145,8 +145,8 @@ export default function ProcessSection() {
                       opacity: 1,
                       y: 0,
                       scale: 1,
-                      duration: 0.4,
-                      ease: "power2.out",
+                      duration: 0.75,
+                      ease: "power3.out",
                       overwrite: true,
                     }
                   );
@@ -155,7 +155,7 @@ export default function ProcessSection() {
                     opacity: 0,
                     y: index < currentStep ? -24 : 24,
                     scale: 0.98,
-                    duration: 0.28,
+                    duration: 0.5,
                     ease: "power2.out",
                     overwrite: true,
                   });
@@ -229,8 +229,8 @@ export default function ProcessSection() {
                 pin: pinRef.current,
                 start: "top top",
                 end: () =>
-                  `+=${(STEPS.length - 1) * (pinRef.current?.offsetHeight || window.innerHeight)}`,
-                scrub: 0.8,
+                  `+=${Math.round((STEPS.length - 1) * (pinRef.current?.offsetHeight || window.innerHeight) * 1.65)}`,
+                scrub: 1.35,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: handleUpdate,
@@ -259,7 +259,7 @@ export default function ProcessSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="relative h-[260svh] w-full bg-black lg:h-auto lg:overflow-visible"
+      className="relative h-[350svh] w-full bg-black lg:h-auto lg:overflow-visible"
     >
       {/* ============================================
           THIS ELEMENT GETS PINNED

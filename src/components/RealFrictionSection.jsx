@@ -62,9 +62,9 @@ export default function RealFrictionSection() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=1800",
+              end: "+=2700",
               pin: true,
-              scrub: 1,
+              scrub: 1.4,
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
@@ -174,21 +174,15 @@ export default function RealFrictionSection() {
             transformOrigin: "center bottom",
           });
 
-          const mobileTimeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 45%",
-              toggleActions: "play none none reverse",
-            },
-          });
+          const mobileTextTl = gsap.timeline({ paused: true });
 
-          mobileTimeline
+          mobileTextTl
             .to(
               titleChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.015, from: "start" },
-                duration: 0.35,
+                stagger: { each: 0.025, from: "start" },
+                duration: 0.65,
                 ease: "power2.out",
               },
               0
@@ -197,32 +191,57 @@ export default function RealFrictionSection() {
               secondLineChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.015, from: "start" },
-                duration: 0.3,
+                stagger: { each: 0.025, from: "start" },
+                duration: 0.6,
                 ease: "power2.out",
               },
-              0.18
+              0.3
             )
             .to(
               highlightChars,
               {
                 color: "#a875ff",
-                stagger: { each: 0.015, from: "start" },
-                duration: 0.32,
+                stagger: { each: 0.028, from: "start" },
+                duration: 0.65,
                 ease: "power2.out",
               },
-              0.28
+              0.48
             )
             .to(
               descriptionChars,
               {
                 color: "#a1a1aa",
-                stagger: { each: 0.003, from: "start" },
-                duration: 0.3,
+                stagger: { each: 0.005, from: "start" },
+                duration: 0.55,
                 ease: "power2.out",
               },
-              0.38
-            )
+              0.62
+            );
+
+          let textActive = false;
+
+          const mobilePhonesTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 35%",
+              end: "bottom bottom",
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate(self) {
+                const next = self.progress >= 0.12;
+                if (next !== textActive) {
+                  textActive = next;
+                  if (next) {
+                    mobileTextTl.play();
+                  } else {
+                    mobileTextTl.reverse();
+                  }
+                }
+              },
+            },
+          });
+
+          mobilePhonesTl
             .to(
               leftPhoneRef.current,
               {
@@ -234,7 +253,7 @@ export default function RealFrictionSection() {
                 duration: 0.55,
                 ease: "power3.out",
               },
-              0.22
+              0
             )
             .to(
               rightPhoneRef.current,
@@ -247,7 +266,25 @@ export default function RealFrictionSection() {
                 duration: 0.55,
                 ease: "power3.out",
               },
-              0.32
+              0.08
+            )
+            .to(
+              [leftPhoneRef.current, rightPhoneRef.current],
+              {
+                y: -12,
+                duration: 0.3,
+                ease: "none",
+              },
+              0.55
+            )
+            .to(
+              [leftPhoneRef.current, rightPhoneRef.current],
+              {
+                y: -12,
+                duration: 0.15,
+                ease: "none",
+              },
+              0.85
             );
         }
 
@@ -265,7 +302,7 @@ export default function RealFrictionSection() {
       ref={sectionRef}
       className="
         relative
-        h-[240svh]
+        h-[300svh]
         w-full
         bg-[#040208]
         text-white
@@ -517,22 +554,22 @@ export default function RealFrictionSection() {
                 flex
 
                 h-[245px]
-                w-[138px]
+                w-[144px]
 
                 items-center
                 justify-center
 
                 max-[380px]:h-[214px]
-                max-[380px]:w-[120px]
+                max-[380px]:w-[126px]
 
                 max-[340px]:h-[192px]
-                max-[340px]:w-[108px]
+                max-[340px]:w-[114px]
 
                 sm:h-[295px]
-                sm:w-[166px]
+                sm:w-[172px]
 
                 lg:h-[390px]
-                lg:w-[220px]
+                lg:w-[228px]
               "
             >
               <img
@@ -541,7 +578,7 @@ export default function RealFrictionSection() {
                 className="
                   h-full
                   w-full
-                  scale-[1.042]
+                  scale-[1.012]
 
                   object-contain
 
@@ -660,31 +697,30 @@ export default function RealFrictionSection() {
                 flex
 
                 h-[245px]
-                w-[138px]
+                w-[144px]
 
                 items-center
                 justify-center
 
                 max-[380px]:h-[214px]
-                max-[380px]:w-[120px]
+                max-[380px]:w-[126px]
 
                 max-[340px]:h-[192px]
-                max-[340px]:w-[108px]
+                max-[340px]:w-[114px]
 
                 sm:h-[295px]
-                sm:w-[166px]
+                sm:w-[172px]
 
                 lg:h-[390px]
-                lg:w-[220px]
+                lg:w-[228px]
               "
             >
               <img
-                src="/images/feature/first.png"
+                src="/images/feature/second.png"
                 alt="Lume App"
                 className="
                   h-full
                   w-full
-                  translate-x-[1.5%]
 
                   object-contain
 

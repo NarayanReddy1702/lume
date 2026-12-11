@@ -64,6 +64,10 @@ export default function Navbar({
   };
 
   useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
     if (location.pathname !== "/") return;
 
     setActiveSection(
@@ -245,11 +249,30 @@ useEffect(() => {
     }
   };
 
+  const scrollPageTop = () => {
+    if (window.__lumeLenis) {
+      window.__lumeLenis.scrollTo(0, { immediate: true });
+    }
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  };
+
   const handleNavigation = (link) => {
     setMobileMenuOpen(false);
 
     if (link.path) {
+      if (location.pathname === link.path) {
+        scrollPageTop();
+        if (link.path === "/business") {
+          window.dispatchEvent(new CustomEvent("lume:replay-business-card"));
+        }
+        return;
+      }
       navigate(link.path);
+      requestAnimationFrame(scrollPageTop);
       return;
     }
 
@@ -374,8 +397,13 @@ useEffect(() => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => {
-              navigate("/forme");
               setMobileMenuOpen(false);
+              if (location.pathname === "/forme") {
+                scrollPageTop();
+                return;
+              }
+              navigate("/forme");
+              requestAnimationFrame(scrollPageTop);
             }}
             className={`
               text-sm
@@ -458,8 +486,13 @@ useEffect(() => {
               <button
                 type="button"
                 onClick={() => {
-                  navigate("/forme");
                   setMobileMenuOpen(false);
+                  if (location.pathname === "/forme") {
+                    scrollPageTop();
+                    return;
+                  }
+                  navigate("/forme");
+                  requestAnimationFrame(scrollPageTop);
                 }}
                 className={`w-full rounded-full py-2.5 text-center text-sm font-medium transition-colors ${
                   isLight

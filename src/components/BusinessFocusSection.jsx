@@ -103,6 +103,22 @@ export default function BusinessFocusSection() {
 
 function BusinessHero() {
   const [flipReady, setFlipReady] = useState(false);
+  const [flipKey, setFlipKey] = useState(0);
+
+  useEffect(() => {
+    const handleReplay = () => {
+      setFlipReady(false);
+      requestAnimationFrame(() => {
+        setFlipKey((prev) => prev + 1);
+        setFlipReady(true);
+      });
+    };
+
+    window.addEventListener("lume:replay-business-card", handleReplay);
+    return () => {
+      window.removeEventListener("lume:replay-business-card", handleReplay);
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -155,6 +171,7 @@ function BusinessHero() {
           <div className="relative w-[260px] sm:w-[320px] lg:w-[380px] [perspective:1200px]">
             <div className="pointer-events-none absolute -inset-4 rounded-[28px] bg-[#8b5cf6]/25 blur-2xl" />
             <div
+              key={flipKey}
               style={{ transformStyle: "preserve-3d" }}
               className={`relative aspect-[305/185] w-full ${flipReady ? "lume-card-flip" : ""}`}
             >
@@ -203,7 +220,8 @@ function BusinessHero() {
           </span>
 
           <h1 className="mt-5 font-display text-[38px] font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-[48px]">
-            Lume For Your Brand
+            Lume For{" "}
+            <span className="text-[#38bdf8]">Your Brand</span>
           </h1>
 
           <div className="font-body mt-5 space-y-3 text-[12px] leading-relaxed text-white/60 sm:text-[13px]">

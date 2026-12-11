@@ -601,19 +601,67 @@ export default function LumeChoiceSection() {
             </p>
           </div>
 
-          {/* CARD STACK */}
-          <div className="relative mx-auto mt-6 h-[285px] w-full max-w-[380px] sm:mt-8 sm:h-[320px] sm:max-w-[440px]">
-            {/* CENTER ANGLED & 3D FLIPPING NFC CARD (isolated so 3D plane cannot intersect z-20 cards) */}
-            <div className="isolate transform-gpu absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+          {/* NON-OVERLAPPING DIAGONAL CARD STACK (MOBILE & TABLET) */}
+          <div className="mx-auto mt-5 flex w-full max-w-[390px] flex-col gap-4 max-[365px]:mt-4 max-[365px]:gap-3 max-[365px]:max-w-[330px] sm:mt-6 sm:max-w-[460px] sm:gap-5">
+            {/* TOP-LEFT CARD: 87% */}
+            <div
+              ref={mobileTopCardRef}
+              className="
+                self-start
+                z-20
+                w-[196px]
+                max-[365px]:w-[174px]
+                sm:w-[228px]
+              "
+            >
+              <div
+                ref={mobileTopFloatRef}
+                className="
+                  rounded-[16px]
+                  border
+                  border-[#a875ff]/40
+                  bg-gradient-to-br
+                  from-[#231142]
+                  via-[#150d26]
+                  to-[#0f0a1b]
+                  p-3
+                  shadow-[0_0_26px_rgba(139,92,246,0.25)]
+                  max-[365px]:p-2.5
+                  sm:p-3.5
+                "
+              >
+                <p className="text-[10px] font-medium text-white/65">Focus Impact</p>
+
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span
+                    ref={mobileTopNumberRef}
+                    className="text-[22px] font-semibold leading-none tracking-[-0.02em] text-white max-[365px]:text-[20px] sm:text-[26px]"
+                  >
+                    0%
+                  </span>
+                  <ArrowUpRight size={18} strokeWidth={2.5} className="text-[#22c55e]" />
+                </div>
+
+                <p className="mt-1.5 text-[11px] font-semibold leading-snug text-white max-[365px]:text-[10.5px] sm:text-[12px]">
+                  Users stay focused longer
+                </p>
+                <p className="mt-0.5 text-[9px] leading-[1.32] text-white/60 sm:text-[9.5px]">
+                  Small moments of friction lead to better attention.
+                </p>
+              </div>
+            </div>
+
+            {/* CENTER ANGLED & 3D FLIPPING NFC CARD */}
+            <div className="isolate transform-gpu self-center z-10 py-2">
               <div
                 ref={mobileNfcCardRef}
                 className="
-                  h-[150px]
-                  w-[242px]
-                  max-[365px]:h-[132px]
-                  max-[365px]:w-[214px]
-                  sm:h-[172px]
-                  sm:w-[276px]
+                  h-[138px]
+                  w-[224px]
+                  max-[365px]:h-[118px]
+                  max-[365px]:w-[190px]
+                  sm:h-[164px]
+                  sm:w-[266px]
                 "
               >
                 <div ref={mobileNfcFloatRef} className="h-full w-full">
@@ -682,67 +730,15 @@ export default function LumeChoiceSection() {
               </div>
             </div>
 
-            {/* TOP-LEFT CARD: 87% */}
-            <div
-              ref={mobileTopCardRef}
-              className="
-                absolute
-                left-0
-                top-1
-                z-20
-                w-[188px]
-                max-[365px]:w-[164px]
-                sm:w-[218px]
-              "
-            >
-              <div
-                ref={mobileTopFloatRef}
-                className="
-                  rounded-[16px]
-                  border
-                  border-[#a875ff]/45
-                  bg-gradient-to-br
-                  from-[#2c1554]
-                  via-[#19112b]
-                  to-[#120e1d]
-                  p-3.5
-                  shadow-[0_0_26px_rgba(139,92,246,0.25)]
-                  max-[365px]:p-3
-                  sm:p-4
-                "
-              >
-                <p className="text-[10.5px] font-medium text-white/65">Focus Impact</p>
-
-                <div className="mt-1.5 flex items-center gap-1.5">
-                  <span
-                    ref={mobileTopNumberRef}
-                    className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white sm:text-[28px]"
-                  >
-                    0%
-                  </span>
-                  <ArrowUpRight size={19} strokeWidth={2.5} className="text-[#22c55e]" />
-                </div>
-
-                <p className="mt-1.5 text-[11.5px] font-semibold leading-snug text-white sm:text-[12.5px]">
-                  Users stay focused longer
-                </p>
-                <p className="mt-1 text-[9.5px] leading-[1.35] text-white/60 sm:text-[10px]">
-                  Small moments of friction lead to better attention.
-                </p>
-              </div>
-            </div>
-
             {/* BOTTOM-RIGHT CARD: -47% */}
             <div
               ref={mobileBottomCardRef}
               className="
-                absolute
-                bottom-1
-                right-0
+                self-end
                 z-20
-                w-[188px]
-                max-[365px]:w-[164px]
-                sm:w-[218px]
+                w-[196px]
+                max-[365px]:w-[174px]
+                sm:w-[228px]
               "
             >
               <div
@@ -750,33 +746,33 @@ export default function LumeChoiceSection() {
                 className="
                   rounded-[16px]
                   border
-                  border-[#a875ff]/45
+                  border-[#a875ff]/40
                   bg-gradient-to-br
-                  from-[#2c1554]
-                  via-[#19112b]
-                  to-[#120e1d]
-                  p-3.5
+                  from-[#231142]
+                  via-[#150d26]
+                  to-[#0f0a1b]
+                  p-3
                   shadow-[0_0_26px_rgba(139,92,246,0.25)]
-                  max-[365px]:p-3
-                  sm:p-4
+                  max-[365px]:p-2.5
+                  sm:p-3.5
                 "
               >
-                <p className="text-[10.5px] font-medium text-white/65">Focus Impact</p>
+                <p className="text-[10px] font-medium text-white/65">Focus Impact</p>
 
-                <div className="mt-1.5 flex items-center gap-1.5">
+                <div className="mt-1 flex items-center gap-1.5">
                   <span
                     ref={mobileBottomNumberRef}
-                    className="text-[24px] font-semibold leading-none tracking-[-0.02em] text-white sm:text-[28px]"
+                    className="text-[22px] font-semibold leading-none tracking-[-0.02em] text-white max-[365px]:text-[20px] sm:text-[26px]"
                   >
                     0%
                   </span>
-                  <ArrowDownRight size={19} strokeWidth={2.5} className="text-[#22c55e]" />
+                  <ArrowDownRight size={18} strokeWidth={2.5} className="text-[#22c55e]" />
                 </div>
 
-                <p className="mt-1.5 text-[11.5px] font-semibold leading-snug text-white sm:text-[12.5px]">
+                <p className="mt-1.5 text-[11px] font-semibold leading-snug text-white max-[365px]:text-[10.5px] sm:text-[12px]">
                   Avg. screen time
                 </p>
-                <p className="mt-1 text-[9.5px] leading-[1.35] text-white/60 sm:text-[10px]">
+                <p className="mt-0.5 text-[9px] leading-[1.32] text-white/60 sm:text-[9.5px]">
                   Break the scroll before it becomes a habit.
                 </p>
               </div>
@@ -850,8 +846,65 @@ export default function LumeChoiceSection() {
             RIGHT VISUAL
         ===================================================== */}
 
-        <div className="relative z-10 flex h-[540px] w-1/2 items-center justify-center">
-          <div className="relative h-[470px] w-full max-w-[560px]">
+        <div className="relative z-10 flex h-[540px] w-1/2 items-center justify-center pt-12">
+          <div className="flex w-full max-w-[540px] flex-col gap-5">
+            {/* =================================================
+                87% CARD
+            ================================================= */}
+
+            <div
+              ref={topCardRef}
+              className="
+                self-start
+                ml-2
+                z-40
+                isolate
+                pointer-events-none
+                w-[235px]
+              "
+            >
+              <div ref={topFloatRef} className="h-full w-full">
+                <div
+                  className="
+                    h-full
+                    w-full
+                    rounded-[16px]
+                    border
+                    border-[#a875ff]/45
+                    bg-gradient-to-br
+                    from-[#2c1554]/95
+                    via-[#19112b]/95
+                    to-[#120e1d]/95
+                    p-4
+                    shadow-[0_0_30px_rgba(139,92,246,0.25)]
+                    backdrop-blur-md
+                  "
+                >
+                  <p className="text-[11px] font-medium text-white/65">
+                    Focus Impact
+                  </p>
+
+                  <div className="mt-2 flex items-center gap-1.5">
+                    <span
+                      ref={topNumberRef}
+                      className="text-[30px] font-semibold leading-none tracking-[-0.02em] text-white"
+                    >
+                      0%
+                    </span>
+                    <ArrowUpRight size={22} strokeWidth={2.5} className="text-[#22c55e]" />
+                  </div>
+
+                  <p className="mt-2 text-[13px] font-semibold leading-snug text-white">
+                    Users stay focused longer
+                  </p>
+
+                  <p className="mt-1 text-[10.5px] leading-[1.35] text-white/60">
+                    Small moments of friction lead to better attention.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* =================================================
                 FLIPPING NFC CARD
             ================================================= */}
@@ -859,12 +912,11 @@ export default function LumeChoiceSection() {
             <div
               ref={nfcCardRef}
               className="
-                absolute
-                left-[24%]
-                top-[31%]
+                self-center
+                my-2
                 z-10
-                h-[185px]
-                w-[305px]
+                h-[178px]
+                w-[292px]
               "
             >
               <div
@@ -930,73 +982,14 @@ export default function LumeChoiceSection() {
             </div>
 
             {/* =================================================
-                87% CARD
-            ================================================= */}
-
-            <div
-              ref={topCardRef}
-              className="
-                absolute
-                left-[4%]
-                top-[6%]
-                z-40
-                isolate
-                pointer-events-none
-                w-[235px]
-              "
-            >
-              <div ref={topFloatRef} className="h-full w-full">
-                <div
-                  className="
-                    h-full
-                    w-full
-                    rounded-[16px]
-                    border
-                    border-[#a875ff]/45
-                    bg-gradient-to-br
-                    from-[#2c1554]/95
-                    via-[#19112b]/95
-                    to-[#120e1d]/95
-                    p-4
-                    shadow-[0_0_30px_rgba(139,92,246,0.25)]
-                    backdrop-blur-md
-                  "
-                >
-                  <p className="text-[11px] font-medium text-white/65">
-                    Focus Impact
-                  </p>
-
-                  <div className="mt-2 flex items-center gap-1.5">
-                    <span
-                      ref={topNumberRef}
-                      className="text-[30px] font-semibold leading-none tracking-[-0.02em] text-white"
-                    >
-                      0%
-                    </span>
-                    <ArrowUpRight size={22} strokeWidth={2.5} className="text-[#22c55e]" />
-                  </div>
-
-                  <p className="mt-2 text-[13px] font-semibold leading-snug text-white">
-                    Users stay focused longer
-                  </p>
-
-                  <p className="mt-1 text-[10.5px] leading-[1.35] text-white/60">
-                    Small moments of friction lead to better attention.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* =================================================
                 -47% CARD
             ================================================= */}
 
             <div
               ref={bottomCardRef}
               className="
-                absolute
-                bottom-[6%]
-                right-[6%]
+                self-end
+                mr-2
                 z-40
                 isolate
                 pointer-events-none
