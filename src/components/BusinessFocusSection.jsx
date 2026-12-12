@@ -148,7 +148,7 @@ function BusinessHero() {
       if (active) setFlipReady(true);
     }, 250);
 
-    Promise.all([preload("/CardFront.png"), preload("/CardBack.png")]).then(() => {
+    Promise.all([preload("https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060347/CardFront.png"), preload("https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060330/CardBack.png")]).then(() => {
       if (!active) return;
       window.clearTimeout(fallbackTimer);
       requestAnimationFrame(() => {
@@ -185,7 +185,7 @@ function BusinessHero() {
                 className="absolute inset-0 h-full w-full overflow-hidden rounded-[18px] border border-[#a875ff]/45"
               >
                 <img
-                  src="/CardFront.png"
+                  src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060347/CardFront.png"
                   alt="Lume NFC Card Front"
                   className="h-full w-full select-none object-cover"
                   decoding="async"
@@ -203,7 +203,7 @@ function BusinessHero() {
                 className="absolute inset-0 h-full w-full overflow-hidden rounded-[18px] border border-[#a875ff]/45"
               >
                 <img
-                  src="/CardBack.png"
+                  src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060330/CardBack.png"
                   alt="Lume NFC Card Back"
                   className="h-full w-full select-none object-cover"
                   decoding="async"

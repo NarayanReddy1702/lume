@@ -360,7 +360,7 @@ export default function FeaturesSection() {
             sticky
             top-0
             flex
-            h-[100dvh]
+            h-[100lvh]
             min-h-[560px]
             w-full
             items-center
@@ -369,6 +369,7 @@ export default function FeaturesSection() {
             bg-white
             pt-[74px]
             pb-5
+            max-md:[transform:translate3d(0,0,0)]
             sm:pt-20
             sm:pb-6
             md:static

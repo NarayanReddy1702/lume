@@ -558,7 +558,7 @@ export default function LumeChoiceSection() {
           sticky
           top-0
           flex
-          h-[100dvh]
+          h-[100lvh]
           min-h-[560px]
           w-full
           flex-col
@@ -566,6 +566,7 @@ export default function LumeChoiceSection() {
           overflow-hidden
           pt-[68px]
           pb-6
+          [transform:translate3d(0,0,0)]
           lg:hidden
         "
       >
@@ -691,7 +692,7 @@ export default function LumeChoiceSection() {
                         "
                       >
                         <img
-                          src="/CardFront.png"
+                          src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060347/CardFront.png"
                           alt="Lume NFC Card Front"
                           className="h-full w-full object-cover"
                           draggable="false"
@@ -718,7 +719,7 @@ export default function LumeChoiceSection() {
                         "
                       >
                         <img
-                          src="/CardBack.png"
+                          src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060330/CardBack.png"
                           alt="Lume NFC Card Back"
                           className="h-full w-full object-cover"
                           draggable="false"
@@ -796,6 +797,8 @@ export default function LumeChoiceSection() {
           max-w-[1920px]
           items-center
           px-[5vw]
+          pt-20
+          pb-6
         "
       >
         {/* Desktop Ambient Purple & Horizon Glows */}
@@ -846,8 +849,8 @@ export default function LumeChoiceSection() {
             RIGHT VISUAL
         ===================================================== */}
 
-        <div className="relative z-10 flex h-[540px] w-1/2 items-center justify-center pt-12">
-          <div className="flex w-full max-w-[540px] flex-col gap-5">
+        <div className="relative z-10 flex w-1/2 items-center justify-center">
+          <div className="flex w-full max-w-[540px] flex-col gap-3.5">
             {/* =================================================
                 87% CARD
             ================================================= */}
@@ -913,7 +916,7 @@ export default function LumeChoiceSection() {
               ref={nfcCardRef}
               className="
                 self-center
-                my-2
+                my-0.5
                 z-10
                 h-[178px]
                 w-[292px]
@@ -946,7 +949,7 @@ export default function LumeChoiceSection() {
                     "
                   >
                     <img
-                      src="/CardFront.png"
+                      src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060347/CardFront.png"
                       alt="Lume NFC Card Front"
                       className="h-full w-full object-cover"
                       draggable="false"
@@ -971,7 +974,7 @@ export default function LumeChoiceSection() {
                     "
                   >
                     <img
-                      src="/CardBack.png"
+                      src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060330/CardBack.png"
                       alt="Lume NFC Card Back"
                       className="h-full w-full object-cover"
                       draggable="false"

@@ -270,11 +270,12 @@ export default function ProcessSection() {
         className="
           sticky
           top-0
-          h-[100dvh]
+          h-[100lvh]
           min-h-[560px]
           w-full
           overflow-hidden
           bg-black
+          max-lg:[transform:translate3d(0,0,0)]
           lg:static
           lg:h-[100svh]
           lg:min-h-[620px]

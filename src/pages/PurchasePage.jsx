@@ -365,7 +365,7 @@ function ProductHero({ options, product, category, audience }) {
       .filter(Boolean);
     return productImages.length
       ? productImages
-      : ["/Card.png", "/CardBack.png", "/CardFront.png"];
+      : ["/Card.png", "https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060330/CardBack.png", "https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060347/CardFront.png"];
   }, [product]);
   const title = product?.name || "Put the phone down.";
   const description = product?.description || "Lume is a small card that sits on your desk. Tap your phone to it and every app on your locked list goes quiet until your timer ends. Nothing to open, nothing to charge.";
