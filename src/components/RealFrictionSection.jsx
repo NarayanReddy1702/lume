@@ -174,16 +174,24 @@ export default function RealFrictionSection() {
             transformOrigin: "center bottom",
           });
 
-          const mobileTextTl = gsap.timeline({ paused: true });
+          const mobileTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 35%",
+              end: "bottom bottom",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
 
-          mobileTextTl
+          mobileTl
             .to(
               titleChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.025, from: "start" },
-                duration: 0.65,
-                ease: "power2.out",
+                stagger: { each: 0.018, from: "start" },
+                duration: 0.32,
+                ease: "none",
               },
               0
             )
@@ -191,57 +199,32 @@ export default function RealFrictionSection() {
               secondLineChars,
               {
                 color: "#ffffff",
-                stagger: { each: 0.025, from: "start" },
-                duration: 0.6,
-                ease: "power2.out",
+                stagger: { each: 0.018, from: "start" },
+                duration: 0.3,
+                ease: "none",
               },
-              0.3
+              0.16
             )
             .to(
               highlightChars,
               {
                 color: "#a875ff",
-                stagger: { each: 0.028, from: "start" },
-                duration: 0.65,
-                ease: "power2.out",
+                stagger: { each: 0.02, from: "start" },
+                duration: 0.32,
+                ease: "none",
               },
-              0.48
+              0.26
             )
             .to(
               descriptionChars,
               {
                 color: "#a1a1aa",
-                stagger: { each: 0.005, from: "start" },
-                duration: 0.55,
-                ease: "power2.out",
+                stagger: { each: 0.004, from: "start" },
+                duration: 0.3,
+                ease: "none",
               },
-              0.62
-            );
-
-          let textActive = false;
-
-          const mobilePhonesTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 35%",
-              end: "bottom bottom",
-              scrub: true,
-              invalidateOnRefresh: true,
-              onUpdate(self) {
-                const next = self.progress >= 0.12;
-                if (next !== textActive) {
-                  textActive = next;
-                  if (next) {
-                    mobileTextTl.play();
-                  } else {
-                    mobileTextTl.reverse();
-                  }
-                }
-              },
-            },
-          });
-
-          mobilePhonesTl
+              0.32
+            )
             .to(
               leftPhoneRef.current,
               {
@@ -251,9 +234,9 @@ export default function RealFrictionSection() {
                 rotate: 0,
                 scale: 1,
                 duration: 0.55,
-                ease: "power3.out",
+                ease: "power2.out",
               },
-              0
+              0.08
             )
             .to(
               rightPhoneRef.current,
@@ -264,27 +247,27 @@ export default function RealFrictionSection() {
                 rotate: 0,
                 scale: 1,
                 duration: 0.55,
-                ease: "power3.out",
+                ease: "power2.out",
               },
-              0.08
+              0.16
             )
             .to(
               [leftPhoneRef.current, rightPhoneRef.current],
               {
                 y: -12,
-                duration: 0.3,
+                duration: 0.25,
                 ease: "none",
               },
-              0.55
+              0.71
             )
             .to(
               [leftPhoneRef.current, rightPhoneRef.current],
               {
                 y: -12,
-                duration: 0.15,
+                duration: 0.14,
                 ease: "none",
               },
-              0.85
+              0.96
             );
         }
 
@@ -312,7 +295,7 @@ export default function RealFrictionSection() {
         lg:overflow-hidden
       "
     >
-      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100lvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden max-lg:[transform:translate3d(0,0,0)] lg:contents">
+      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100lvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
         {/* Ambient top & bottom purple stage glows */}
         <div
           className="

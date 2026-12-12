@@ -105,8 +105,8 @@ export default function FeaturesSection() {
                 trigger: sectionRef.current,
                 pin: pinRef.current,
                 start: "top 72px",
-                end: () => `+=${total * 1350}`,
-                scrub: 1.4,
+                end: () => `+=${total * 1800}`,
+                scrub: 1.6,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => {
@@ -242,22 +242,20 @@ export default function FeaturesSection() {
     const config =
       animations[activeIndex] ||
       animations[0];
+    const isMobile =
+      typeof window !== "undefined" && window.innerWidth < 768;
 
     /* ================================
        PHONE INITIAL POSITION
     ================================= */
 
     gsap.set(image, {
-      x: config.x,
-      y: config.y,
-
-      rotate: config.rotate,
-
-      scale: config.scale,
-
-      opacity: 0,
-
-      transformOrigin: "center bottom",
+      x: isMobile ? config.x * 0.25 : config.x,
+      y: isMobile ? config.y * 0.22 : config.y,
+      rotate: isMobile ? config.rotate * 0.4 : config.rotate,
+      scale: isMobile ? 0.95 : config.scale,
+      opacity: isMobile ? 0.45 : 0,
+      transformOrigin: isMobile ? "center center" : "center bottom",
     });
 
     /* ================================
@@ -265,13 +263,8 @@ export default function FeaturesSection() {
     ================================= */
 
     gsap.set(wrapper, {
-      rotateY:
-        activeIndex % 2 === 0
-          ? -5
-          : 5,
-
-      rotateX: 3,
-
+      rotateY: isMobile ? 0 : activeIndex % 2 === 0 ? -5 : 5,
+      rotateX: isMobile ? 0 : 3,
       transformPerspective: 1200,
     });
 
@@ -280,10 +273,9 @@ export default function FeaturesSection() {
     ================================= */
 
     gsap.set(background, {
-      x: config.bgX,
-      y: config.bgY,
-
-      scale: 0.98,
+      x: isMobile ? 0 : config.bgX,
+      y: isMobile ? 0 : config.bgY,
+      scale: isMobile ? 0.99 : 0.98,
     });
 
     /* ================================
@@ -293,17 +285,11 @@ export default function FeaturesSection() {
     gsap.to(image, {
       x: 0,
       y: 0,
-
       rotate: 0,
-
       scale: 1,
-
       opacity: 1,
-
-      duration: 1.35,
-
-      ease: "power3.out",
-
+      duration: isMobile ? 0.42 : 1.35,
+      ease: isMobile ? "power2.out" : "power3.out",
       overwrite: true,
     });
 
@@ -314,11 +300,8 @@ export default function FeaturesSection() {
     gsap.to(wrapper, {
       rotateX: 0,
       rotateY: 0,
-
-      duration: 1.45,
-
-      ease: "power3.out",
-
+      duration: isMobile ? 0.42 : 1.45,
+      ease: isMobile ? "power2.out" : "power3.out",
       overwrite: true,
     });
 
@@ -329,13 +312,9 @@ export default function FeaturesSection() {
     gsap.to(background, {
       x: 0,
       y: 0,
-
       scale: 1,
-
-      duration: 1.5,
-
-      ease: "power3.out",
-
+      duration: isMobile ? 0.45 : 1.5,
+      ease: isMobile ? "power2.out" : "power3.out",
       overwrite: true,
     });
   }, [activeIndex]);
@@ -346,7 +325,7 @@ export default function FeaturesSection() {
       ref={sectionRef}
       className="
         relative
-        h-[360svh]
+        h-[600svh]
         w-full
         bg-white
         text-black
@@ -367,10 +346,9 @@ export default function FeaturesSection() {
             justify-center
             overflow-hidden
             bg-white
-            pt-[74px]
+            pt-[84px]
             pb-5
-            max-md:[transform:translate3d(0,0,0)]
-            sm:pt-20
+            sm:pt-24
             sm:pb-6
             md:static
             md:h-[100svh]

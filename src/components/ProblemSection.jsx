@@ -86,41 +86,8 @@ export default function LumeChoiceSection() {
           if (mTopNumber) mTopNumber.textContent = "0%";
           if (mBottomNumber) mBottomNumber.textContent = "0%";
 
-          // Sticky 3D card flip & threshold-triggered text illumination on mobile/tablet
-          // Text chars use toggleActions instead of continuous scrub to avoid 60Hz/120Hz vibration on iPhone ProMotion
-          const mobileTextRevealTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 45%",
-              toggleActions: "play none none reverse",
-            },
-          });
-
-          mobileTextRevealTl
-            .to(
-              mobileWhiteChars,
-              {
-                color: "#ffffff",
-                stagger: 0.015,
-                duration: 0.35,
-                ease: "power2.out",
-              },
-              0
-            )
-            .to(
-              mobilePurpleChars,
-              {
-                color: "#a875ff",
-                stagger: 0.018,
-                duration: 0.35,
-                ease: "power2.out",
-              },
-              0.18
-            );
-
-          gsap.to(mNfcFlip, {
-            rotateY: 180,
-            ease: "none",
+          // Sticky 3D card flip + synchronized scrubbed text illumination on mobile/tablet
+          const mobilePinTl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
@@ -130,7 +97,38 @@ export default function LumeChoiceSection() {
             },
           });
 
-          // Card entrances
+          mobilePinTl
+            .to(
+              mobileWhiteChars,
+              {
+                color: "#ffffff",
+                stagger: 0.025,
+                duration: 0.7,
+                ease: "none",
+              },
+              0
+            )
+            .to(
+              mobilePurpleChars,
+              {
+                color: "#a875ff",
+                stagger: 0.025,
+                duration: 0.45,
+                ease: "none",
+              },
+              0.35
+            )
+            .to(
+              mNfcFlip,
+              {
+                rotateY: 180,
+                duration: 1,
+                ease: "none",
+              },
+              0
+            );
+
+          // Card entrances (visible on scroll-in, never hidden while waiting for pin)
           gsap.to(mNfcCard, {
             opacity: 1,
             scale: 1,
@@ -566,7 +564,6 @@ export default function LumeChoiceSection() {
           overflow-hidden
           pt-[68px]
           pb-6
-          [transform:translate3d(0,0,0)]
           lg:hidden
         "
       >
