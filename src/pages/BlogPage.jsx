@@ -137,8 +137,7 @@ export default function BlogPage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-[760px]">
               <h1 className="text-[clamp(36px,4.5vw,62px)] font-medium leading-[1.05] tracking-[-0.035em] text-white">
-                Insights on deep focus, quiet craft &{" "}
-                <span className="text-[#38bdf8]">intentional work.</span>
+                Insights on deep focus, quiet craft &amp; intentional work.
               </h1>
               <p className="mt-4 max-w-[620px] text-[14px] leading-[1.65] text-white/55">
                 Explore in-depth essays, mental models, and real-world routines built for

@@ -221,7 +221,7 @@ function BusinessHero() {
 
           <h1 className="mt-5 font-display text-[38px] font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-[48px]">
             Lume For{" "}
-            <span className="text-[#38bdf8]">Your Brand</span>
+            <span className="text-white">Your Brand</span>
           </h1>
 
           <div className="font-body mt-5 space-y-3 text-[12px] leading-relaxed text-white/60 sm:text-[13px]">
