@@ -268,6 +268,7 @@ export default function ProcessSection() {
       <div
         ref={pinRef}
         className="
+          safari-svh-sticky
           sticky
           top-0
           h-[100lvh]

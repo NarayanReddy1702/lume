@@ -172,7 +172,11 @@ function BusinessHero() {
             <div className="pointer-events-none absolute -inset-4 rounded-[28px] bg-[#8b5cf6]/25 blur-2xl" />
             <div
               key={flipKey}
-              style={{ transformStyle: "preserve-3d" }}
+              style={{
+                transformStyle: "preserve-3d",
+                WebkitTransformStyle: "preserve-3d",
+                willChange: "transform",
+              }}
               className={`relative aspect-[305/185] w-full ${flipReady ? "lume-card-flip" : ""}`}
             >
               {/* FRONT SIDE */}
@@ -188,7 +192,7 @@ function BusinessHero() {
                   src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060347/CardFront.png"
                   alt="Lume NFC Card Front"
                   className="h-full w-full select-none object-cover"
-                  decoding="async"
+                  decoding="sync"
                   draggable="false"
                 />
               </div>
@@ -206,7 +210,7 @@ function BusinessHero() {
                   src="https://res.cloudinary.com/ddd5on1pw/image/upload/v1797060330/CardBack.png"
                   alt="Lume NFC Card Back"
                   className="h-full w-full select-none object-cover"
-                  decoding="async"
+                  decoding="sync"
                   draggable="false"
                 />
               </div>

@@ -336,6 +336,7 @@ export default function FeaturesSection() {
       <div
         ref={pinRef}
         className="
+            safari-svh-sticky
             sticky
             top-0
             flex

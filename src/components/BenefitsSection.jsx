@@ -103,11 +103,14 @@ export default function BenefitsSection() {
           w-full
           max-w-[1200px]
           px-5
-          py-14
+          pt-24
+          pb-14
           sm:px-8
-          sm:py-16
+          sm:pt-28
+          sm:pb-16
           md:px-10
-          md:py-20
+          md:pt-28
+          md:pb-20
         "
       >
         {/* =================================================

@@ -2,14 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
+html,
+body {
+  width: 100%;
   max-width: 100%;
+  overflow-x: clip;
+}
+
+html {
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   @apply bg-void text-white font-body antialiased;
-  max-width: 100%;
+  margin: 0;
 }
 
 *,
@@ -20,6 +26,7 @@ body {
 
 #root {
   min-height: 100vh;
+  min-height: 100svh;
   max-width: 100%;
 }
 
@@ -123,9 +130,29 @@ input[type="range"].lume-slider::-moz-range-thumb:hover {
 }
 
 .lume-card-flip {
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   will-change: transform;
   animation: lumeCardFlip 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* iOS Safari-specific viewport & touch fixes */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 1023px) {
+    .safari-svh-sticky {
+      height: 100vh !important;
+      height: 100svh !important;
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (max-width: 767px) {
+    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
 }
 
 /* respect reduced motion */
@@ -481,7 +508,7 @@ input[type="range"].lume-slider::-moz-range-thumb:hover {
   }
 
   .faq-exact-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 

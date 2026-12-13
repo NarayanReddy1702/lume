@@ -157,27 +157,27 @@ export default function RealFrictionSection() {
           gsap.set(descriptionChars, { color: "#3f3f3f" });
 
           gsap.set(leftPhoneRef.current, {
-            opacity: 0,
-            x: -48,
-            y: 48,
-            rotate: -6,
-            scale: 0.92,
+            opacity: 0.85,
+            x: -44,
+            y: 46,
+            rotate: -7,
+            scale: 0.88,
             transformOrigin: "center bottom",
           });
 
           gsap.set(rightPhoneRef.current, {
-            opacity: 0,
-            x: 48,
-            y: 48,
-            rotate: 6,
-            scale: 0.92,
+            opacity: 0.85,
+            x: 44,
+            y: 46,
+            rotate: 7,
+            scale: 0.88,
             transformOrigin: "center bottom",
           });
 
           const mobileTl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 35%",
+              start: "top top",
               end: "bottom bottom",
               scrub: true,
               invalidateOnRefresh: true,
@@ -295,7 +295,7 @@ export default function RealFrictionSection() {
         lg:overflow-hidden
       "
     >
-      <div className="max-lg:sticky max-lg:top-0 max-lg:h-[100lvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
+      <div className="safari-svh-sticky max-lg:sticky max-lg:top-0 max-lg:h-[100lvh] max-lg:min-h-[560px] max-lg:w-full max-lg:overflow-hidden lg:contents">
         {/* Ambient top & bottom purple stage glows */}
         <div
           className="

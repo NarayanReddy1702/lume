@@ -553,6 +553,7 @@ export default function LumeChoiceSection() {
       <div
         ref={mobileContentRef}
         className="
+          safari-svh-sticky
           sticky
           top-0
           flex

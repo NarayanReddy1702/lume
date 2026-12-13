@@ -464,7 +464,7 @@ useEffect(() => {
                     <button
                       type="button"
                       onClick={() => handleNavigation(link)}
-                      className={`flex w-full items-center justify-between py-2 transition-colors ${
+                      className={`flex w-full touch-manipulation items-center justify-between py-2.5 text-left transition-colors ${
                         active
                           ? isLight
                             ? "text-[#7137ff] font-semibold"
