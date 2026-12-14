@@ -105,8 +105,8 @@ export default function FeaturesSection() {
                 trigger: sectionRef.current,
                 pin: pinRef.current,
                 start: "top 72px",
-                end: () => `+=${total * 1800}`,
-                scrub: 1.6,
+                end: () => `+=${total * 750}`,
+                scrub: 0.9,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => {
@@ -325,7 +325,7 @@ export default function FeaturesSection() {
       ref={sectionRef}
       className="
         relative
-        h-[600svh]
+        h-[350svh]
         w-full
         bg-white
         text-black
